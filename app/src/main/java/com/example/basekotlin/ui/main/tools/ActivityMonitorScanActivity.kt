@@ -5,18 +5,30 @@ import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.example.basekotlin.ui.main.home.updateScanMotion
+import com.example.basekotlin.ui.main.home.installScanBack
 import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 internal object ActivityMonitorResults {
-    var apps: List<Triple<String, String, Pair<Int, Long>>> = emptyList()
+    var apps: List<MonitoredApp> = emptyList()
 }
+
+internal data class MonitoredApp(
+    val label: String,
+    val packageName: String,
+    val launches: Int,
+    val lastLaunch: Long,
+    val foregroundMs: Long,
+)
 
 class ActivityMonitorScanActivity : AppCompatActivity() {
     private lateinit var b: ActivityFeatureScanBinding
@@ -29,37 +41,65 @@ class ActivityMonitorScanActivity : AppCompatActivity() {
         Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(b.ivArt)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.port_code_activity_monitor)
         b.tvStatus.text = getString(com.example.basekotlin.R.string.port_code_scanning_activity)
-        b.btnBack.setOnClickListener { finish() }
+        installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.port_code_view_apps)
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f
-        b.btnViewFiles.setOnClickListener { startActivity(Intent(this, ActivityMonitorAppsActivity::class.java)) }
+        b.btnViewFiles.setOnClickListener {
+            startActivity(Intent(this, ActivityMonitorAppsActivity::class.java))
+            finish()
+        }
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800; repeatCount = ValueAnimator.INFINITE
-            addUpdateListener { b.ringScan.sweep = it.animatedValue as Float }; start()
+            addUpdateListener {
+                val angle = it.animatedValue as Float
+                b.ringScan.sweep = angle
+                b.ivArt.updateScanMotion(angle)
+            }; start()
         }
         lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
             ActivityMonitorResults.apps = withContext(Dispatchers.Default) {
                 val manager = getSystemService(UsageStatsManager::class.java)
                 val now = System.currentTimeMillis()
                 val events = manager.queryEvents(now - 86_400_000L, now)
                 val event = UsageEvents.Event()
-                val tallies = mutableMapOf<String, Pair<Int, Long>>()
+                data class Tally(var launches: Int = 0, var lastLaunch: Long = 0L,
+                    var foregroundMs: Long = 0L, var openedAt: Long = -1L, var closedAt: Long = -1L)
+                val tallies = mutableMapOf<String, Tally>()
                 val launcher = packageManager.queryIntentActivities(
                     Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0
                 ).map { it.activityInfo.packageName }.toSet()
                 while (events.hasNextEvent()) {
                     events.getNextEvent(event)
-                    if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED && event.packageName != packageName && event.packageName in launcher) {
-                        val old = tallies[event.packageName] ?: (0 to 0L)
-                        if (event.timeStamp - old.second > 3000L)
-                            tallies[event.packageName] = (old.first + 1) to event.timeStamp
+                    if (event.packageName != packageName && event.packageName in launcher) {
+                        val tally = tallies.getOrPut(event.packageName) { Tally() }
+                        when (event.eventType) {
+                            UsageEvents.Event.ACTIVITY_RESUMED -> {
+                                if (tally.closedAt < 0 || event.timeStamp - tally.closedAt > 3000L) {
+                                    tally.launches++
+                                    tally.lastLaunch = event.timeStamp
+                                }
+                                if (tally.openedAt < 0) tally.openedAt = event.timeStamp
+                            }
+                            UsageEvents.Event.ACTIVITY_PAUSED -> if (tally.openedAt >= 0) {
+                                tally.foregroundMs += event.timeStamp - tally.openedAt
+                                tally.openedAt = -1L
+                                tally.closedAt = event.timeStamp
+                            }
+                        }
                     }
                 }
-                tallies.entries.sortedByDescending { it.value.first }.mapNotNull { (pkg, tally) ->
-                    runCatching { Triple(packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString(), pkg, tally) }.getOrNull()
+                tallies.entries.filter { it.value.launches > 0 }
+                    .sortedByDescending { it.value.lastLaunch }.mapNotNull { (pkg, tally) ->
+                    runCatching {
+                        if (tally.openedAt >= 0) tally.foregroundMs += now - tally.openedAt
+                        MonitoredApp(packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString(),
+                            pkg, tally.launches, tally.lastLaunch, tally.foregroundMs)
+                    }.getOrNull()
                 }
             }
+            delay((4200L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             b.layoutScanning.visibility = View.GONE
             b.layoutComplete.visibility = View.VISIBLE

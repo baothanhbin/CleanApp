@@ -1,16 +1,11 @@
 package com.example.basekotlin.ui.main.cleanup
 
-import android.app.AppOpsManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.os.Build
-import android.os.Process
 import android.provider.MediaStore
-import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
@@ -20,6 +15,7 @@ import com.example.basekotlin.databinding.ItemPortCleanupPillBinding
 import com.example.basekotlin.databinding.ItemPortCleanupRowBinding
 import com.example.basekotlin.databinding.ItemPortCleanupTileBinding
 import com.example.basekotlin.permission.StorageAccess
+import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.ui.main.home.FileScanActivity
 import com.example.basekotlin.ui.main.home.OptimizerActivity
 import com.example.basekotlin.ui.main.home.OptimizerScanActivity
@@ -31,13 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
-    private var pendingStorageAction: (() -> Unit)? = null
-    private val legacyStorageLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()) {
-        if (StorageAccess.hasAccess(requireContext()))
-            pendingStorageAction?.also { pendingStorageAction = null; it() }
-    }
-    private var pendingUsageAction: (() -> Unit)? = null
+    private val permissionGate = FeaturePermissionGate(this).apply { continueAfterGrant = true }
 
     override fun setBinding(inflater: LayoutInflater?, container: ViewGroup?, saveInstanceState: Bundle?) =
         FragmentCleanupBinding.inflate(requireNotNull(inflater), container, false)
@@ -72,14 +62,24 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     override fun onResume() {
         super.onResume()
         if (view == null) return
+        permissionGate.refresh()
         if (StorageAccess.hasAccess(requireContext())) {
-            pendingStorageAction?.also { pendingStorageAction = null; it() }
             renderCounts()
         } else {
             binding.tilePhotos.tvCount.setText(R.string.port_permission_required)
             binding.tileVideos.tvCount.setText(R.string.port_permission_required)
         }
-        if (hasUsageAccess()) pendingUsageAction?.also { pendingUsageAction = null; it() }
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden && isResumed && view != null) {
+            if (StorageAccess.hasAccess(requireContext())) renderCounts()
+            else {
+                binding.tilePhotos.tvCount.setText(R.string.port_permission_required)
+                binding.tileVideos.tvCount.setText(R.string.port_permission_required)
+            }
+        }
     }
 
     private fun renderCounts() {
@@ -116,22 +116,9 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         startActivity(Intent(requireContext(), OptimizerScanActivity::class.java).putExtra(OptimizerActivity.EXTRA_VIDEO, video))
     }
     private fun withStorageAccess(action: () -> Unit) {
-        if (StorageAccess.hasAccess(requireContext())) action() else {
-            pendingStorageAction = action
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                startActivity(StorageAccess.settingsIntent(requireContext()))
-            else legacyStorageLauncher.launch(StorageAccess.legacyPermissions)
-        }
-    }
-    private fun hasUsageAccess(): Boolean {
-        val ops = requireContext().getSystemService(AppOpsManager::class.java)
-        return ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(),
-            requireContext().packageName) == AppOpsManager.MODE_ALLOWED
+        permissionGate.runWithAccess(action)
     }
     private fun withUsageAccess(action: () -> Unit) {
-        if (hasUsageAccess()) action() else {
-            pendingUsageAction = action
-            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-        }
+        permissionGate.runWithUsageAccess(action)
     }
 }

@@ -3,6 +3,7 @@ package com.example.basekotlin.ui.main.home
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
@@ -53,7 +54,7 @@ class RarelyUsedAppsActivity : AppCompatActivity() {
                 packageManager.getApplicationIcon(app.packageName)
             }.getOrNull())
             holder.b.root.setOnClickListener {
-                startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}")))
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}")))
             }
         }
     }

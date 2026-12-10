@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:background="@drawable/bg_dialog_permission"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <com.example.basekotlin.view.AlwaysMarqueeTextView
+        style="@style/tittle_large"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/no_internet_connection" />
+
+    <com.example.basekotlin.view.AlwaysMarqueeTextView
+        android:id="@+id/tvMessage"
+        style="@style/body_medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/please_check_your_internet_connection_and_try_again" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/btnCancel"
+            style="@style/tittle_medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_outline"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="10dp"
+            android:text="@string/cancel" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/btnSettings"
+            style="@style/tittle_medium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_primary"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="10dp"
+            android:text="@string/settings" />
+    </LinearLayout>
+</LinearLayout>

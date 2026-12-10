@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@drawable/bg_permission_row"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp">
+
+    <com.example.basekotlin.view.AlwaysMarqueeTextView
+        android:id="@+id/tvName"
+        style="@style/tittle_medium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1" />
+
+    <ImageView
+        android:id="@+id/swState"
+        android:layout_width="53dp"
+        android:layout_height="30dp"
+        android:contentDescription="@null"
+        android:src="@drawable/iv_sw_off" />
+</LinearLayout>

@@ -4,15 +4,19 @@ import android.animation.ValueAnimator
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.example.basekotlin.ui.main.home.updateScanMotion
+import com.example.basekotlin.ui.main.home.installScanBack
 import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -34,16 +38,24 @@ class StoreCheckScanActivity : AppCompatActivity() {
         Glide.with(this).load("file:///android_asset/ui/tools/scan_store.webp").into(b.ivArt)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.port_code_store_check)
         b.tvStatus.text = getString(com.example.basekotlin.R.string.port_code_scanning_installed_apps)
-        b.btnBack.setOnClickListener { finish() }
+        installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.port_code_view_apps)
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f
-        b.btnViewFiles.setOnClickListener { startActivity(Intent(this, StoreCheckAppsActivity::class.java)) }
+        b.btnViewFiles.setOnClickListener {
+            startActivity(Intent(this, StoreCheckAppsActivity::class.java))
+            finish()
+        }
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800; repeatCount = ValueAnimator.INFINITE
-            addUpdateListener { b.ringScan.sweep = it.animatedValue as Float }; start()
+            addUpdateListener {
+                val angle = it.animatedValue as Float
+                b.ringScan.sweep = angle
+                b.ivArt.updateScanMotion(angle)
+            }; start()
         }
         lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
             StoreCheckResults.apps = withContext(Dispatchers.IO) {
                 val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
                 val semaphore = Semaphore(6)
@@ -55,6 +67,7 @@ class StoreCheckScanActivity : AppCompatActivity() {
                         if (semaphore.withPermit { isListed(pkg) }) null else packageManager.getApplicationLabel(info).toString() to pkg
                     } }.awaitAll().filterNotNull()
             }
+            delay((4500L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             b.layoutScanning.visibility = View.GONE
             b.layoutComplete.visibility = View.VISIBLE

@@ -45,6 +45,10 @@
     <string name="video_permission_settings_steps">1. Tap \"Open Settings\".\n2. Go to \"Permissions\".\n3. Allow access to Storage access.</string>
     <string name="permission">Permission</string>
     <string name="permission_message_compact">The app requires these permissions to work:</string>
+    <string name="port_permission_all_files">All files access</string>
+    <string name="port_permission_usage_access">Usage access</string>
+    <string name="port_back">Back</string>
+    <string name="port_play_video">Play or pause video</string>
     <string name="permission_illustration">Permission illustration</string>
     <string name="previous">Previous</string>
     <string name="delete">Delete</string>
@@ -121,7 +125,11 @@
     <string name="port_view_files">View Files</string>
     <string name="port_duplicate_files">Duplicate Files</string>
     <string name="port_found_files">Found %1$d files</string>
+    <string name="port_found_photos">Found %1$d photos</string>
+    <string name="port_compress_size">Compress %1$s</string>
     <string name="port_delete_files_confirm">Delete selected files? This cannot be undone.</string>
+    <string name="port_delete_confirmation">Delete Confirmation</string>
+    <string name="port_delete_confirmation_message">Are you sure you want to delete the selected files? You won’t be able to recover them.</string>
     <string name="port_view_apps">View Apps</string>
     <string name="port_found_apps">Found %1$d apps</string>
     <string name="port_unused_days">Not used in %1$d days</string>
@@ -168,6 +176,9 @@
     <string name="port_activity_app_detail">%1$s  •  %2$d launches\nLast used: %3$s</string>
     <string name="port_activity_launches">%1$d launches</string>
     <string name="port_activity_last_used">Last used: %1$s</string>
+    <string name="port_activity_details">Last Launch: %1$s\nForeground Usage: %2$s\nLaunches: %3$d</string>
+    <string name="port_duration_minutes">%1$sm</string>
+    <string name="port_duration_hours">%1$sh</string>
     <string name="port_freed_size">Freed %1$s</string>
     <string name="port_file_name_size">%1$s\n%2$s</string>
     <string name="port_storage_with_percent">%1$s (%2$s)</string>
@@ -175,7 +186,8 @@
     <string name="port_selected_count">%1$d selected</string>
     <string name="port_info_size">Size   %1$s</string>
     <string name="port_info_resolution">Resolution   %1$d × %2$d</string>
-    <string name="port_info_duration">Duration   %1$d s</string>
+    <string name="port_info_duration">Duration   %1$s</string>
+    <string name="port_duration_clock">%1$02d:%2$02d</string>
     <string name="port_info_type">Type   %1$s</string>
     <string name="port_info_path">Path   %1$s</string>
     <string name="port_info_date">Date   %1$s</string>

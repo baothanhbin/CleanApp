@@ -2,21 +2,15 @@ package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Build
-import androidx.activity.result.contract.ActivityResultContracts
 import android.text.format.Formatter
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.example.basekotlin.databinding.ActivityCleanupFinishedBinding
-import com.example.basekotlin.permission.StorageAccess
+import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 
 class CleanupFinishedActivity : AppCompatActivity() {
     private lateinit var binding: ActivityCleanupFinishedBinding
-    private var pendingMode: String? = null
-    private val legacyStorageLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()) {
-        if (StorageAccess.hasAccess(this)) pendingMode?.let { open(it) }
-    }
+    private val permissionGate = FeaturePermissionGate(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,20 +34,14 @@ class CleanupFinishedActivity : AppCompatActivity() {
     }
 
     private fun open(mode: String) {
-        if (StorageAccess.hasAccess(this)) {
-            pendingMode = null
+        permissionGate.runWithAccess {
             startActivity(Intent(this, FileScanActivity::class.java).putExtra(FileScanActivity.EXTRA_MODE, mode))
-        } else {
-            pendingMode = mode
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                startActivity(StorageAccess.settingsIntent(this))
-            else legacyStorageLauncher.launch(StorageAccess.legacyPermissions)
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (StorageAccess.hasAccess(this)) pendingMode?.let { open(it) }
+        permissionGate.refresh()
     }
 
     companion object { const val EXTRA_FREED_BYTES = "EXTRA_FREED_BYTES" }

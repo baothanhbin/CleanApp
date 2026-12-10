@@ -1,21 +1,17 @@
 package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
-import android.app.AppOpsManager
 import android.os.Bundle
-import android.os.Build
 import android.os.Environment
 import android.os.StatFs
-import android.os.Process
-import android.provider.Settings
 import android.view.LayoutInflater
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.data.junk.JunkRepository
 import com.example.basekotlin.data.junk.JunkScanner
 import com.example.basekotlin.permission.StorageAccess
+import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.databinding.FragmentHomeBinding
 import com.example.basekotlin.databinding.ItemPortHomeFeatureBinding
 import com.example.basekotlin.databinding.ItemPortHomeShortcutBinding
@@ -25,15 +21,7 @@ import kotlinx.coroutines.launch
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private var scanJob: Job? = null
-    private var pendingStorageAction: (() -> Unit)? = null
-    private val legacyStorageLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()) {
-        if (StorageAccess.hasAccess(requireContext())) {
-            pendingStorageAction?.also { pendingStorageAction = null; it() }
-            scanJunk()
-        }
-    }
-    private var pendingUsageAction: (() -> Unit)? = null
+    private val permissionGate = FeaturePermissionGate(this)
     override fun setBinding(inflater: LayoutInflater?, container: android.view.ViewGroup?, saveInstanceState: Bundle?): FragmentHomeBinding =
         FragmentHomeBinding.inflate(requireNotNull(inflater), container, false)
 
@@ -77,14 +65,25 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         super.onResume()
         if (view != null) {
             renderStorage()
-            if (StorageAccess.hasAccess(requireContext())) {
-                pendingStorageAction?.also { pendingStorageAction = null; it() }
-                scanJunk()
-            } else {
+            permissionGate.refresh()
+            if (StorageAccess.hasAccess(requireContext())) scanJunk() else {
                 binding.tvUsedPercent.text = getString(R.string.port_home_junk_size, "0 B")
                 binding.ringScan.sweep = 0f
             }
-            if (hasUsageAccess()) pendingUsageAction?.also { pendingUsageAction = null; it() }
+        }
+    }
+
+    override fun onPause() {
+        scanJob?.cancel()
+        super.onPause()
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (hidden) scanJob?.cancel()
+        else if (isResumed && view != null) {
+            renderStorage()
+            if (StorageAccess.hasAccess(requireContext())) scanJunk()
         }
     }
 
@@ -115,25 +114,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun withStorageAccess(action: () -> Unit) {
-        if (StorageAccess.hasAccess(requireContext())) action() else {
-            pendingStorageAction = action
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                startActivity(StorageAccess.settingsIntent(requireContext()))
-            else legacyStorageLauncher.launch(StorageAccess.legacyPermissions)
-        }
-    }
-
-    private fun hasUsageAccess(): Boolean {
-        val ops = requireContext().getSystemService(AppOpsManager::class.java)
-        return ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(),
-            requireContext().packageName) == AppOpsManager.MODE_ALLOWED
+        permissionGate.runWithAccess(action)
     }
 
     private fun withUsageAccess(action: () -> Unit) {
-        if (hasUsageAccess()) action() else {
-            pendingUsageAction = action
-            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-        }
+        permissionGate.runWithUsageAccess(action)
     }
 
     private fun setFeature(card: ItemPortHomeFeatureBinding, icon: Int, title: Int) {

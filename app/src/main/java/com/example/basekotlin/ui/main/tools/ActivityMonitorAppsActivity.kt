@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemPortAppRowBinding
 import java.util.Date
+import java.util.Locale
 
 class ActivityMonitorAppsActivity : AppCompatActivity() {
     private lateinit var b: ActivityFileListBinding
@@ -34,14 +35,20 @@ class ActivityMonitorAppsActivity : AppCompatActivity() {
                 ItemPortAppRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
             override fun getItemCount() = ActivityMonitorResults.apps.size
             override fun onBindViewHolder(holder: Holder, position: Int) {
-                val (label, pkg, tally) = ActivityMonitorResults.apps[position]
-                holder.b.tvName.text = label
-                holder.b.tvDetails.text = getString(com.example.basekotlin.R.string.port_activity_launches, tally.first)
-                holder.b.tvLastUsed.visibility = View.VISIBLE
-                holder.b.tvLastUsed.text = getString(com.example.basekotlin.R.string.port_activity_last_used,
-                    DateFormat.getMediumDateFormat(this@ActivityMonitorAppsActivity).format(Date(tally.second)))
-                holder.b.ivIcon.setImageDrawable(runCatching { packageManager.getApplicationIcon(pkg) }.getOrNull())
-                holder.b.root.setOnClickListener { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))) }
+                val app = ActivityMonitorResults.apps[position]
+                holder.b.tvName.text = app.label
+                val minutes = app.foregroundMs / 60_000.0
+                val duration = if (minutes < 60.0)
+                    getString(com.example.basekotlin.R.string.port_duration_minutes,
+                        String.format(Locale.getDefault(), "%.1f", minutes))
+                else getString(com.example.basekotlin.R.string.port_duration_hours,
+                    String.format(Locale.getDefault(), "%.1f", minutes / 60.0))
+                holder.b.tvDetails.text = getString(com.example.basekotlin.R.string.port_activity_details,
+                    DateFormat.getMediumDateFormat(this@ActivityMonitorAppsActivity).format(Date(app.lastLaunch)),
+                    duration, app.launches)
+                holder.b.tvLastUsed.visibility = View.GONE
+                holder.b.ivIcon.setImageDrawable(runCatching { packageManager.getApplicationIcon(app.packageName) }.getOrNull())
+                holder.b.root.setOnClickListener { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))) }
             }
         }
     }

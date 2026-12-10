@@ -28,6 +28,7 @@ object ImageCleanupScanner {
 
     suspend fun similar(context: Context): List<StorageFile> = withContext(Dispatchers.IO) {
         val items = OptimizerScanner.scan(context, OptimizerKind.PHOTO)
+        val pixelAreas = items.associate { it.path to it.width.toLong() * it.height }
         val groups = mutableListOf<MutableList<Pair<StorageFile, Long>>>()
         for (item in items) {
             val hash = hashOf(item.path) ?: continue
@@ -36,7 +37,8 @@ object ImageCleanupScanner {
             if (group == null) groups.add(mutableListOf(file to hash)) else group.add(file to hash)
         }
         val matches = groups.filter { it.size > 1 }.map { group ->
-            group.map { it.first }.sortedByDescending { it.sizeBytes }
+            group.map { it.first }.sortedWith(compareByDescending<StorageFile> { pixelAreas[it.path] ?: 0L }
+                .thenByDescending { it.sizeBytes })
         }
         ImageScanResults.similarGroups = matches
         matches.flatten().also { ImageScanResults.similar = it }

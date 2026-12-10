@@ -3,6 +3,7 @@ package com.example.basekotlin.ui.main.home
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -13,6 +14,7 @@ import com.example.basekotlin.data.optimizer.OptimizerKind
 import com.example.basekotlin.data.optimizer.OptimizerScanner
 import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 internal object OptimizerScanResults {
     var items: List<OptimizerItem> = emptyList()
@@ -29,21 +31,29 @@ class OptimizerScanActivity : AppCompatActivity() {
         val video = intent.getBooleanExtra(OptimizerActivity.EXTRA_VIDEO, false)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         b.tvTitle.setText(if (video) R.string.port_optimizer_videos else R.string.port_optimizer_photos)
-        b.ivArt.setImageResource(if (video) R.drawable.ic_cleanup_videos else R.drawable.ic_cleanup_photos)
-        b.btnBack.setOnClickListener { finish() }
+        Glide.with(this).load(if (video) "file:///android_asset/ui/cleanup/video_scan_sample.jpg"
+            else "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg").into(b.ivArt)
+        installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f
         b.btnViewFiles.setOnClickListener {
             startActivity(Intent(this, OptimizerActivity::class.java).putExtra(OptimizerActivity.EXTRA_VIDEO, video))
+            finish()
         }
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800; repeatCount = ValueAnimator.INFINITE
-            addUpdateListener { b.ringScan.sweep = it.animatedValue as Float }; start()
+            addUpdateListener {
+                val angle = it.animatedValue as Float
+                b.ringScan.sweep = angle
+                b.ivArt.updateScanMotion(angle)
+            }; start()
         }
         lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
             OptimizerScanResults.items = OptimizerScanner.scan(this@OptimizerScanActivity,
                 if (video) OptimizerKind.VIDEO else OptimizerKind.PHOTO)
             OptimizerScanResults.kind = if (video) OptimizerKind.VIDEO else OptimizerKind.PHOTO
+            delay((2000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             b.ringScan.sweep = 360f
             b.layoutScanning.visibility = View.GONE

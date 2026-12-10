@@ -3,6 +3,7 @@ package com.example.basekotlin.ui.main.home
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -11,6 +12,7 @@ import com.example.basekotlin.R
 import com.example.basekotlin.data.files.StorageFiles
 import com.example.basekotlin.data.similar.ImageCleanupScanner
 import com.example.basekotlin.databinding.ActivityFeatureScanBinding
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class FileScanActivity : AppCompatActivity() {
@@ -30,32 +32,43 @@ class FileScanActivity : AppCompatActivity() {
             SCREENSHOT -> R.string.port_screenshots
             else -> R.string.port_large_files
         })
-        binding.ivArt.setImageResource(when (mode) {
-            DUPLICATE -> R.drawable.ic_home_duplicate
-            SIMILAR -> R.drawable.ic_cleanup_similar
-            SCREENSHOT -> R.drawable.ic_cleanup_screenshot
-            else -> R.drawable.ic_home_large_files
-        })
-        binding.btnBack.setOnClickListener { finish() }
+        Glide.with(this).load(when (mode) {
+            DUPLICATE -> "file:///android_asset/ui/cleanup/scan_files.webp"
+            LARGE -> "file:///android_asset/ui/cleanup/scan_folder.webp"
+            else -> "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg"
+        }).into(binding.ivArt)
+        installScanBack(binding.btnBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.isEnabled = false
         binding.btnViewFiles.alpha = .5f
         binding.btnViewFiles.setOnClickListener {
             startActivity(Intent(this, if (mode == SIMILAR || mode == SCREENSHOT) SimilarPhotosActivity::class.java else FeatureFilesActivity::class.java)
                 .putExtra(EXTRA_MODE, mode))
+            finish()
         }
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800
             repeatCount = ValueAnimator.INFINITE
-            addUpdateListener { binding.ringScan.sweep = it.animatedValue as Float }
+            addUpdateListener {
+                val angle = it.animatedValue as Float
+                binding.ringScan.sweep = angle
+                binding.ivArt.updateScanMotion(angle)
+            }
             start()
         }
         lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
             val count = when (mode) {
                 DUPLICATE -> StorageFiles.duplicateGroups().sumOf { it.size }
                 SIMILAR -> ImageCleanupScanner.similar(this@FileScanActivity).size
                 SCREENSHOT -> ImageCleanupScanner.screenshots(this@FileScanActivity).size
                 else -> StorageFiles.largeFiles().size
             }
+            val minimumMs = when (mode) {
+                DUPLICATE -> 4200L
+                LARGE -> 3000L
+                else -> 2000L
+            }
+            delay((minimumMs - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             binding.ringScan.sweep = 360f
             binding.layoutScanning.visibility = View.GONE

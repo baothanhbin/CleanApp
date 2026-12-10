@@ -23,6 +23,8 @@ class DeleteDialog(
     }
 
     override fun bindView() {
+        binding.tvDeleteMessage.setSingleLine(false)
+        binding.tvDeleteMessage.ellipsize = null
         binding.tvDeleteTitle.text = title
         binding.tvDeleteMessage.text = message
         binding.btnCancel.tap { dismiss() }

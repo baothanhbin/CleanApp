@@ -16,6 +16,7 @@ import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerPreviewBinding
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 
 internal object OptimizerSelection {
     var kind = OptimizerKind.PHOTO
@@ -30,6 +31,7 @@ class OptimizerPreviewActivity : AppCompatActivity() {
     private lateinit var b: ActivityOptimizerPreviewBinding
     private var index = 0
     private var compressing = false
+    private var estimateJob: Job? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityOptimizerPreviewBinding.inflate(layoutInflater)
@@ -76,11 +78,17 @@ class OptimizerPreviewActivity : AppCompatActivity() {
         val item = OptimizerSelection.items[index]
         val percent = OptimizerSelection.qualityPercent
         b.tvQuality.text = getString(com.example.basekotlin.R.string.port_quality_percent, percent)
-        b.tvCompressed.text = getString(com.example.basekotlin.R.string.port_estimated_size,
-            Formatter.formatFileSize(this, item.sizeBytes * percent / 100))
+        estimateJob?.cancel()
+        estimateJob = lifecycleScope.launch {
+            val bytes = MediaCompressor.estimateBytes(item, OptimizerSelection.kind,
+                OptimizerSelection.resolution, percent)
+            b.tvCompressed.text = getString(com.example.basekotlin.R.string.port_estimated_size,
+                Formatter.formatFileSize(this@OptimizerPreviewActivity, bytes))
+        }
     }
     private fun compress() {
         if (compressing) return
+        estimateJob?.cancel()
         compressing = true
         b.btnCompress.isEnabled = false
         b.seekQuality.isEnabled = false

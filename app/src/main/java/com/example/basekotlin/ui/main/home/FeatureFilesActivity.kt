@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import android.view.LayoutInflater
 import android.widget.PopupMenu
 import android.view.View
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,6 +20,7 @@ import com.example.basekotlin.data.files.StorageFile
 import com.example.basekotlin.data.similar.ImageScanResults
 import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemPortFileEntryBinding
+import com.example.basekotlin.dialog.delete.DeleteDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -31,6 +31,7 @@ class FeatureFilesActivity : AppCompatActivity() {
     private var mode: String = FileScanActivity.LARGE
     private var files: List<StorageFile> = emptyList()
     private var allFiles: List<StorageFile> = emptyList()
+    private var groupStarts: Map<Int, Set<String>> = emptyMap()
     private var typeIndex = 0
     private var sizeIndex = 0
     private var timeIndex = 0
@@ -47,6 +48,11 @@ class FeatureFilesActivity : AppCompatActivity() {
         R.string.port_filter_last_3_months, R.string.port_filter_last_6_months, R.string.port_filter_last_1_year
     ).map(::getString) }
     private val selected = mutableSetOf<String>()
+    private var deleting = false
+    private val photoExtensions = setOf("jpg", "png", "jpeg", "bmp", "heic", "cr2", "eps", "tif", "tiff", "svg", "nef", "gif", "psd", "raw", "webp")
+    private val videoExtensions = setOf("mp4", "mkv", "avi", "mov", "qt", "rmvb", "swf", "flv", "3gp", "ts", "mpg", "mpeg", "m4v", "m2v", "f4v", "ogv", "3g2", "webm", "divx", "mts", "vob")
+    private val audioExtensions = setOf("mp3", "wav", "flac", "m4a", "opus")
+    private val appExtensions = setOf("apk", "apks", "xapk")
     private lateinit var adapter: FileAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,6 +72,17 @@ class FeatureFilesActivity : AppCompatActivity() {
             FileScanActivity.SIMILAR -> ImageScanResults.similar
             FileScanActivity.SCREENSHOT -> ImageScanResults.screenshots
             else -> FileScanResults.largeFiles
+        }
+        if (mode == FileScanActivity.DUPLICATE) {
+            var offset = 0
+            groupStarts = buildMap {
+                FileScanResults.duplicates.forEach { group ->
+                    if (group.isNotEmpty()) put(offset, group.map { it.path }.toSet())
+                    offset += group.size
+                }
+            }
+        } else if (mode == FileScanActivity.LARGE && files.isNotEmpty()) {
+            groupStarts = mapOf(0 to files.map { it.path }.toSet())
         }
         allFiles = files
         adapter = FileAdapter()
@@ -96,8 +113,8 @@ class FeatureFilesActivity : AppCompatActivity() {
         binding.btnSelectAll.visibility = if (files.isEmpty()) View.GONE else View.VISIBLE
         binding.ivSelectAll.setImageResource(if (files.isNotEmpty() && files.all { it.path in selected })
             R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
-        binding.btnDelete.isEnabled = selected.isNotEmpty()
-        binding.btnDelete.alpha = if (selected.isNotEmpty()) 1f else .5f
+        binding.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
+        binding.btnDelete.alpha = if (binding.btnDelete.isEnabled) 1f else .5f
         binding.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
             else getString(R.string.port_delete_count, selected.size)
     }
@@ -123,30 +140,32 @@ class FeatureFilesActivity : AppCompatActivity() {
         files = allFiles.filter { file ->
             val ext = file.name.substringAfterLast('.', "").lowercase()
             val kind = when (ext) {
-                "jpg", "jpeg", "png", "webp", "heic", "gif" -> 1
-                "mp4", "mkv", "mov", "avi", "webm" -> 2
-                "mp3", "m4a", "wav", "aac", "flac", "ogg" -> 3
-                "apk", "apks", "xapk" -> 4
+                in photoExtensions -> 1
+                in videoExtensions -> 2
+                in audioExtensions -> 3
+                in appExtensions -> 4
                 else -> 5
             }
             (typeIndex == 0 || kind == typeIndex) && file.sizeBytes >= minSize &&
                 (days == null || now - file.modified <= days * 86_400_000L)
         }
+        selected.retainAll(files.map { it.path }.toSet())
+        groupStarts = if (files.isEmpty()) emptyMap() else mapOf(0 to files.map { it.path }.toSet())
         adapter.notifyDataSetChanged()
         renderCount()
     }
 
     private fun confirmDelete() {
-        if (selected.isEmpty()) return
-        AlertDialog.Builder(this).setTitle(R.string.delete)
-            .setMessage(R.string.port_delete_files_confirm)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.delete) { _, _ -> deleteSelected() }.show()
+        if (selected.isEmpty() || deleting) return
+        DeleteDialog(this, getString(R.string.port_delete_confirmation),
+            getString(R.string.port_delete_confirmation_message)) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
+        if (deleting) return
+        deleting = true
         val paths = selected.toSet()
-        binding.btnDelete.isEnabled = false
+        renderCount()
         lifecycleScope.launch {
             val deleted = withContext(Dispatchers.IO) {
                 val root = Environment.getExternalStorageDirectory().canonicalFile
@@ -163,9 +182,12 @@ class FeatureFilesActivity : AppCompatActivity() {
             allFiles = allFiles.filterNot { it.path in deletedPaths }
             files = files.filterNot { it.path in deletedPaths }
             selected.removeAll(deletedPaths.toSet())
+            deleting = false
             adapter.notifyDataSetChanged()
             renderCount()
             if (deleted.isNotEmpty()) {
+                if (mode == FileScanActivity.DUPLICATE) FileScanResults.duplicates = emptyList()
+                else FileScanResults.largeFiles = emptyList()
                 startActivity(Intent(this@FeatureFilesActivity, FeatureDeletedActivity::class.java)
                     .putExtra(FeatureResultActivity.EXTRA_SOURCE, mode)
                     .putExtra(FeatureResultActivity.EXTRA_FREED_BYTES, deleted.sumOf { it.second }))
@@ -183,10 +205,10 @@ class FeatureFilesActivity : AppCompatActivity() {
             val file = files[position]
             val extension = file.name.substringAfterLast('.', "").lowercase()
             val icon = when (extension) {
-                "jpg", "jpeg", "png", "webp", "heic", "gif" -> R.drawable.ic_file_photo
-                "mp4", "mkv", "mov", "avi", "webm" -> R.drawable.ic_file_video
-                "mp3", "m4a", "wav", "aac", "flac", "ogg" -> R.drawable.ic_file_audio
-                "apk", "apks", "xapk" -> R.drawable.ic_file_app
+                in photoExtensions -> R.drawable.ic_file_photo
+                in videoExtensions -> R.drawable.ic_file_video
+                in audioExtensions -> R.drawable.ic_file_audio
+                in appExtensions -> R.drawable.ic_file_app
                 else -> R.drawable.ic_file_other
             }
             holder.b.ivIcon.setImageResource(icon)
@@ -198,10 +220,20 @@ class FeatureFilesActivity : AppCompatActivity() {
             holder.b.tvSize.text = Formatter.formatFileSize(this@FeatureFilesActivity, file.sizeBytes)
             holder.b.ivCheck.setImageResource(if (file.path in selected)
                 R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
-            holder.b.root.setOnClickListener {
+            val groupPaths = groupStarts[position]
+            holder.b.groupHeader.visibility = if (groupPaths == null) View.GONE else View.VISIBLE
+            holder.b.ivGroupCheck.setImageResource(if (groupPaths != null && selected.containsAll(groupPaths))
+                R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
+            holder.b.groupHeader.setOnClickListener {
+                if (groupPaths == null) return@setOnClickListener
+                if (selected.containsAll(groupPaths)) selected.removeAll(groupPaths) else selected.addAll(groupPaths)
+                notifyDataSetChanged()
+                renderCount()
+            }
+            holder.b.fileCard.setOnClickListener {
                 if (!selected.add(file.path)) selected.remove(file.path)
                 val row = holder.bindingAdapterPosition
-                if (row != RecyclerView.NO_POSITION) notifyItemChanged(row)
+                if (row != RecyclerView.NO_POSITION) notifyDataSetChanged()
                 renderCount()
             }
         }

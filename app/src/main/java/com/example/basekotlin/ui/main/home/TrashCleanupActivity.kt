@@ -33,7 +33,7 @@ class TrashCleanupActivity : AppCompatActivity() {
             }
         })
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        binding.btnBack.setOnClickListener { finish() }
+        binding.btnBack.setOnClickListener { if (!cleaning) finish() }
         binding.btnCleanUp.setOnClickListener { clean() }
         val cached = JunkRepository.lastResult
         if (cached != null) showResult(cached) else scan()
@@ -84,7 +84,7 @@ class TrashCleanupActivity : AppCompatActivity() {
         binding.ringScan.sweep = if (total > 0L) bytes * 360f / total else 0f
         binding.btnCleanUp.text = getString(R.string.trash_clean_up_button, Formatter.formatFileSize(this, bytes))
         binding.btnCleanUp.isEnabled = bytes > 0L && !cleaning
-        binding.btnCleanUp.alpha = if (bytes > 0L) 1f else .5f
+        binding.btnCleanUp.alpha = if (binding.btnCleanUp.isEnabled) 1f else .5f
     }
 
     private fun clean() {

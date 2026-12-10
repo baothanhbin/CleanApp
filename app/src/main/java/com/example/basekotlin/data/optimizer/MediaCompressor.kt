@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaScannerConnection
+import android.media.MediaExtractor
+import java.nio.ByteBuffer
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Presentation
@@ -20,11 +22,82 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.io.ByteArrayOutputStream
 import kotlin.coroutines.resume
 import kotlin.math.min
 import kotlin.math.roundToInt
 
 object MediaCompressor {
+    suspend fun estimateBytes(item: OptimizerItem, kind: OptimizerKind,
+                              resolution: OptimizerResolution, qualityPercent: Int): Long = withContext(Dispatchers.IO) {
+        if (kind == OptimizerKind.VIDEO) {
+            val audioBytes = measuredAudioBytes(item)
+            val duration = item.durationMs
+            val estimatedAudio = when {
+                audioBytes >= 0 -> audioBytes.coerceAtMost(item.sizeBytes)
+                duration > 0 -> (128_000L * duration / 8_000L).coerceAtMost(item.sizeBytes / 4)
+                else -> 0L
+            }
+            val shortSide = min(item.width, item.height)
+            val ratio = if (shortSide > resolution.shortSide) resolution.shortSide.toFloat() / shortSide else 1f
+            val width = ((item.width * ratio).roundToInt() / 2) * 2
+            val height = ((item.height * ratio).roundToInt() / 2) * 2
+            val bitrate = if (duration <= 0 || item.sizeBytes <= 0) {
+                (width.toLong() * height * 30 * 0.2 * qualityPercent / 100).toLong().coerceAtLeast(300_000L)
+            } else {
+                (((qualityPercent * item.sizeBytes / 100.0) - estimatedAudio) * 8_000.0 / duration)
+                    .toLong().coerceAtLeast(64_000L)
+            }
+            return@withContext bitrate * duration / 8_000L + estimatedAudio
+        }
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(item.path, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext item.sizeBytes
+        val sample = (min(bounds.outWidth, bounds.outHeight) / resolution.shortSide).coerceAtLeast(1)
+        val decoded = BitmapFactory.decodeFile(item.path,
+            BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@withContext item.sizeBytes
+        try {
+            val ratio = min(1f, resolution.shortSide.toFloat() / min(decoded.width, decoded.height))
+            val scaled = if (ratio < 1f) Bitmap.createScaledBitmap(decoded,
+                (decoded.width * ratio).roundToInt().coerceAtLeast(1),
+                (decoded.height * ratio).roundToInt().coerceAtLeast(1), true) else decoded
+            try {
+                ByteArrayOutputStream().use { stream ->
+                    scaled.compress(Bitmap.CompressFormat.JPEG, qualityPercent.coerceIn(10, 99), stream)
+                    stream.size().toLong()
+                }
+            } finally {
+                if (scaled !== decoded) scaled.recycle()
+            }
+        } finally {
+            decoded.recycle()
+        }
+    }
+
+    private fun measuredAudioBytes(item: OptimizerItem): Long {
+        val extractor = MediaExtractor()
+        return try {
+            extractor.setDataSource(item.path)
+            val track = (0 until extractor.trackCount).firstOrNull { index ->
+                extractor.getTrackFormat(index).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("audio/") == true
+            } ?: return 0L
+            extractor.selectTrack(track)
+            val buffer = ByteBuffer.allocate(1_048_576)
+            var total = 0L
+            while (true) {
+                val bytes = extractor.readSampleData(buffer, 0)
+                if (bytes < 0) break
+                total += bytes
+                extractor.advance()
+            }
+            total
+        } catch (_: Exception) {
+            -1L
+        } finally {
+            extractor.release()
+        }
+    }
+
     suspend fun compressPhoto(context: Context, item: OptimizerItem, resolution: OptimizerResolution,
                               quality: OptimizerQuality, mode: OptimizerSaveMode, qualityPercent: Int = quality.percent): File? = withContext(Dispatchers.IO) {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

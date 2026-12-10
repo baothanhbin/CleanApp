@@ -18,7 +18,7 @@ object FileScanResults {
 
 object StorageFiles {
     const val LARGE_FILE_MIN_BYTES = 10_000_000L
-    private const val MAX_DEPTH = 24
+    private const val MAX_DEPTH = 12
 
     suspend fun largeFiles(): List<StorageFile> = withContext(Dispatchers.IO) {
         walk().filter { it.sizeBytes >= LARGE_FILE_MIN_BYTES }

@@ -1,23 +1,17 @@
 package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
 import android.text.format.Formatter
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.databinding.ActivityFeatureResultBinding
-import com.example.basekotlin.permission.StorageAccess
+import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 
 class FeatureResultActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFeatureResultBinding
-    private var pending: Suggestion? = null
-    private val legacyStorageLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()) {
-        if (StorageAccess.hasAccess(this)) pending?.let { open(it) }
-    }
+    private val permissionGate = FeaturePermissionGate(this)
     private enum class Suggestion(val titleRes: Int, val descRes: Int, val icon: Int) {
         LARGE(R.string.port_ui_large_files, R.string.port_ui_find_files_taking_up_space, R.drawable.ic_home_large_files),
         SIMILAR(R.string.port_ui_similar_photos, R.string.port_ui_find_and_remove_repeated_photos, R.drawable.ic_cleanup_similar),
@@ -63,14 +57,10 @@ class FeatureResultActivity : AppCompatActivity() {
     }
 
     private fun open(suggestion: Suggestion) {
-        if (!StorageAccess.hasAccess(this)) {
-            pending = suggestion
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                startActivity(StorageAccess.settingsIntent(this))
-            else legacyStorageLauncher.launch(StorageAccess.legacyPermissions)
-            return
-        }
-        pending = null
+        permissionGate.runWithAccess { openGranted(suggestion) }
+    }
+
+    private fun openGranted(suggestion: Suggestion) {
         when (suggestion) {
             Suggestion.PHOTO, Suggestion.VIDEO -> startActivity(Intent(this, OptimizerScanActivity::class.java)
                 .putExtra(OptimizerActivity.EXTRA_VIDEO, suggestion == Suggestion.VIDEO))
@@ -85,7 +75,7 @@ class FeatureResultActivity : AppCompatActivity() {
     }
     override fun onResume() {
         super.onResume()
-        if (StorageAccess.hasAccess(this)) pending?.let { open(it) }
+        permissionGate.refresh()
     }
     companion object {
         const val EXTRA_SOURCE = "EXTRA_SOURCE"

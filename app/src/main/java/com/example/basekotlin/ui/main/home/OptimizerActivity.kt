@@ -11,7 +11,6 @@ import android.text.format.Formatter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.PopupMenu
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -26,20 +25,28 @@ import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.data.optimizer.OptimizerScanner
 import com.example.basekotlin.databinding.ActivityOptimizerSelectBinding
 import com.example.basekotlin.databinding.ItemPortOptimizerThumbBinding
+import com.example.basekotlin.dialog.delete.DeleteDialog
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class OptimizerActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOptimizerSelectBinding
     private var kind = OptimizerKind.PHOTO
     private var items: List<OptimizerItem> = emptyList()
     private var allItems: List<OptimizerItem> = emptyList()
+    private var groupStarts: Map<Int, Pair<String, Set<String>>> = emptyMap()
     private var filterIndex = 0
     private val selected = mutableSetOf<String>()
     private lateinit var adapter: ItemAdapter
     private var compressing = false
+    private var deleting = false
     private var openedPreview = false
     private val deleteLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) afterDelete()
+        deleting = false
+        renderSelection()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -96,8 +103,11 @@ class OptimizerActivity : AppCompatActivity() {
         if (openedPreview && ::binding.isInitialized) {
             openedPreview = false
             lifecycleScope.launch {
-                allItems = OptimizerScanner.scan(this@OptimizerActivity, kind)
-                selected.clear()
+                val refreshed = OptimizerScanner.scan(this@OptimizerActivity, kind)
+                if (refreshed.map { it.path to it.sizeBytes } != allItems.map { it.path to it.sizeBytes }) {
+                    selected.clear()
+                }
+                allItems = refreshed
                 applyFilter()
             }
         }
@@ -108,7 +118,16 @@ class OptimizerActivity : AppCompatActivity() {
             else listOf(5_000_000L, 10_000_000L, 50_000_000L, Long.MAX_VALUE)
         val min = if (filterIndex == 0) 0L else edges[filterIndex - 1]
         val max = if (filterIndex == 0) Long.MAX_VALUE else edges[filterIndex]
-        items = allItems.filter { it.sizeBytes in min..max }
+        items = allItems.filter { it.sizeBytes >= min && it.sizeBytes < max }
+        selected.retainAll(items.map { it.path }.toSet())
+        val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        var offset = 0
+        groupStarts = buildMap {
+            items.groupBy { formatter.format(Date(it.added)) }.forEach { (date, group) ->
+                put(offset, date to group.map { it.path }.toSet())
+                offset += group.size
+            }
+        }
         adapter.notifyDataSetChanged()
         renderSelection()
     }
@@ -118,21 +137,22 @@ class OptimizerActivity : AppCompatActivity() {
             getString(R.string.port_found_files, items.size), selected.size)
         binding.btnCompress.isEnabled = selected.isNotEmpty() && !compressing
         binding.btnCompress.alpha = if (binding.btnCompress.isEnabled) 1f else .5f
-        binding.btnDelete.isEnabled = selected.isNotEmpty() && !compressing
+        binding.btnDelete.isEnabled = selected.isNotEmpty() && !compressing && !deleting
         binding.btnDelete.alpha = if (binding.btnDelete.isEnabled) 1f else .5f
     }
 
     private fun confirmDelete() {
-        if (selected.isEmpty()) return
-        AlertDialog.Builder(this).setTitle(R.string.delete)
-            .setMessage(R.string.port_delete_files_confirm)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.delete) { _, _ -> deleteSelected() }.show()
+        if (selected.isEmpty() || deleting) return
+        DeleteDialog(this, getString(R.string.port_delete_confirmation),
+            getString(R.string.port_delete_confirmation_message)) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
+        if (deleting) return
         val chosen = allItems.filter { it.path in selected }
         if (chosen.isEmpty()) return
+        deleting = true
+        renderSelection()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val pending = MediaStore.createDeleteRequest(contentResolver, chosen.map { it.uri })
             deleteLauncher.launch(IntentSenderRequest.Builder(pending.intentSender).build())
@@ -140,6 +160,8 @@ class OptimizerActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 chosen.forEach { runCatching { contentResolver.delete(it.uri, null, null) } }
                 afterDelete()
+                deleting = false
+                renderSelection()
             }
         }
     }
@@ -166,7 +188,21 @@ class OptimizerActivity : AppCompatActivity() {
             holder.binding.checkBox.isChecked = item.path in selected
             holder.binding.checkBox.setOnCheckedChangeListener { _, checked ->
                 if (checked) selected.add(item.path) else selected.remove(item.path)
+                adapter.notifyDataSetChanged()
                 renderSelection()
+            }
+            val group = groupStarts[position]
+            holder.binding.groupHeader.visibility = if (group == null) android.view.View.GONE else android.view.View.VISIBLE
+            if (group != null) {
+                holder.binding.tvGroupDate.text = group.first
+                holder.binding.ivGroupCheck.setImageResource(if (selected.containsAll(group.second))
+                    R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
+                holder.binding.groupHeader.setOnClickListener {
+                    if (selected.containsAll(group.second)) selected.removeAll(group.second)
+                    else selected.addAll(group.second)
+                    adapter.notifyDataSetChanged()
+                    renderSelection()
+                }
             }
             holder.binding.ivThumb.setOnClickListener {
                 startActivity(Intent(this@OptimizerActivity, OptimizerInfoActivity::class.java)
