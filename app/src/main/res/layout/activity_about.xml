@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <!-- Header Section -->
+    <com.example.basekotlin.widget.GlassCard
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:cornerRadius="@dimen/glass_radius_pill"
+        app:glassDynamicBackground="false"
+        app:glassPreset="dark_regular"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+        <!-- Back Button -->
+        <com.example.basekotlin.widget.GlassBtn
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/guide_app"
+            android:padding="0dp"
+            app:cornerRadius="@dimen/glass_radius_pill"
+            app:glassBtnIconSize="24dp"
+            app:glassBtnIconStart="@drawable/ic_back"
+            app:glassDynamicBackground="false"
+            app:glassPreset="dark_clear" />
+
+        <!-- Title Container -->
+        <LinearLayout
+            android:id="@+id/layoutTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/anton_regular"
+                android:singleLine="true"
+                android:text="@string/about"
+                android:textColor="@color/white"
+                android:textSize="22sp" />
+
+        </LinearLayout>
+
+        <!-- Balance Spacer -->
+        <Space
+            android:layout_width="48dp"
+            android:layout_height="48dp" />
+
+        </LinearLayout>
+    </com.example.basekotlin.widget.GlassCard>
+
+    <ImageView
+        android:id="@+id/img_app"
+        android:layout_width="@dimen/_104sdp"
+        android:layout_height="@dimen/_104sdp"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:background="@drawable/logo_app"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topBar"
+        tools:ignore="ImageContrastCheck" />
+
+    <TextView
+        android:id="@+id/tvVersion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:fontFamily="@font/outfit_semibold"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:includeFontPadding="false"
+        android:text="@string/version"
+        android:textSize="@dimen/_12ssp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/img_app" />
+
+    <TextView
+        android:id="@+id/tv_policy"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:fontFamily="@font/outfit_medium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="@dimen/_8sdp"
+        android:text="@string/privacy_policy"
+        android:textColor="@color/chill_green_70"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvVersion"
+        tools:ignore="TextContrastCheck"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="color_progress_splash">#160B0B</color>
+
+    <color name="color_3A5EA3">#3A5EA3</color>
+    <color name="color_main">#3A5EA3</color>
+    <color name="language_start_bg">#10120F</color>
+    <color name="language_text_selected">#A6E35D</color>
+    <color name="chill_green_5">#081400</color>
+    <color name="chill_green_35">#347800</color>
+    <color name="chill_green_40">#3C8B00</color>
+    <color name="chill_green_70">#85DC32</color>
+    <color name="chill_green_40_tranference">#CC3C8B00</color>
+    <color name="chip_channel">#CC000E00</color>
+    <color name="quantum_purple_primary_95">#F7EEFF</color>
+    <color name="border_glass_light">#4DFFFFFF</color>
+    <color name="glass_tint_dark_regular">#8C1C1C1C</color>
+    <color name="glass_tint_dark_clear">#4D262626</color>
+    <color name="glass_tint_dark_deep">#B3000000</color>
+    <color name="glass_tint_primary">#663C8B00</color>
+    <color name="glass_btn_text_over_dark">#FFFFFFFF</color>
+    <color name="glass_btn_text_over_light">#DE000000</color>
+    <color name="glass_btn_text_shadow">#80000000</color>
+    <color name="nav_glow_center">#CCFECF42</color>
+    <color name="nav_icon_inactive">#FECF42</color>
+    <color name="nav_active_gradient_start">#FECF42</color>
+    <color name="nav_active_gradient_end">#FDA000</color>
+    <color name="nav_glow_mid">#59FDA000</color>
+    <color name="nav_glow_end">#00FDA000</color>
+    <color name="nav_rim_highlight_top">#4DFFFFFF</color>
+    <color name="nav_rim_highlight_mid">#1FEFEFEF</color>
+    <color name="nav_rim_highlight_bottom">#33FFFFFF</color>
+</resources>

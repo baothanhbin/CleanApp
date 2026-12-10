@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--    text activity intro-->
+    <string name="cannot_access_this_file">No puedo acceder a este archivo</string>
+    <string name="something_went_wrong">algo salió mal</string>
+    <string name="string_language">Idioma</string>
+    <string name="update_available">Actualización disponible</string>
+    <string name="what_s_new">Qué hay de nuevo</string>
+    <string name="to_use_this_app_download_the_latest_version">Para utilizar esta aplicación, descargue la última versión.</string>
+    <string name="update">Actualizar</string>
+    <string name="retry">Rever</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">Gracias por tomarse el tiempo para calificarnos. Realmente lo aprecio.</string>
+    <string name="txt_language">Idioma</string>
+    <string name="are_you_sure_you_want_to_exit">¿Estás seguro de que quieres salir?</string>
+    <string name="please_check_your_internet_connection_and_try_again">Por favor verifique su conexión a Internet e inténtelo nuevamente.</string>
+    <string name="got_it">Entiendo</string>
+    <string name="get_started">Empezar</string>
+    <string name="history">Historia</string>
+    <string name="clear_history">Borrar historial</string>
+    <string name="rating">Clasificación</string>
+    <string name="chat">Charlar</string>
+    <string name="title_intro_1">Colección gigantesca</string>
+    <string name="title_intro_2">Disfruta de nuestros cortos diarios</string>
+    <string name="title_intro_3">Guarde sus pantalones cortos</string>
+    <string name="content_intro_1">Contenido</string>
+    <string name="content_intro_2">Contenido</string>
+    <string name="content_intro_3">Contenido</string>
+    <string name="description_intro_1">Tantos cortometrajes te están esperando.</string>
+    <string name="description_intro_2">Pantalones cortos de gran calidad para ti todos los días.</string>
+    <string name="description_intro_3">Marca tu drama favorito y síguelo.</string>
+</resources>

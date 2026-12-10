@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="glass_radius_pill">999dp</dimen>
+    <dimen name="glass_radius_panel">20dp</dimen>
+    <dimen name="glass_bevel_default">14dp</dimen>
+    <dimen name="glass_refraction_default">12dp</dimen>
+    <dimen name="glass_btn_min_height">40dp</dimen>
+    <dimen name="glass_btn_padding_horizontal">18dp</dimen>
+    <dimen name="glass_btn_padding_vertical">10dp</dimen>
+    <dimen name="glass_btn_icon_only_padding">10dp</dimen>
+    <dimen name="glass_btn_text_size">14sp</dimen>
+    <dimen name="glass_btn_icon_size">20dp</dimen>
+    <dimen name="glass_btn_icon_padding">8dp</dimen>
+    <dimen name="glass_btn_loading_size">18dp</dimen>
+</resources>

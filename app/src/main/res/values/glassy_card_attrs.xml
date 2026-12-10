@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="GlassyCardView">
+        <attr name="cornerRadius" format="dimension" />
+        <attr name="glassBackground" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassCard">
+        <attr name="glassPreset" format="enum">
+            <enum name="dark_regular" value="0" />
+            <enum name="dark_clear" value="1" />
+            <enum name="dark_deep" value="2" />
+            <enum name="tinted" value="3" />
+        </attr>
+        <attr name="glassDynamicBackground" format="boolean" />
+        <attr name="glassPressEnabled" format="boolean" />
+        <attr name="glassPressScale" format="float" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassBtn">
+        <attr name="android:text" />
+        <attr name="android:textSize" />
+        <attr name="android:textColor" />
+        <attr name="android:fontFamily" />
+        <attr name="android:enabled" />
+        <attr name="glassBtnIconStart" format="reference" />
+        <attr name="glassBtnIconEnd" format="reference" />
+        <attr name="glassBtnIconSize" format="dimension" />
+        <attr name="glassBtnIconPadding" format="dimension" />
+        <attr name="glassBtnIconTint" format="color" />
+        <attr name="glassBtnIconTintEnabled" format="boolean" />
+        <attr name="glassBtnTextAllCaps" format="boolean" />
+    </declare-styleable>
+</resources>

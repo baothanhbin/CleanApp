@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--    text activity intro-->
+    <string name="cannot_access_this_file">Não é possível acessar este arquivo</string>
+    <string name="something_went_wrong">Algo deu errado</string>
+    <string name="string_language">Linguagem</string>
+    <string name="update_available">Atualização disponível</string>
+    <string name="what_s_new">O que há de novo</string>
+    <string name="to_use_this_app_download_the_latest_version">Para usar este aplicativo, baixe a versão mais recente</string>
+    <string name="update">Atualizar</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">Obrigado por reservar um tempo para nos avaliar. Eu realmente aprecio isso.</string>
+    <string name="txt_language">Linguagem</string>
+    <string name="are_you_sure_you_want_to_exit">Tem certeza de que deseja sair?</string>
+    <string name="please_check_your_internet_connection_and_try_again">Verifique sua conexão com a Internet e tente novamente</string>
+    <string name="got_it">Entendi</string>
+    <string name="get_started">Comece</string>
+    <string name="history">História</string>
+    <string name="clear_history">Limpar histórico</string>
+    <string name="rating">Avaliação</string>
+    <string name="chat">Bater papo</string>
+    <string name="title_intro_1">Coleção Gigantesca</string>
+    <string name="title_intro_2">Aproveite nossos curtas diários</string>
+    <string name="title_intro_3">Salve seus shorts</string>
+    <string name="content_intro_1">Contente</string>
+    <string name="content_intro_2">Contente</string>
+    <string name="content_intro_3">Contente</string>
+    <string name="description_intro_1">Tantos curtas-metragens estão esperando por você</string>
+    <string name="description_intro_2">Shorts de ótima qualidade para você todos os dias</string>
+    <string name="description_intro_3">Marque seu drama favorito e siga-o</string>
+</resources>

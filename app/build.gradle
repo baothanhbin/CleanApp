@@ -1,0 +1,260 @@
+plugins {
+    id 'com.android.application'
+    id("org.jetbrains.kotlin.android")
+    id 'kotlin-android'
+    id("com.google.devtools.ksp") version "2.1.0-1.0.29"
+    id 'kotlin-parcelize'
+    id 'com.google.dagger.hilt.android' version '2.57.1'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
+}
+        def key = "21f24ce47eb338cc666d344d438ec437"
+        def iv = "fed2bb7f32abe4cd361a28a9051475b9"
+
+        import com.android.build.gradle.internal.dsl.SigningConfig
+        import javax.crypto.Cipher
+        import javax.crypto.spec.IvParameterSpec
+        import javax.crypto.spec.SecretKeySpec
+        import java.security.KeyStore
+        import java.security.MessageDigest
+        
+
+android {
+    namespace 'com.example.basekotlin'
+    compileSdkVersion 36
+    signingConfigs {
+        debug {
+            keyAlias 'key_store_lib'
+            keyPassword 'vtd@123.net'
+            storePassword 'vtd@123.net'
+            storeFile file('key/key_store_lib')
+        }
+
+        prd_release {
+            keyAlias 'key_store_lib'
+            keyPassword 'vtd@123.net'
+            storePassword 'vtd@123.net'
+            storeFile file('key/key_store_lib')
+        }
+    }
+
+
+    defaultConfig {
+        applicationId "com.example.basekotlin"
+        minSdkVersion 29
+        targetSdkVersion 36
+        versionCode 100
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+        def formattedDate = new Date().format('MMM.dd.yyyy')
+        archivesBaseName = "ASD0xx_BaseProduct_v${versionName}(${versionCode})_${formattedDate}"
+    }
+
+    
+
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.prd_release
+            def sha256Encrypted = getSHA256FromSigningConfig(signingConfigs.prd_release, key, iv)
+            buildConfigField 'String', 'KEYSTORE_SHA256', "\"${sha256Encrypted}\""
+        }
+        debug {
+            debuggable true
+            minifyEnabled false
+            shrinkResources false
+            def sha256Encrypted = getSHA256FromSigningConfig(signingConfigs.debug, key, iv)
+            buildConfigField 'String', 'KEYSTORE_SHA256', "\"${sha256Encrypted}\""
+        }
+    }
+    
+
+    flavorDimensions 'default'
+    productFlavors {
+        for_dev_ {
+            dimension 'default'
+        }
+//        for_product_ {
+//            dimension 'default'
+//        }
+    }
+
+    sourceSets {
+        getByName('for_dev_') {
+            res.srcDirs = ['src/for_dev_/res']
+        }
+//        getByName('for_product_') {
+//            res.srcDirs = ['src/for_product_/res']
+//        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    bundle {
+        density {
+            enableSplit true
+        }
+        abi {
+            enableSplit true
+        }
+        language {
+            enableSplit false
+        }
+    }
+}
+
+dependencies {
+    // Dependency BOMs
+    implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
+    implementation(platform("com.squareup.okhttp3:okhttp-bom:4.12.0"))
+    
+    // AndroidX and Media
+    implementation "androidx.fragment:fragment-ktx:1.6.2"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.5.1"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
+    implementation 'androidx.activity:activity-ktx:1.13.0'
+    implementation 'androidx.activity:activity:1.12.2'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.9.0'
+    implementation 'androidx.lifecycle:lifecycle-service:2.10.0'
+    implementation 'androidx.navigation:navigation-fragment:2.9.8'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.9.8'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.media3:media3-database:1.7.1")
+    implementation("androidx.media3:media3-datasource:1.7.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.7.1")
+    implementation("androidx.media3:media3-exoplayer:1.7.1")
+    implementation("androidx.media3:media3-session:1.7.1")
+    implementation("androidx.media3:media3-ui:1.7.1")
+    implementation("androidx.media:media:1.7.0")
+    implementation("androidx.multidex:multidex:2.0.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-rxjava3:2.6.1")
+    
+    // Material Components
+    implementation 'com.google.android.material:material:1.13.0'
+    
+    // Firebase
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-config")
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-messaging")
+    
+    // Google Play services
+    implementation 'com.google.android.play:asset-delivery-ktx:2.2.2'
+    implementation 'com.google.android.play:review-ktx:2.0.1'
+    implementation("com.google.android.gms:play-services-ads:24.7.0")
+    implementation("com.google.android.play:review:2.0.2")
+    
+    // Ads and Facebook
+    implementation("com.facebook.android:facebook-android-sdk:latest.release")
+    implementation("com.google.ads.mediation:applovin:13.3.1.1")
+    implementation("com.google.ads.mediation:facebook:6.20.0.0")
+    implementation("com.google.ads.mediation:pangle:7.3.0.3.0")
+    
+    // Network and Retrofit
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    implementation 'com.squareup.retrofit2:adapter-rxjava3:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation("com.squareup.okhttp3:logging-interceptor")
+    implementation("com.squareup.okhttp3:okhttp")
+    
+    // Data and reactive libraries
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.0'
+    
+    // UI and utility libraries
+    implementation "com.android.billingclient:billing:9.1.0"
+    implementation "com.google.dagger:hilt-android:2.57.1"
+    implementation "com.intuit.sdp:sdp-android:1.1.0"
+    implementation "com.intuit.ssp:ssp-android:1.1.0"
+    implementation 'com.github.bumptech.glide:glide:4.15.1'
+    implementation 'com.github.Dimezis:BlurView:version-3.2.0'
+    implementation 'com.github.styropyr0:Prismal:v1.0.1'
+    implementation 'com.makeramen:roundedimageview:2.3.0'
+    implementation("com.facebook.shimmer:shimmer:0.5.0")
+    implementation("com.github.QWEA0:liquidglass:v2.0.11")
+    implementation("com.google.android.ump:user-messaging-platform:3.2.0")
+    implementation("com.tbuonomo:dotsindicator:5.1.0")
+    
+    // Project modules
+    implementation(project(":B9Ads"))
+    implementation(project(":B9Default"))
+    implementation(project(":B9UI"))
+    implementation(project(":B9Util"))
+    
+    // Annotation processors
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.13.2'
+    ksp "com.google.dagger:hilt-compiler:2.57.1"
+    ksp("androidx.room:room-compiler:2.6.1")
+    
+    // Testing
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+
+// === Các hàm helper chuyển nguyên bản sang Groovy ===
+def getSHA256FromSigningConfig(SigningConfig signingConfig, String key, String iv) {
+    if (signingConfig?.storeFile?.exists()) {
+        def sha256 = calculateSHA256(signingConfig.storeFile, signingConfig.storePassword, signingConfig.keyAlias)
+        return encrypt(sha256, key, iv)
+    } else {
+        throw new IllegalStateException("Keystore file not found")
+    }
+}
+
+def calculateSHA256(File keystoreFile, String password, String alias) {
+    if (!password || !alias) throw new IllegalArgumentException("Password and alias cannot be null")
+    def keystore = KeyStore.getInstance(KeyStore.getDefaultType())
+    keystoreFile.withInputStream { fis ->
+        keystore.load(fis, password.toCharArray())
+    }
+    def certificate = keystore.getCertificate(alias)
+    if (!certificate) throw new IllegalStateException("Certificate not found")
+    def digest = MessageDigest.getInstance("SHA-256")
+    def hash = digest.digest(certificate.encoded)
+    return hash.collect { String.format("%02X", it) }.join(':')
+}
+
+def encrypt(String input, String key, String iv) {
+    def ivParameterSpec = new IvParameterSpec(hexStringToByteArray(iv))
+    def secretKeySpec = new SecretKeySpec(hexStringToByteArray(key), "AES")
+    def cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
+    cipher.init(Cipher.ENCRYPT_MODE, secretKeySpec, ivParameterSpec)
+    def encrypted = cipher.doFinal(input.getBytes())
+    return Base64.encoder.encodeToString(encrypted)
+}
+
+def hexStringToByteArray(String hex) {
+    if (hex.length() % 2 != 0) throw new IllegalArgumentException("Hex string must have even length")
+    def bytes = new byte[hex.length() / 2]
+    for (int i = 0; i < hex.length(); i += 2) {
+        bytes[(int) (i / 2)] = (byte) Integer.parseInt(hex.substring(i, i + 2), 16)
+    }
+    return bytes
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--    text activity intro-->
+    <string name="cannot_access_this_file">इस फ़ाइल तक नहीं पहुंच सकता</string>
+    <string name="something_went_wrong">कुछ गलत हो गया</string>
+    <string name="string_language">भाषा</string>
+    <string name="update_available">उपलब्ध अद्यतन</string>
+    <string name="what_s_new">नया क्या है</string>
+    <string name="to_use_this_app_download_the_latest_version">इस ऐप का उपयोग करने के लिए, नवीनतम संस्करण डाउनलोड करें</string>
+    <string name="update">अद्यतन</string>
+    <string name="retry">पुन: प्रयास करें</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">हमें रेट करने के लिए समय निकालने के लिए धन्यवाद। मैं वास्तव में इसकी सराहना करता हूं।</string>
+    <string name="txt_language">भाषा</string>
+    <string name="are_you_sure_you_want_to_exit">क्या आप निश्चित हैं आपकी बाहर निकलने की इच्छा है?</string>
+    <string name="please_check_your_internet_connection_and_try_again">अपने इंटरनेट कनेक्शन की जाँच करें और पुन: प्रयास करें</string>
+    <string name="got_it">समझ गया</string>
+    <string name="get_started">शुरू हो जाओ</string>
+    <string name="history">इतिहास</string>
+    <string name="clear_history">इतिहास मिटा दें</string>
+    <string name="rating">रेटिंग</string>
+    <string name="chat">बात करना</string>
+    <string name="title_intro_1">विशाल संग्रह</string>
+    <string name="title_intro_2">हमारे दैनिक शॉर्ट्स का आनंद लें</string>
+    <string name="title_intro_3">अपने शॉर्ट्स सहेजें</string>
+    <string name="content_intro_1">सामग्री</string>
+    <string name="content_intro_2">सामग्री</string>
+    <string name="content_intro_3">सामग्री</string>
+    <string name="description_intro_1">बहुत सारी लघु फिल्में आपका इंतजार कर रही हैं</string>
+    <string name="description_intro_2">हर दिन आपके लिए बेहतरीन गुणवत्ता वाले शॉर्ट्स</string>
+    <string name="description_intro_3">अपने पसंदीदा नाटक को चिह्नित करें और उनका अनुसरण करें</string>
+</resources>
