@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.cleano.aicleaner.storagecleane.ui.components.AppGlassView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="@drawable/fg_ripple_radius_24"
+    app:cornerRadius="@dimen/_17sdp"
+    app:glassTint="@color/glass_social_blue_16">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/iv_icon"
+            android:layout_width="@dimen/_17sdp"
+            android:layout_height="@dimen/_17sdp"
+            android:contentDescription="@null"/>
+        <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+            android:textAppearance="@style/TextAppearance.CleanBoost.TitleSmallEmphasized"
+            android:gravity="center"
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            app:lineHeight="@dimen/_14ssp"/>
+        <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+            android:textAppearance="@style/TextAppearance.CleanBoost.LabelMedium"
+            android:textColor="@color/typography_subtitle_60"
+            android:gravity="center"
+            android:id="@+id/tv_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginBottom="@dimen/_3sdp"
+            app:lineHeight="@dimen/_12ssp"/>
+    </LinearLayout>
+</com.cleano.aicleaner.storagecleane.ui.components.AppGlassView>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_permission_card"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_47sdp"
+    android:foreground="@drawable/fg_ripple_radius_24"
+    android:paddingHorizontal="@dimen/_12sdp">
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.TitleMediumEmphasized"
+        android:id="@+id/tv_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="@dimen/_12sdp"/>
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/sw_state"
+        android:focusable="false"
+        android:clickable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:thumb="@drawable/bg_switch_thumb"
+        android:importantForAccessibility="no"
+        app:switchMinWidth="@dimen/_39sdp"
+        app:track="@drawable/bg_switch_track"/>
+</LinearLayout>

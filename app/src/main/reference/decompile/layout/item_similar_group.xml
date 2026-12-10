@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/_12sdp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/_6sdp">
+        <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+            android:textAppearance="@style/TextAppearance.CleanBoost.BodyMedium"
+            android:textColor="@color/typography_title_80"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cleanup_select_all"
+            android:paddingVertical="@dimen/_3sdp"
+            app:lineHeight="@dimen/_15ssp"/>
+        <ImageView
+            android:id="@+id/iv_select_all"
+            android:background="@drawable/bg_icon_ripple"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:src="@drawable/ic_check_box_blank"
+            android:contentDescription="@string/cleanup_select_all"
+            android:layout_marginStart="@dimen/_8sdp"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rcv_photos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:overScrollMode="never"
+        android:nestedScrollingEnabled="false"/>
+</LinearLayout>

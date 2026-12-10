@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:paddingBottom="@dimen/_80sdp"
+    android:clipToPadding="false" android:scrollbars="none" android:overScrollMode="never">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/_12sdp">
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/port_cleanup"
+            android:textColor="#000E00" android:textSize="28sp" android:textStyle="bold"
+            android:paddingVertical="@dimen/_3sdp" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_20sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_26sdp" android:text="@string/port_home_utilize"
+            android:textColor="#000E00" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_12sp" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp" android:text="@string/port_home_utilize_desc"
+            android:textColor="#99000E00" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_15sdp" android:orientation="horizontal">
+            <include android:id="@+id/tilePhotos" layout="@layout/item_port_cleanup_tile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/tileVideos" layout="@layout/item_port_cleanup_tile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="@dimen/_12sdp" />
+        </LinearLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="@dimen/_23sdp"
+            android:paddingBottom="@dimen/_6sdp">
+            <ImageView android:id="@+id/ivFolder" android:layout_width="@dimen/_131sdp"
+                android:layout_height="@dimen/_131sdp" android:contentDescription="@null"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" />
+            <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_17sp_bold" android:id="@+id/tvStorageTitle" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:text="@string/port_cleanup_storage"
+                android:textColor="#000E00"
+                app:layout_constraintTop_toBottomOf="@id/ivFolder" app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/layoutStorageTools" />
+            <LinearLayout android:id="@+id/layoutStorageTools" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end"
+                app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent">
+                <include android:id="@+id/pillSimilar" layout="@layout/item_port_cleanup_pill" />
+                <include android:id="@+id/pillDuplicate" layout="@layout/item_port_cleanup_pill" />
+                <include android:id="@+id/pillLarge" layout="@layout/item_port_cleanup_pill" />
+                <include android:id="@+id/pillScreenshot" layout="@layout/item_port_cleanup_pill" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout android:id="@+id/cardApps" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="@dimen/_17sdp"
+            android:background="@drawable/bg_port_cleanup_apps" android:orientation="vertical"
+            android:padding="@dimen/_12sdp">
+            <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_17sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/port_cleanup_apps" android:textColor="#9F4F1F"
+                />
+            <include android:id="@+id/rowRarelyUsed" layout="@layout/item_port_cleanup_row" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#22000E00" />
+            <include android:id="@+id/rowAppsList" layout="@layout/item_port_cleanup_row" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

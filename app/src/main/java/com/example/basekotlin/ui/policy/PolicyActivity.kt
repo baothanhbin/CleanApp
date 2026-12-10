@@ -6,6 +6,7 @@ import android.view.View
 import android.webkit.SslErrorHandler
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.bumptech.glide.Glide
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -23,6 +24,7 @@ class PolicyActivity : BaseActivity<ActivityPolicyBinding>(ActivityPolicyBinding
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun initView() {
+        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         applySystemBarInsets()/*        binding.viewTop.tvToolBar.text = getString(R.string.privacy_policy)
                 binding.viewTop.btnBack.inVisible()*/
         binding.webView.webViewClient = object : WebViewClient() {

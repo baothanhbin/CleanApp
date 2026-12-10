@@ -128,7 +128,7 @@ class GlassBtn @JvmOverloads constructor(
         autoTextColor = false
         binding.tvTitle.setShadowLayer(0f, 0f, 0f, Color.TRANSPARENT)
         binding.tvTitle.setTextColor(color)
-        binding.pbLoading.indeterminateTintList = ColorStateList.valueOf(color)
+        binding.pbLoading.setIndicatorColor(color)
     }
     fun setStartIcon(@DrawableRes resId: Int?) = setStartIcon(resId?.let { ContextCompat.getDrawable(context, it) })
     fun setStartIcon(drawable: Drawable?) {
@@ -202,7 +202,7 @@ class GlassBtn @JvmOverloads constructor(
             binding.tvTitle.setTextColor(color)
             if (isOverLight) binding.tvTitle.setShadowLayer(0f, 0f, 0f, Color.TRANSPARENT)
             else binding.tvTitle.setShadowLayer(6f, 0f, 2f, ContextCompat.getColor(context, R.color.glass_btn_text_shadow))
-            binding.pbLoading.indeterminateTintList = ColorStateList.valueOf(color)
+            binding.pbLoading.setIndicatorColor(color)
         }
         if (autoIconTint && isIconTintEnabled) {
             val tint = ColorStateList.valueOf(color)

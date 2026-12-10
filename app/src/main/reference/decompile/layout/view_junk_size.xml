@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.DisplayLargeEmphasized"
+        android:textSize="@dimen/_35sdp"
+        android:gravity="center_horizontal"
+        android:id="@+id/tv_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toStartOf="@+id/tv_unit"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:lineHeight="@dimen/_47sdp"/>
+    <TextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.TitleSemiLarge"
+        android:textSize="@dimen/_15sdp"
+        android:id="@+id/tv_unit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        app:layout_constraintBaseline_toBaselineOf="@+id/tv_value"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/tv_value"/>
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.LabelMedium"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/typography_title_80"
+        android:gravity="center_horizontal"
+        android:id="@+id/tv_caption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/home_junk_files_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_value"
+        app:lineHeight="@dimen/_12sdp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

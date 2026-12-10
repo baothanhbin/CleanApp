@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="@drawable/fg_ripple_radius_24"
+    android:paddingVertical="@dimen/_1sdp">
+    <ImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:contentDescription="@null"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:layout_marginEnd="@dimen/_9sdp"
+        android:paddingVertical="@dimen/_3sdp">
+        <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+            android:textAppearance="@style/TextAppearance.CleanBoost.TitleMediumEmphasized"
+            android:textColor="@color/typography_subtitle"
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lineHeight="@dimen/_17ssp"/>
+        <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+            android:textAppearance="@style/TextAppearance.CleanBoost.LabelMedium"
+            android:textColor="@color/typography_subtitle_60"
+            android:id="@+id/tv_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            app:lineHeight="@dimen/_12ssp"/>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/iv_arrow"
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:src="@drawable/ic_cleanup_arrow_right"
+        android:contentDescription="@null"/>
+</LinearLayout>

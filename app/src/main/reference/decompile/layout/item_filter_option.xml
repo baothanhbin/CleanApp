@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <View
+        android:id="@+id/divider"
+        android:background="@color/border_black_divider_12"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="@dimen/_3sdp"/>
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.BodyMedium"
+        android:id="@+id/tv_option"
+        android:background="?attr/selectableItemBackground"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/_3sdp"
+        app:lineHeight="@dimen/_15ssp"/>
+</LinearLayout>

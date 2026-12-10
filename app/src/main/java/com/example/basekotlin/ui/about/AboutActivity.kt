@@ -3,6 +3,7 @@ package com.example.basekotlin.ui.about
 import android.annotation.SuppressLint
 import android.graphics.Paint
 import android.view.View
+import com.bumptech.glide.Glide
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -23,10 +24,11 @@ class AboutActivity : BaseActivity<ActivityAboutBinding>(ActivityAboutBinding::i
     }
 
     override fun bindView() {
-        binding.btnBack.setOnSafeClickListener { onBack() }
+        binding.btnBack.tap { onBack() }
         binding.tvPolicy.tap { startNextActivity(PolicyActivity::class.java, null) }
     }
     override fun initView() {
+        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         applySystemBarInsets()
     }
     private fun applySystemBarInsets() {

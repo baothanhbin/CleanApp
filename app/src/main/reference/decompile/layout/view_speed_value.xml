@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="@dimen/_6sdp">
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.TitleSmallEmphasized"
+        android:gravity="center"
+        android:id="@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:lineHeight="@dimen/_14ssp"/>
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.BodyLarge"
+        android:gravity="center"
+        android:id="@+id/tv_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_9sdp"
+        app:lineHeight="@dimen/_17ssp"/>
+</LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_text_button_ripple"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_12sdp">
+    <ImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:contentDescription="@null"/>
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.BodyLarge"
+        android:id="@+id/tv_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="@dimen/_9sdp"
+        app:lineHeight="@dimen/_17ssp"/>
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/sw_state"
+        android:focusable="false"
+        android:clickable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:thumb="@drawable/bg_switch_thumb"
+        android:importantForAccessibility="no"
+        app:switchMinWidth="@dimen/_39sdp"
+        app:track="@drawable/bg_switch_track"/>
+</LinearLayout>

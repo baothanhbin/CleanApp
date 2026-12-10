@@ -33,4 +33,44 @@
     <color name="nav_rim_highlight_top">#4DFFFFFF</color>
     <color name="nav_rim_highlight_mid">#1FEFEFEF</color>
     <color name="nav_rim_highlight_bottom">#33FFFFFF</color>
+
+    <!-- Merged from port_colors.xml -->
+    <color name="background_grey_1">#cdcdcd</color>
+    <color name="background_grey_light_3">#e6e8f0</color>
+    <color name="background_panel">#f5f8f1</color>
+    <color name="background_utility_white">#fafafa</color>
+    <color name="badge_best">#a3355c00</color>
+    <color name="button_border_light">#afff69</color>
+    <color name="button_gradient_mid">#61a700</color>
+    <color name="delete_border">#e57373</color>
+    <color name="delete_border_disabled">#7aff5c5c</color>
+    <color name="file_icon_app_end">#b30086</color>
+    <color name="file_icon_app_start">#0035bd</color>
+    <color name="file_icon_audio_end">#bd0071</color>
+    <color name="file_icon_audio_start">#a500db</color>
+    <color name="file_icon_other_end">#0033db</color>
+    <color name="file_icon_other_start">#00bd65</color>
+    <color name="file_icon_photo_end">#9d9d00</color>
+    <color name="file_icon_photo_start">#0eb40e</color>
+    <color name="file_icon_video_end">#db0000</color>
+    <color name="file_icon_video_start">#bd5800</color>
+    <color name="filter_chip">#faffef</color>
+    <color name="filter_popup">#f9fbf9</color>
+    <color name="filter_popup_green">#f2ffe2</color>
+    <color name="glass_card">#b3ffffff</color>
+    <color name="glass_card_stroke">#14000e00</color>
+    <color name="glass_card_yellow">#99fff8e7</color>
+    <color name="glass_dortmund_yellow_24">#3dfff8e7</color>
+    <color name="green_tint_64">#a3f2ffe2</color>
+    <color name="nav_fade_end">#fcfdfb</color>
+    <color name="nav_fade_mid">#ccfcfdfb</color>
+    <color name="nav_fade_start">#00ffffff</color>
+    <color name="photo_border">#330d0d0d</color>
+    <color name="pitch_green_primary_35">#3f6d00</color>
+    <color name="pitch_green_primary_40">#4a7f00</color>
+    <color name="pitch_green_primary_99">#faffef</color>
+    <color name="pitch_green_transparent_primary_98_16">#29f2ffe2</color>
+    <color name="play_button">#3d040c29</color>
+    <color name="viewer_back">#29f2ffe2</color>
+    <color name="viewer_back_stroke">#33ffffff</color>
 </resources>

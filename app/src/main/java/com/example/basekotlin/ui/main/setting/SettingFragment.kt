@@ -20,6 +20,7 @@ import com.example.basekotlin.util.InsertListManager
 import com.example.basekotlin.util.SharedPreUtils
 import com.example.basekotlin.util.SystemUtil
 import com.example.basekotlin.util.rateApp
+import com.example.basekotlin.util.feedbackApp
 import com.example.basekotlin.util.shareApp
 
 class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
@@ -41,6 +42,7 @@ class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
         binding.btnLanguage.tap { startNextActivity(LanguageSettingActivity::class.java, null) }
         binding.btnShare.tap { requireActivity().shareApp() }
         binding.btnRateUs.tap { requireActivity().rateApp(binding.btnRateUs) }
+        binding.btnFeedback.tap { requireActivity().feedbackApp() }
         binding.btnAbout.tap { startNextActivity(AboutActivity::class.java, null) }
     }
 

@@ -5,6 +5,11 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_main">
 
+    <ImageView android:id="@+id/ivBg" android:layout_width="0dp" android:layout_height="0dp"
+        android:scaleType="centerCrop" android:contentDescription="@null"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
     <include
         android:id="@+id/view_top"
         layout="@layout/tool_bar" />
@@ -25,12 +30,12 @@
         android:id="@+id/ln_no_internet"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="150dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
             android:layout_width="wrap_content"
@@ -39,13 +44,14 @@
             android:contentDescription="@null"
             android:src="@drawable/ic_no_internet" />
 
-        <TextView
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_dimen_12ssp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:includeFontPadding="false"
+            android:text="@string/no_internet_connection"
             android:textColor="@color/black"
-            android:textSize="@dimen/_12ssp" />
+            />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.cleano.aicleaner.storagecleane.ui.components.AppGlassView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:foreground="@drawable/fg_ripple_radius_24"
+    app:cornerRadius="@dimen/_17sdp"
+    app:glassTint="@color/glass_social_blue_16">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/iv_icon"
+            android:layout_width="@dimen/_17sdp"
+            android:layout_height="@dimen/_17sdp"
+            android:contentDescription="@null"/>
+        <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+            android:textAppearance="@style/TextAppearance.CleanBoost.LabelSmallEmphasized"
+            android:gravity="center"
+            android:id="@+id/tv_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/_3sdp"
+            android:paddingVertical="@dimen/_3sdp"/>
+    </LinearLayout>
+</com.cleano.aicleaner.storagecleane.ui.components.AppGlassView>

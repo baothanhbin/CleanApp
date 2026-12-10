@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/iv_photo"
+        android:background="@drawable/bg_similar_photo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="@drawable/bg_similar_photo"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null"/>
+    <ImageView
+        android:layout_gravity="end|top"
+        android:id="@+id/iv_check"
+        android:background="@drawable/bg_icon_ripple"
+        android:layout_width="@dimen/_26sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_margin="@dimen/_6sdp"
+        android:contentDescription="@string/cleanup_select"/>
+    <com.cleano.aicleaner.storagecleane.custom.AlwaysMarqueeTextView
+        android:textAppearance="@style/TextAppearance.CleanBoost.LabelMediumEmphasized"
+        android:textColor="@color/typography_title_80"
+        android:layout_gravity="end|bottom"
+        android:id="@+id/tv_name"
+        android:background="@drawable/bg_badge_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/_6sdp"
+        android:paddingHorizontal="@dimen/_6sdp"
+        android:paddingVertical="@dimen/_3sdp"
+        app:lineHeight="@dimen/_12ssp"/>
+</FrameLayout>

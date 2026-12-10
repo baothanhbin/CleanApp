@@ -1,105 +1,137 @@
 package com.example.basekotlin.ui.main
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
-import androidx.viewpager2.widget.ViewPager2
+import android.content.res.ColorStateList
+import android.view.View
+import android.widget.LinearLayout
+import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
+import androidx.fragment.app.Fragment
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import com.b9ads.admob.bannerAds.collapsible.BannerGravity
 import com.b9default.a1_common_utils.ad.AdCommon
 import com.b9default.a1_common_utils.model_remote_config.ads.RemoteConfigAdNativeCollap
 import com.b9utils.util.remoteconfig.RemoteConfigOrigin
+import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.databinding.ActivityMainBinding
+import com.example.basekotlin.databinding.ViewPortNavItemBinding
 import com.example.basekotlin.dialog.exit.ExitAppDialog
-import com.example.basekotlin.util.RemoteKey
-import com.example.basekotlin.widget.LiquidBottomNavBar
-import com.example.basekotlin.ui.main.channel.ChannelFragment
+import com.example.basekotlin.ui.main.cleanup.CleanupFragment
 import com.example.basekotlin.ui.main.home.HomeFragment
+import com.example.basekotlin.ui.main.setting.SettingFragment
+import com.example.basekotlin.ui.main.tools.ToolsFragment
+import com.example.basekotlin.util.RemoteKey
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
-
-    private val pageChangeCallback = object : ViewPager2.OnPageChangeCallback() {
-        override fun onPageSelected(position: Int) {
-            val navPosition = when (position) {
-                MainPagerAdapter.CHANNEL_PAGE -> LiquidBottomNavBar.TAB_PLAYLIST
-                MainPagerAdapter.SETTINGS_PAGE -> LiquidBottomNavBar.TAB_SETTINGS
-                else -> LiquidBottomNavBar.TAB_HOME
-            }
-            binding.bottomNav.root.selectTab(navPosition, notifyListener = false)
-            binding.bottomNav.root.refreshBackdrop()
-            refreshSelectedTopBar(position)
-        }
+    private val navDrawable by lazy {
+        NavBarDrawable(0xfff5f8f2.toInt(), 0xfffdcb29.toInt())
+    }
+    private var notchAnimator: ValueAnimator? = null
+    private var selectedTab = 0
+    private val tabs: List<Triple<LinearLayout, ViewPortNavItemBinding, Pair<Int, Int>>> by lazy {
+        listOf(
+            Triple(binding.navHome, binding.navHomeContent, R.drawable.ic_nav_home to R.string.home),
+            Triple(binding.navCleanup, binding.navCleanupContent, R.drawable.ic_nav_clean to R.string.port_cleanup),
+            Triple(binding.navTools, binding.navToolsContent, R.drawable.ic_nav_tools to R.string.port_tools),
+            Triple(binding.navSettings, binding.navSettingsContent, R.drawable.ic_nav_settings to R.string.settings),
+        )
     }
 
     override fun initView() {
-        /*val nativeCollapModel = RemoteConfigOrigin.getConfigObject(
+        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
+        val nativeModel = RemoteConfigOrigin.getConfigObject(
             this, RemoteKey.AD_NATIVE_COLLAP, RemoteConfigAdNativeCollap::class.java
         )
-        AdCommon.loadAndShowNativeCollapse(
-            lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeCollapModel
-        )
+        AdCommon.loadAndShowNativeCollapse(lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeModel)
         AdCommon.loadAndShowAdBanner(
-            lifecycle,
-            RemoteKey.AD_NATIVE_COLLAP,
-            binding.frBanner,
-            BannerGravity.BOTTOM,
-            nativeCollapModel?.banner
-        )*/
-        binding.mainViewPager.apply {
-            adapter = MainPagerAdapter(this@MainActivity)
-            offscreenPageLimit = 2
-            registerOnPageChangeCallback(pageChangeCallback)
-        }
-        binding.bottomNav.root.selectTab(
-            LiquidBottomNavBar.TAB_HOME,
-            animate = false,
-            notifyListener = false,
+            lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frBanner, BannerGravity.BOTTOM, nativeModel?.banner
         )
-        binding.bottomNav.root.setBackdropSourceView(binding.root)
+        binding.navBar.background = navDrawable
+        tabs.forEach { (_, content, res) ->
+            content.ivIcon.setImageResource(res.first)
+            content.tvLabel.setText(res.second)
+        }
+        showFragment(0)
+        selectTab(0)
     }
 
     override fun bindView() {
-        binding.bottomNav.root.onTabSelectedListener = { position ->
-            when (position) {
-                LiquidBottomNavBar.TAB_PLAYLIST -> {
-                    binding.mainViewPager.setCurrentItem(MainPagerAdapter.CHANNEL_PAGE, false)
-                }
-                LiquidBottomNavBar.TAB_SETTINGS -> {
-                    selectPage(MainPagerAdapter.SETTINGS_PAGE)
-                }
-                else -> selectPage(MainPagerAdapter.HOME_PAGE)
-            }
+        tabs.forEachIndexed { index, (item, _, _) ->
+            item.setOnClickListener { selectPage(index) }
         }
     }
 
     fun selectPage(position: Int) {
-        binding.mainViewPager.setCurrentItem(position, false)
+        if (position !in 0..3) return
+        showFragment(position)
+        selectTab(position)
     }
 
-    private fun refreshSelectedTopBar(position: Int) {
-        binding.mainViewPager.post {
-            when (val fragment = supportFragmentManager.findFragmentByTag("f$position")) {
-                is ChannelFragment -> fragment.refreshGlassBackdrop()
-                is HomeFragment -> fragment.refreshGlassBackdrop()
+    private fun showFragment(position: Int) {
+        val tags = listOf("home", "cleanup", "tools", "settings")
+        val tag = tags[position]
+        val manager = supportFragmentManager
+        val transaction = manager.beginTransaction()
+        tags.filterNot { it == tag }.forEach { other ->
+            manager.findFragmentByTag(other)?.let(transaction::hide)
+        }
+        val existing = manager.findFragmentByTag(tag)
+        if (existing != null) transaction.show(existing) else {
+            val fragment: Fragment = when (position) {
+                1 -> CleanupFragment()
+                2 -> ToolsFragment()
+                3 -> SettingFragment()
+                else -> HomeFragment()
+            }
+            transaction.add(R.id.fragmentContainer, fragment, tag)
+        }
+        transaction.commit()
+    }
+
+    private fun selectTab(index: Int) {
+        selectedTab = index
+        val active = 0xff000e00.toInt()
+        val inactive = 0x66000e00
+        tabs.forEachIndexed { i, (_, content, _) ->
+            val color = if (i == index) active else inactive
+            ImageViewCompat.setImageTintList(content.ivIcon, ColorStateList.valueOf(color))
+            content.tvLabel.setTextColor(color)
+            val scale = if (i == index) 1.15f else 1f
+            content.ivIcon.animate().cancel()
+            if (navDrawable.notchCenterX <= 0f) {
+                content.ivIcon.scaleX = scale
+                content.ivIcon.scaleY = scale
+            } else {
+                content.ivIcon.animate().scaleX(scale).scaleY(scale).setDuration(320)
+                    .setInterpolator(FastOutSlowInInterpolator()).start()
+            }
+        }
+        val item = tabs[index].first
+        item.post {
+            val target = item.left + item.width / 2f
+            notchAnimator?.cancel()
+            if (navDrawable.notchCenterX <= 0f) navDrawable.notchCenterX = target
+            else notchAnimator = ValueAnimator.ofFloat(navDrawable.notchCenterX, target).apply {
+                duration = 320
+                interpolator = FastOutSlowInInterpolator()
+                addUpdateListener { navDrawable.notchCenterX = it.animatedValue as Float }
+                start()
             }
         }
     }
 
     override fun onBack() {
-        if (binding.mainViewPager.currentItem != MainPagerAdapter.HOME_PAGE) {
-            selectPage(MainPagerAdapter.HOME_PAGE)
-            return
-        }
-        ExitAppDialog(this, true) {
-            finishAffinity()
-        }.show()
+        ExitAppDialog(this, false) { finishAffinity() }.show()
     }
 
     override fun onDestroy() {
-        binding.mainViewPager.unregisterOnPageChangeCallback(pageChangeCallback)
-        binding.mainViewPager.adapter = null
+        notchAnimator?.cancel()
         super.onDestroy()
     }
 

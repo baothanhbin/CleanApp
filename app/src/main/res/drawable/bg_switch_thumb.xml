@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <inset android:inset="@dimen/_3sdp">
+            <shape android:shape="oval">
+                <solid android:color="@color/white"/>
+                <size
+                    android:height="@dimen/_17sdp"
+                    android:width="@dimen/_17sdp"/>
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:inset="@dimen/_3sdp">
+            <shape android:shape="oval">
+                <solid android:color="@color/pitch_green_primary_99"/>
+                <size
+                    android:height="@dimen/_17sdp"
+                    android:width="@dimen/_17sdp"/>
+            </shape>
+        </inset>
+    </item>
+</selector>

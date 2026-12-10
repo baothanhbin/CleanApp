@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge xmlns:android="http://schemas.android.com/apk/res/android">
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <LinearLayout
         android:id="@+id/llContent"
         android:layout_width="wrap_content"
@@ -14,17 +14,17 @@
             android:contentDescription="@null"
             android:scaleType="centerInside"
             android:visibility="gone" />
-        <TextView
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_dimen_glass_btn_text_size_font_manrope_semibold"
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="@font/manrope_semibold"
+
             android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/glass_btn_text_over_dark"
-            android:textSize="@dimen/glass_btn_text_size"
+
             android:visibility="gone" />
         <ImageView
             android:id="@+id/ivIconEnd"
@@ -34,12 +34,15 @@
             android:scaleType="centerInside"
             android:visibility="gone" />
     </LinearLayout>
-    <ProgressBar
+    <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/pbLoading"
-        style="?android:attr/progressBarStyleSmall"
-        android:layout_width="@dimen/glass_btn_loading_size"
-        android:layout_height="@dimen/glass_btn_loading_size"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:layout_gravity="center"
         android:indeterminate="true"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:indicatorColor="#B3FFFFFF"
+        app:indicatorSize="36dp"
+        app:trackColor="@android:color/transparent"
+        app:trackThickness="3dp" />
 </merge>

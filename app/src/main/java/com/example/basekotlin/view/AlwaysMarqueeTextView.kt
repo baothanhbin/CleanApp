@@ -1,6 +1,5 @@
 package com.example.basekotlin.view
 
-import android.R
 import android.content.Context
 import android.text.TextUtils
 import android.util.AttributeSet
@@ -23,7 +22,7 @@ class AlwaysMarqueeTextView @JvmOverloads constructor(
 
         attrs?.let { attributeSet ->
             val typedArray =
-                context.obtainStyledAttributes(attributeSet, intArrayOf(R.attr.textAllCaps))
+                context.obtainStyledAttributes(attributeSet, intArrayOf(android.R.attr.textAllCaps))
             val allCaps = typedArray.getBoolean(0, false)
             typedArray.recycle()
 

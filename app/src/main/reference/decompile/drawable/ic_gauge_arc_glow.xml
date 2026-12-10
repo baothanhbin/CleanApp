@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="254.558dp"
+    android:width="98.5413dp"
+    android:viewportWidth="98.5413"
+    android:viewportHeight="254.558">
+    <path
+        android:fillColor="@drawable/_ic_gauge_arc_glow__0_res_0x7f08001a"
+        android:pathData="M45.8205 254.558C62.5351 237.844 75.7938 218.001 84.8396 196.162C93.8855 174.324 98.5413 150.917 98.5413 127.279C98.5413 103.641 93.8855 80.2348 84.8396 58.3962C75.7938 36.5576 62.5351 16.7146 45.8205 0L0 45.8205C10.6973 56.5178 19.1829 69.2174 24.9722 83.1941C30.7616 97.1708 33.7413 112.151 33.7413 127.279C33.7413 142.408 30.7616 157.388 24.9722 171.364C19.1829 185.341 10.6973 198.041 0 208.738L45.8205 254.558Z"/>
+</vector>

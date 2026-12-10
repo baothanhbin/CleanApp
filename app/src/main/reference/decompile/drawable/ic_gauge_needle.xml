@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="178.2dp"
+    android:width="18dp"
+    android:viewportWidth="18"
+    android:viewportHeight="178.2">
+    <path
+        android:fillColor="@drawable/_ic_gauge_needle__0_res_0x7f08001c"
+        android:pathData="M9 0L18 169.2L9 178.2L0 169.2L9 0Z"/>
+</vector>
