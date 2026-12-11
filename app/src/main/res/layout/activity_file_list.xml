@@ -6,21 +6,21 @@
         android:scaleType="centerCrop" android:contentDescription="@null"
         app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/port_label_32sp" android:id="@+id/btnBack" android:layout_width="52dp" android:layout_height="52dp"
+    <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/header_small" android:id="@+id/btnBack" android:layout_width="52dp" android:layout_height="52dp"
         android:text="@string/port_ui_symbol" android:textColor="#000E00" android:gravity="center"
         app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_22sp_bold" android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#000E00"
         app:layout_constraintStart_toEndOf="@id/btnBack" app:layout_constraintTop_toTopOf="@id/btnBack"
         app:layout_constraintBottom_toBottomOf="@id/btnBack" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp" android:id="@+id/tvCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_margin="12dp" android:textColor="#99000E00"
         app:layout_constraintTop_toBottomOf="@id/btnBack" app:layout_constraintStart_toStartOf="parent" />
     <LinearLayout android:id="@+id/btnSelectAll" android:layout_width="wrap_content" android:layout_height="40dp"
         android:layout_marginEnd="12dp" android:clickable="true" android:focusable="true"
         android:gravity="center_vertical" android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="@id/tvCount" app:layout_constraintEnd_toEndOf="parent">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="@string/port_select_all" android:textColor="#19382A" />
         <ImageView android:id="@+id/ivSelectAll" android:layout_width="26dp" android:layout_height="26dp"
@@ -37,7 +37,7 @@
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/chipTime" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:gravity="center" android:padding="8dp" android:background="@drawable/bg_filter_chip" android:text="@string/port_ui_all_time" android:textColor="#19382A"/>
     </LinearLayout>
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_18sp" android:id="@+id/tvNoData" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"
+    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_large" android:id="@+id/tvNoData" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"
         android:text="@string/port_ui_no_data" android:textColor="#19382A"
         app:layout_constraintTop_toBottomOf="@id/layoutFilters" app:layout_constraintBottom_toTopOf="@id/btnDelete"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
@@ -45,7 +45,7 @@
         android:layout_width="0dp" android:layout_height="0dp" android:padding="12dp" android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/layoutFilters" app:layout_constraintBottom_toTopOf="@id/btnDelete"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/port_label_17sp_bold" android:id="@+id/btnDelete" android:layout_width="0dp" android:layout_height="wrap_content"
+    <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/tittle_medium" android:id="@+id/btnDelete" android:layout_width="0dp" android:layout_height="wrap_content"
         android:layout_margin="16dp" android:background="@drawable/bg_button_primary"
         android:gravity="center" android:padding="14dp" android:text="@string/delete"
         android:textColor="#FFFFFF"

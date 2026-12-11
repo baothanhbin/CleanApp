@@ -6,8 +6,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="@dimen/_12sdp">
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="@string/port_tools" android:textColor="#000E00"
-            android:textSize="28sp" android:textStyle="bold" android:paddingVertical="@dimen/_3sdp" />
+            android:layout_height="wrap_content" android:text="@string/port_tools" android:textColor="#000E00" android:paddingVertical="@dimen/_3sdp" style="@style/Text_default_28sp_bold" />
         <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/_233sdp"
             android:layout_marginTop="@dimen/_12sdp" android:layout_marginHorizontal="@dimen/_minus12sdp"
             android:clipChildren="false">
@@ -42,7 +41,7 @@
         <LinearLayout android:id="@+id/cardSupport" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp"
             android:background="@drawable/bg_port_home_card" android:orientation="vertical" android:padding="@dimen/_12sdp">
-            <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_17sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content"
+            <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/port_tools_support"
                 android:textColor="#9A7612" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"

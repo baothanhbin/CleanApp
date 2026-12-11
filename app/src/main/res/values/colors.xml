@@ -3,6 +3,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <color name="orange_normal">#F46B15</color>
+
     <color name="color_progress_splash">#160B0B</color>
 
     <color name="color_3A5EA3">#3A5EA3</color>

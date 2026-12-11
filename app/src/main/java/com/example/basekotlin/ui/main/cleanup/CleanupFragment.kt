@@ -25,6 +25,7 @@ import com.example.basekotlin.ui.main.home.openSystemShortcut
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.example.basekotlin.base.tap
 
 class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     private val permissionGate = FeaturePermissionGate(this).apply { continueAfterGrant = true }
@@ -47,16 +48,16 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     }
 
     override fun bindView() {
-        binding.tilePhotos.root.setOnClickListener { withStorageAccess { openOptimizer(false) } }
-        binding.tileVideos.root.setOnClickListener { withStorageAccess { openOptimizer(true) } }
-        binding.pillSimilar.root.setOnClickListener { withStorageAccess { openScan(FileScanActivity.SIMILAR) } }
-        binding.pillDuplicate.root.setOnClickListener { withStorageAccess { openScan(FileScanActivity.DUPLICATE) } }
-        binding.pillLarge.root.setOnClickListener { withStorageAccess { openScan(FileScanActivity.LARGE) } }
-        binding.pillScreenshot.root.setOnClickListener { withStorageAccess { openScan(FileScanActivity.SCREENSHOT) } }
-        binding.rowRarelyUsed.root.setOnClickListener { withUsageAccess {
+        binding.tilePhotos.root.tap { withStorageAccess { openOptimizer(false) } }
+        binding.tileVideos.root.tap { withStorageAccess { openOptimizer(true) } }
+        binding.pillSimilar.root.tap { withStorageAccess { openScan(FileScanActivity.SIMILAR) } }
+        binding.pillDuplicate.root.tap { withStorageAccess { openScan(FileScanActivity.DUPLICATE) } }
+        binding.pillLarge.root.tap { withStorageAccess { openScan(FileScanActivity.LARGE) } }
+        binding.pillScreenshot.root.tap { withStorageAccess { openScan(FileScanActivity.SCREENSHOT) } }
+        binding.rowRarelyUsed.root.tap { withUsageAccess {
             startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
         } }
-        binding.rowAppsList.root.setOnClickListener { requireActivity().openSystemShortcut(SystemShortcut.APP_LIST) }
+        binding.rowAppsList.root.tap { requireActivity().openSystemShortcut(SystemShortcut.APP_LIST) }
     }
 
     override fun onResume() {

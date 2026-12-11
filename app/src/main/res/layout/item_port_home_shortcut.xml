@@ -6,7 +6,7 @@
     android:background="@drawable/bg_port_home_card">
     <ImageView android:id="@+id/ivIcon" android:layout_width="@dimen/_23sdp"
         android:layout_height="@dimen/_23sdp" android:contentDescription="@null" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp_bold" android:id="@+id/tvTitle" android:layout_width="0dp" android:layout_height="wrap_content"
+    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="0dp" android:layout_height="wrap_content"
         android:layout_weight="1" android:layout_marginStart="@dimen/_10sdp"
         android:textColor="#000E00" />
 </LinearLayout>

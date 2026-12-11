@@ -6,7 +6,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
+import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
@@ -20,16 +20,15 @@ import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
+import com.example.basekotlin.base.tap
 
-class WifiSecurityActivity : AppCompatActivity() {
-    private lateinit var b: ActivityWifiSecurityBinding
+class WifiSecurityActivity : BaseActivity<ActivityWifiSecurityBinding>(ActivityWifiSecurityBinding::inflate) {
+    private val b get() = binding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        b = ActivityWifiSecurityBinding.inflate(layoutInflater)
-        setContentView(b.root)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.btnBack.setOnClickListener { finish() }
-        b.btnReplace.setOnClickListener { openSystemShortcut(SystemShortcut.WIFI) }
+        b.btnBack.tap { finish() }
+        b.btnReplace.tap { openSystemShortcut(SystemShortcut.WIFI) }
         b.rowInternet.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_internet_access)
         b.rowEncryption.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_encryption_and_authentication)
         b.rowSsl.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_check_wifi_for_sslstrip_risk)

@@ -19,6 +19,7 @@ import com.example.basekotlin.dialog.network.NoInternetDialog
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.ui.main.home.SystemShortcut
 import com.example.basekotlin.ui.main.home.openSystemShortcut
+import com.example.basekotlin.base.tap
 
 class ToolsFragment : BaseFragment<FragmentToolsBinding>() {
     private val permissionGate = FeaturePermissionGate(this)
@@ -41,14 +42,14 @@ class ToolsFragment : BaseFragment<FragmentToolsBinding>() {
     }
 
     override fun bindView() {
-        binding.tileSpeed.root.setOnClickListener { openWithInternet(NetworkSpeedActivity::class.java) }
-        binding.tileWifiSecurity.root.setOnClickListener { startActivity(Intent(requireContext(), WifiSecurityActivity::class.java)) }
-        binding.cellActivity.root.setOnClickListener { withUsageAccess { startActivity(Intent(requireContext(), ActivityMonitorScanActivity::class.java)) } }
-        binding.cellStore.root.setOnClickListener { openWithInternet(StoreCheckScanActivity::class.java) }
-        binding.rowWifi.root.setOnClickListener { requireActivity().openSystemShortcut(SystemShortcut.WIFI) }
-        binding.rowMobile.root.setOnClickListener { requireActivity().openSystemShortcut(SystemShortcut.MOBILE_NETWORK) }
-        binding.pillBattery.root.setOnClickListener { requireActivity().openSystemShortcut(SystemShortcut.BATTERY_USAGE) }
-        binding.pillDevice.root.setOnClickListener { requireActivity().openSystemShortcut(SystemShortcut.DEVICE_INFO) }
+        binding.tileSpeed.root.tap { openWithInternet(NetworkSpeedActivity::class.java) }
+        binding.tileWifiSecurity.root.tap { startActivity(Intent(requireContext(), WifiSecurityActivity::class.java)) }
+        binding.cellActivity.root.tap { withUsageAccess { startActivity(Intent(requireContext(), ActivityMonitorScanActivity::class.java)) } }
+        binding.cellStore.root.tap { openWithInternet(StoreCheckScanActivity::class.java) }
+        binding.rowWifi.root.tap { requireActivity().openSystemShortcut(SystemShortcut.WIFI) }
+        binding.rowMobile.root.tap { requireActivity().openSystemShortcut(SystemShortcut.MOBILE_NETWORK) }
+        binding.pillBattery.root.tap { requireActivity().openSystemShortcut(SystemShortcut.BATTERY_USAGE) }
+        binding.pillDevice.root.tap { requireActivity().openSystemShortcut(SystemShortcut.DEVICE_INFO) }
     }
 
     override fun onResume() {

@@ -25,12 +25,12 @@
             android:orientation="vertical">
             <com.example.basekotlin.view.AlwaysMarqueeTextView
                 android:id="@+id/tvName"
-                style="@style/port_label_17sp"
+                style="@style/body_large"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="#19382A" />
             <com.example.basekotlin.view.AlwaysMarqueeTextView
-                style="@style/port_label_14sp"
+                style="@style/body_medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -45,7 +45,7 @@
         android:orientation="horizontal">
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnIgnore"
-            style="@style/port_label_17sp"
+            style="@style/body_large"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -56,7 +56,7 @@
             android:text="@string/port_ignore" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnDetails"
-            style="@style/port_label_17sp"
+            style="@style/body_large"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"

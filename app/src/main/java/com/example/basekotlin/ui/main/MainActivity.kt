@@ -26,6 +26,7 @@ import com.example.basekotlin.ui.main.setting.SettingFragment
 import com.example.basekotlin.ui.main.tools.ToolsFragment
 import com.example.basekotlin.util.RemoteKey
 import dagger.hilt.android.AndroidEntryPoint
+import com.example.basekotlin.base.tap
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
@@ -63,7 +64,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
 
     override fun bindView() {
         tabs.forEachIndexed { index, (item, _, _) ->
-            item.setOnClickListener { selectPage(index) }
+            item.tap { selectPage(index) }
         }
     }
 

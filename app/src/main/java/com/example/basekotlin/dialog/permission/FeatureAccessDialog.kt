@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseDialog
 import com.example.basekotlin.databinding.DialogFeatureAccessBinding
+import com.example.basekotlin.base.tap
 
 class FeatureAccessDialog(
     context: Context,
@@ -29,8 +30,8 @@ class FeatureAccessDialog(
     }
 
     override fun bindView() {
-        binding.btnCancel.setOnClickListener { dismiss() }
-        binding.permissionRow.setOnClickListener { if (!isGranted()) request() }
+        binding.btnCancel.tap { dismiss() }
+        binding.permissionRow.tap { if (!isGranted()) request() }
     }
 
     fun refresh() {

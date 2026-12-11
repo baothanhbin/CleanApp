@@ -2,7 +2,7 @@ package com.example.basekotlin.ui.main.tools
 
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
+import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
@@ -11,18 +11,17 @@ import com.example.basekotlin.databinding.ActivityNetworkSpeedBinding
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.Locale
+import com.example.basekotlin.base.tap
 
-class NetworkSpeedActivity : AppCompatActivity() {
-    private lateinit var binding: ActivityNetworkSpeedBinding
+class NetworkSpeedActivity : BaseActivity<ActivityNetworkSpeedBinding>(ActivityNetworkSpeedBinding::inflate) {
+
     private var testJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityNetworkSpeedBinding.inflate(layoutInflater)
-        setContentView(binding.root)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        binding.btnBack.setOnClickListener { finish() }
-        binding.btnRetry.setOnClickListener { startTest() }
+        binding.btnBack.tap { finish() }
+        binding.btnRetry.tap { startTest() }
         binding.rowPreparing.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_preparing)
         binding.rowDownload.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_download_upload)
         binding.rowResult.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_result)

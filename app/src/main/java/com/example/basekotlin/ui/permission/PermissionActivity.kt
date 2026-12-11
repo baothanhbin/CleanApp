@@ -16,6 +16,7 @@ import com.example.basekotlin.databinding.ItemFeaturePermissionRowBinding
 import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.util.RemoteKey
+import com.example.basekotlin.base.tap
 
 class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermissionBinding::inflate) {
     private var openingHome = false
@@ -45,13 +46,13 @@ class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermi
     }
 
     override fun bindView() {
-        binding.rowAllFiles.root.setOnClickListener {
+        binding.rowAllFiles.root.tap {
             if (!StorageAccess.hasAccess(this)) requestStorage()
         }
-        binding.rowUsage.root.setOnClickListener {
+        binding.rowUsage.root.tap {
             if (!hasUsageAccess()) startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
         }
-        binding.tvContinue.setOnClickListener { openHome() }
+        binding.tvContinue.tap { openHome() }
     }
 
     override fun onResume() {

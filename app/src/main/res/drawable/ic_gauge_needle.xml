@@ -5,6 +5,18 @@
     android:viewportWidth="18"
     android:viewportHeight="178.2">
     <path
-        android:fillColor="@drawable/_ic_gauge_needle__0_res_0x7f08001c"
-        android:pathData="M9 0L18 169.2L9 178.2L0 169.2L9 0Z"/>
+        android:pathData="M9 0L18 169.2L9 178.2L0 169.2L9 0Z"><aapt:attr name="android:fillColor"><gradient
+    android:angle="0"
+    android:type="linear"
+    android:startX="9.2108"
+    android:startY="-86.4002"
+    android:endX="46.5923"
+    android:endY="-80.9472">
+    <item
+        android:color="#ffafff69"
+        android:offset="0"/>
+    <item
+        android:color="#ff096e00"
+        android:offset="1"/>
+</gradient></aapt:attr></path>
 </vector>

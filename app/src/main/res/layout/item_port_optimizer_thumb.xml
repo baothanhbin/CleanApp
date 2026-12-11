@@ -3,7 +3,7 @@
     android:layout_height="wrap_content" android:orientation="vertical">
     <LinearLayout android:id="@+id/groupHeader" android:layout_width="match_parent" android:layout_height="40dp"
         android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tvGroupDate" style="@style/port_label_14sp"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tvGroupDate" style="@style/body_medium"
             android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="#19382A" />
         <ImageView android:id="@+id/ivGroupCheck" android:layout_width="26dp" android:layout_height="26dp"
             android:src="@drawable/ic_check_box_blank" android:contentDescription="@string/port_select_all" />
@@ -15,9 +15,9 @@
         android:scaleType="centerCrop" android:contentDescription="@null" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
         android:layout_marginStart="12dp" android:orientation="vertical">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_15sp_bold" android:id="@+id/tvName" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvName" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:maxLines="1" android:ellipsize="end" android:textColor="#000E00" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_12sp" android:id="@+id/tvSize" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvSize" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textColor="#99000E00" />
     </LinearLayout>
     <CheckBox android:id="@+id/checkBox" android:layout_width="48dp" android:layout_height="48dp" />

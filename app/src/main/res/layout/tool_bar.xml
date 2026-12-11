@@ -54,11 +54,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:fontFamily="@font/anton_regular"
                 android:singleLine="true"
                 android:text="@string/privacy_policy"
-                android:textColor="@color/white"
-                android:textSize="22sp" />
+                android:textColor="@color/white" style="@style/Text_anton_regular_22sp" />
 
         </LinearLayout>
 

@@ -48,12 +48,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="@font/space_grotesk_bold"
             android:includeFontPadding="false"
             android:paddingStart="12dp"
             android:text="@string/channel"
-            android:textColor="@color/white"
-            android:textSize="24sp" />
+            android:textColor="@color/white" style="@style/header_small" />
 
         <com.example.basekotlin.widget.GlassBtn
             android:id="@+id/ivSettingsAction"
@@ -86,22 +84,18 @@
             android:id="@+id/tvChannelHeadline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/manrope_bold"
             android:text="@string/channel"
-            android:textColor="@color/black"
-            android:textSize="28sp" />
+            android:textColor="@color/black" style="@style/Text_manrope_bold_28sp" />
 
         <TextView
             android:id="@+id/tvChannelPreviewMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:fontFamily="@font/manrope_medium"
             android:gravity="center"
             android:text="@string/channel_preview_message"
             android:textAlignment="center"
-            android:textColor="#CC000E00"
-            android:textSize="16sp" />
+            android:textColor="#CC000E00" style="@style/body_large" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

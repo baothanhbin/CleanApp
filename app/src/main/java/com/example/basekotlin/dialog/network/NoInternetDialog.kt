@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.ViewGroup
 import com.example.basekotlin.base.BaseDialog
 import com.example.basekotlin.databinding.DialogNoInternetBinding
+import com.example.basekotlin.base.tap
 
 class NoInternetDialog(context: Context, private val onSettings: () -> Unit) :
     BaseDialog<DialogNoInternetBinding>(context, true) {
@@ -18,8 +19,8 @@ class NoInternetDialog(context: Context, private val onSettings: () -> Unit) :
     override fun bindView() {
         binding.tvMessage.setSingleLine(false)
         binding.tvMessage.ellipsize = null
-        binding.btnCancel.setOnClickListener { dismiss() }
-        binding.btnSettings.setOnClickListener {
+        binding.btnCancel.tap { dismiss() }
+        binding.btnSettings.tap {
             dismiss()
             onSettings()
         }

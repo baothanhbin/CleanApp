@@ -7,7 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
+import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.ui.main.home.updateScanMotion
@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import com.example.basekotlin.base.tap
 
 internal object ActivityMonitorResults {
     var apps: List<MonitoredApp> = emptyList()
@@ -30,13 +31,11 @@ internal data class MonitoredApp(
     val foregroundMs: Long,
 )
 
-class ActivityMonitorScanActivity : AppCompatActivity() {
-    private lateinit var b: ActivityFeatureScanBinding
+class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatureScanBinding::inflate) {
+    private val b get() = binding
     private var animator: ValueAnimator? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        b = ActivityFeatureScanBinding.inflate(layoutInflater)
-        setContentView(b.root)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(b.ivArt)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.port_code_activity_monitor)
@@ -45,7 +44,7 @@ class ActivityMonitorScanActivity : AppCompatActivity() {
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.port_code_view_apps)
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f
-        b.btnViewFiles.setOnClickListener {
+        b.btnViewFiles.tap {
             startActivity(Intent(this, ActivityMonitorAppsActivity::class.java))
             finish()
         }

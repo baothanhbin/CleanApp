@@ -1,12 +1,276 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F7F8EF">
-    <ImageView android:id="@+id/ivBg" android:layout_width="0dp" android:layout_height="0dp" android:scaleType="centerCrop" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
-    <LinearLayout android:id="@+id/header" android:layout_width="0dp" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/port_label_32sp" android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="@string/port_ui_symbol" android:textColor="#19382A"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_21sp_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/port_ui_cleanup_finished" android:textColor="#19382A"/></LinearLayout>
-    <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" android:scrollbars="none" app:layout_constraintTop_toBottomOf="@id/header" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:gravity="center" android:padding="18dp" android:background="@drawable/bg_port_home_card"><FrameLayout android:layout_width="190dp" android:layout_height="190dp"><com.example.basekotlin.ui.main.home.ScanRingView android:id="@+id/ringDone" android:layout_width="match_parent" android:layout_height="match_parent"/><ImageView android:id="@+id/ivCheck" android:layout_width="132dp" android:layout_height="87dp" android:layout_gravity="center" android:contentDescription="@null" android:src="@drawable/check_mark"/></FrameLayout><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_23sp_bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/port_ui_cleanup_done" android:textColor="#19382A"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_16sp" android:id="@+id/tvFreed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#65756A"/></LinearLayout>
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_19sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="@string/port_ui_you_may_also_need" android:textColor="#19382A"/>
-        <LinearLayout android:id="@+id/cardSimilar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp" android:background="@drawable/bg_port_home_card"><FrameLayout android:layout_width="100dp" android:layout_height="105dp"><ImageView android:id="@+id/ivPhotoDown" android:layout_width="60dp" android:layout_height="82dp" android:layout_gravity="bottom|end" android:rotation="20" android:scaleType="centerCrop" android:background="@drawable/bg_photo_frame"/><ImageView android:id="@+id/ivPhotoMid" android:layout_width="60dp" android:layout_height="82dp" android:layout_gravity="bottom|center_horizontal" android:rotation="-10" android:scaleType="centerCrop" android:background="@drawable/bg_photo_frame"/><ImageView android:id="@+id/ivPhotoUp" android:layout_width="60dp" android:layout_height="82dp" android:layout_gravity="bottom|start" android:scaleType="centerCrop" android:background="@drawable/bg_photo_frame"/></FrameLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_18sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/port_ui_similar_photos" android:textColor="#19382A"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/port_ui_find_and_remove_repeated_photos" android:textColor="#667669"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_bold" android:id="@+id/btnSimilarClean" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="18dp" android:paddingVertical="10dp" android:background="@drawable/bg_button_primary" android:text="@string/port_ui_clean_now" android:textColor="#FFFFFF"/></LinearLayout></LinearLayout>
-        <LinearLayout android:id="@+id/rowScreenshots" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:gravity="center_vertical" android:background="@drawable/bg_port_home_card"><ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_home_screenshot"/><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_17sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/port_ui_screenshots_cleaner" android:textColor="#19382A"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/port_ui_find_old_screenshots" android:textColor="#65756A"/></LinearLayout><ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_settings_next"/></LinearLayout>
-        <LinearLayout android:id="@+id/rowLargeFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="16dp" android:gravity="center_vertical" android:background="@drawable/bg_port_home_card"><ImageView android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_home_large_files"/><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_17sp_bold" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/port_ui_large_files" android:textColor="#19382A"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/port_ui_find_files_taking_up_space" android:textColor="#65756A"/></LinearLayout><ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_settings_next"/></LinearLayout>
-    </LinearLayout></androidx.core.widget.NestedScrollView>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F8EF">
+
+    <ImageView
+        android:id="@+id/ivBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/btnBack"
+            style="@style/header_small"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="@string/port_ui_symbol"
+            android:textColor="#19382A" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            style="@style/tittle_large"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/port_ui_cleanup_finished"
+            android:textColor="#19382A" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_port_home_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <FrameLayout
+                    android:layout_width="190dp"
+                    android:layout_height="190dp">
+
+                    <com.example.basekotlin.ui.main.home.ScanRingView
+                        android:id="@+id/ringDone"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <ImageView
+                        android:id="@+id/ivCheck"
+                        android:layout_width="132dp"
+                        android:layout_height="87dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/check_mark" />
+                </FrameLayout>
+
+                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                    style="@style/tittle_large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/port_ui_cleanup_done"
+                    android:textColor="#19382A" />
+
+                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                    android:id="@+id/tvFreed"
+                    style="@style/body_large"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#65756A" />
+            </LinearLayout>
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                style="@style/tittle_large"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/port_ui_you_may_also_need"
+                android:textColor="#19382A" />
+
+            <LinearLayout
+                android:id="@+id/cardSimilar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_port_home_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <FrameLayout
+                    android:layout_width="100dp"
+                    android:layout_height="105dp">
+
+                    <ImageView
+                        android:id="@+id/ivPhotoDown"
+                        android:layout_width="60dp"
+                        android:layout_height="82dp"
+                        android:layout_gravity="bottom|end"
+                        android:background="@drawable/bg_photo_frame"
+                        android:rotation="20"
+                        android:scaleType="centerCrop" />
+
+                    <ImageView
+                        android:id="@+id/ivPhotoMid"
+                        android:layout_width="60dp"
+                        android:layout_height="82dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:background="@drawable/bg_photo_frame"
+                        android:rotation="-10"
+                        android:scaleType="centerCrop" />
+
+                    <ImageView
+                        android:id="@+id/ivPhotoUp"
+                        android:layout_width="60dp"
+                        android:layout_height="82dp"
+                        android:layout_gravity="bottom|start"
+                        android:background="@drawable/bg_photo_frame"
+                        android:scaleType="centerCrop" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/port_ui_similar_photos"
+                        android:textColor="#19382A" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="@string/port_ui_find_and_remove_repeated_photos"
+                        android:textColor="#667669" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/btnSimilarClean"
+                        style="@style/label_large"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="10dp"
+                        android:text="@string/port_ui_clean_now"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowScreenshots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_port_home_card"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_home_screenshot" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/port_ui_screenshots_cleaner"
+                        android:textColor="#19382A" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/port_ui_find_old_screenshots"
+                        android:textColor="#65756A" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_settings_next" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowLargeFiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_port_home_card"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/ic_home_large_files" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/port_ui_large_files"
+                        android:textColor="#19382A" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/port_ui_find_files_taking_up_space"
+                        android:textColor="#65756A" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_settings_next" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

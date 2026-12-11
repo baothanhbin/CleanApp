@@ -8,7 +8,7 @@ import android.text.format.DateFormat
 import android.view.View
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
+import com.example.basekotlin.base.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -16,19 +16,18 @@ import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemPortAppRowBinding
 import java.util.Date
 import java.util.Locale
+import com.example.basekotlin.base.tap
 
-class ActivityMonitorAppsActivity : AppCompatActivity() {
-    private lateinit var b: ActivityFileListBinding
+class ActivityMonitorAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
+    private val b get() = binding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        b = ActivityFileListBinding.inflate(layoutInflater)
-        setContentView(b.root)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.port_code_activity_monitor)
         b.tvCount.text = getString(com.example.basekotlin.R.string.port_apps_count, ActivityMonitorResults.apps.size)
         b.btnDelete.visibility = View.GONE
         b.btnSelectAll.visibility = View.GONE
-        b.btnBack.setOnClickListener { finish() }
+        b.btnBack.tap { finish() }
         b.fileList.layoutManager = LinearLayoutManager(this)
         b.fileList.adapter = object : RecyclerView.Adapter<Holder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
@@ -48,7 +47,7 @@ class ActivityMonitorAppsActivity : AppCompatActivity() {
                     duration, app.launches)
                 holder.b.tvLastUsed.visibility = View.GONE
                 holder.b.ivIcon.setImageDrawable(runCatching { packageManager.getApplicationIcon(app.packageName) }.getOrNull())
-                holder.b.root.setOnClickListener { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))) }
+                holder.b.root.tap { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))) }
             }
         }
     }

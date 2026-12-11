@@ -14,7 +14,7 @@
             android:contentDescription="@null"
             android:scaleType="centerInside"
             android:visibility="gone" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_dimen_glass_btn_text_size_font_manrope_semibold"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_large"
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

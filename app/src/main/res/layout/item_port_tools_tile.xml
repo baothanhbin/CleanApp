@@ -6,9 +6,9 @@
         android:layout_height="@dimen/_23sdp" android:contentDescription="@null" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
         android:layout_weight="1" android:layout_marginStart="@dimen/_6sdp" android:orientation="vertical">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_14sp_bold" android:id="@+id/tvTitle" android:layout_width="match_parent"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:textColor="#000E00" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/port_label_11sp" android:id="@+id/tvDesc" android:layout_width="match_parent"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvDesc" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:textColor="#99000E00" />
     </LinearLayout>
 </LinearLayout>
