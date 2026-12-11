@@ -1,6 +1,7 @@
 package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Environment
 import android.os.StatFs
@@ -20,11 +21,10 @@ import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.databinding.FragmentHomeBinding
 import com.example.basekotlin.databinding.ItemHomeFeatureBinding
-import com.example.basekotlin.databinding.ItemHomeShortcutBinding
-import com.example.basekotlin.databinding.ItemHomeTileBinding
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.files.FileScanActivity
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private var scanJob: Job? = null
@@ -43,19 +43,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         setFeature(
             binding.cardRarelyUsed, R.drawable.ic_home_rarely_used, R.string.home_rarely_used
         )
-        setTile(binding.tilePhotos, R.drawable.ic_home_photos, R.string.photos)
-        setTile(binding.tileVideos, R.drawable.ic_home_videos, R.string.videos)
-        setShortcut(
-            binding.cardDuplicate, R.drawable.ic_home_duplicate, R.string.home_duplicate
-        )
-        setShortcut(binding.scWifi, R.drawable.ic_home_wifi, R.string.home_wifi)
-        setShortcut(binding.scMobile, R.drawable.ic_home_network_cell, R.string.home_mobile)
-        setShortcut(binding.scBattery, R.drawable.ic_home_battery, R.string.home_battery)
-        setShortcut(binding.scDateTime, R.drawable.ic_home_access_time, R.string.home_datetime)
-        setShortcut(binding.scAppList, R.drawable.ic_home_list, R.string.apps)
-        setShortcut(binding.scFileManager, R.drawable.ic_home_topic, R.string.home_files)
-        setShortcut(binding.scDisplay, R.drawable.ic_home_display, R.string.home_display)
-        setShortcut(binding.scDeviceInfo, R.drawable.ic_home_info, R.string.device)
         renderStorage()
     }
 
@@ -75,17 +62,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
             }
         }
-        binding.cardDuplicate.root.tap { withStorageAccess { openFileScan(FileScanActivity.DUPLICATE) } }
-        binding.tilePhotos.root.tap { withStorageAccess { openOptimizer(false) } }
-        binding.tileVideos.root.tap { withStorageAccess { openOptimizer(true) } }
-        binding.scWifi.root.tap { requireActivity().openSystemShortcut(SystemShortcut.WIFI) }
-        binding.scMobile.root.tap { requireActivity().openSystemShortcut(SystemShortcut.MOBILE_NETWORK) }
-        binding.scBattery.root.tap { requireActivity().openSystemShortcut(SystemShortcut.BATTERY_USAGE) }
-        binding.scDateTime.root.tap { requireActivity().openSystemShortcut(SystemShortcut.DATE_TIME) }
-        binding.scAppList.root.tap { requireActivity().openSystemShortcut(SystemShortcut.APP_LIST) }
-        binding.scFileManager.root.tap { requireActivity().openSystemShortcut(SystemShortcut.FILE_MANAGER) }
-        binding.scDisplay.root.tap { requireActivity().openSystemShortcut(SystemShortcut.DISPLAY) }
-        binding.scDeviceInfo.root.tap { requireActivity().openSystemShortcut(SystemShortcut.DEVICE_INFO) }
+        binding.cardDuplicate.tap { withStorageAccess { openFileScan(FileScanActivity.DUPLICATE) } }
+        binding.tilePhotos.tap { withStorageAccess { openOptimizer(false) } }
+        binding.tileVideos.tap { withStorageAccess { openOptimizer(true) } }
+        binding.scWifi.tap { requireActivity().openSystemShortcut(SystemShortcut.WIFI) }
+        binding.scMobile.tap { requireActivity().openSystemShortcut(SystemShortcut.MOBILE_NETWORK) }
+        binding.scBattery.tap { requireActivity().openSystemShortcut(SystemShortcut.BATTERY_USAGE) }
+        binding.scDateTime.tap { requireActivity().openSystemShortcut(SystemShortcut.DATE_TIME) }
+        binding.scAppList.tap { requireActivity().openSystemShortcut(SystemShortcut.APP_LIST) }
+        binding.scFileManager.tap { requireActivity().openSystemShortcut(SystemShortcut.FILE_MANAGER) }
+        binding.scDisplay.tap { requireActivity().openSystemShortcut(SystemShortcut.DISPLAY) }
+        binding.scDeviceInfo.tap { requireActivity().openSystemShortcut(SystemShortcut.DEVICE_INFO) }
     }
 
     override fun onResume() {
@@ -94,20 +81,28 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             renderStorage()
             permissionGate.refresh()
             if (StorageAccess.hasAccess(requireContext())) scanJunk() else {
-                binding.tvUsedPercent.text = getString(R.string.home_junk_size, "0 B")
-                binding.ringScan.sweep = 0f
+                binding.tvUsedPercent.text = getString(R.string.home_size_clean, "0 B")
+                binding.AroundScan.stopScan()
+                binding.AroundScan.sweep = 0f
+                setCleanNowScanning(false)
             }
         }
     }
 
     override fun onPause() {
         scanJob?.cancel()
+        binding.AroundScan.stopScan()
+        setCleanNowScanning(false)
         super.onPause()
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        if (hidden) scanJob?.cancel()
+        if (hidden) {
+            scanJob?.cancel()
+            binding.AroundScan.stopScan()
+            setCleanNowScanning(false)
+        }
         else if (isResumed && view != null) {
             renderStorage()
             if (StorageAccess.hasAccess(requireContext())) scanJunk()
@@ -124,25 +119,49 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             android.text.format.Formatter.formatFileSize(requireContext(), used),
             android.text.format.Formatter.formatFileSize(requireContext(), total)
         )
-        binding.tvStorage.text = getString(
-            R.string.storage_with_percent,
-            storageValue,
-            getString(R.string.home_used_percent, percent)
-        )
+        val usedPercent = getString(R.string.home_used_percent, percent)
+        binding.tvStorage.text = storageValue
+        val text = getString(R.string.storage_percent_parenthesized, usedPercent)
+        binding.tvStoragePercent.text = SpannableString(text).apply {
+            val start = text.indexOf(usedPercent)
+            if (start >= 0) {
+                setSpan(
+                    ForegroundColorSpan(ContextCompat.getColor(requireContext(), R.color.orange_normal)),
+                    start,
+                    start + usedPercent.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
     }
 
     private fun scanJunk() {
         if (scanJob?.isActive == true) return
         JunkRepository.lastResult?.also { showJunk(it.totalBytes) }
             ?: binding.tvUsedPercent.setText(R.string.home_scanning)
+        binding.AroundScan.startScan()
+        setCleanNowScanning(true)
         scanJob =
             viewLifecycleOwner.lifecycleScope.launch { showJunk(JunkScanner.scan().totalBytes) }
     }
 
     private fun showJunk(bytes: Long) {
+        binding.AroundScan.finishScan { setCleanNowScanning(false) }
         binding.tvUsedPercent.text =
             android.text.format.Formatter.formatFileSize(requireContext(), bytes)
-        binding.ringScan.sweep = if (bytes > 0) 360f else 0f
+        binding.AroundScan.sweep = if (bytes > 0) 360f else 0f
+    }
+
+    private fun setCleanNowScanning(scanning: Boolean) {
+        binding.btnCleanNow.apply {
+            isEnabled = !scanning
+            setText(if (scanning) R.string.home_button_scanning else R.string.clean_now)
+            contentDescription = text
+            setBackgroundResource(
+                if (scanning) R.drawable.bg_button_scanning else R.drawable.bg_button_primary
+            )
+            setTextColor(if (scanning) Color.rgb(223, 149, 105) else Color.WHITE)
+        }
     }
 
     private fun withStorageAccess(action: () -> Unit) {
@@ -167,16 +186,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             ForegroundColorSpan(color), 0, firstCharacterEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         textView.text = styledText
-    }
-
-    private fun setTile(tile: ItemHomeTileBinding, icon: Int, title: Int) {
-        tile.ivIcon.setImageResource(icon)
-        tile.tvTitle.setText(title)
-    }
-
-    private fun setShortcut(row: ItemHomeShortcutBinding, icon: Int, title: Int) {
-        row.ivIcon.setImageResource(icon)
-        row.tvTitle.setText(title)
     }
 
     private fun openFileScan(mode: String) {

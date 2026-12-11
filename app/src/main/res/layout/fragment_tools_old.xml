@@ -5,10 +5,10 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="16dp">
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/header_small" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/tools" android:textColor="@android:color/white" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolNetwork" style="@style/PortRow" android:text="@string/network" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolDevice" style="@style/PortRow" android:text="@string/device" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolBattery" style="@style/PortRow" android:text="@string/ui_battery_usage" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolDisplay" style="@style/PortRow" android:text="@string/ui_display_settings" />
+            android:text="@string/tools" android:textColor="@android:color/white" android:contentDescription="@string/tools" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolNetwork" style="@style/PortRow" android:text="@string/network" android:contentDescription="@string/network" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolDevice" style="@style/PortRow" android:text="@string/device" android:contentDescription="@string/device" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolBattery" style="@style/PortRow" android:text="@string/ui_battery_usage" android:contentDescription="@string/ui_battery_usage" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/toolDisplay" style="@style/PortRow" android:text="@string/ui_display_settings" android:contentDescription="@string/ui_display_settings" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

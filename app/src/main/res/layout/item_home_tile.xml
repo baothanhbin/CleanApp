@@ -5,5 +5,5 @@
     <ImageView android:id="@+id/ivIcon" android:layout_width="20.40dp"
         android:layout_height="20.40dp" android:contentDescription="@null" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:textColor="#000E00" />
+        android:gravity="center" android:textColor="#000E00" android:contentDescription="@null" />
 </LinearLayout>

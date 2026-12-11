@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import com.example.basekotlin.base.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -25,8 +26,8 @@ class RarelyUsedAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(R.string.home_rarely_used)
         binding.btnBack.tap { finish() }
-        binding.btnDelete.visibility = android.view.View.GONE
-        binding.btnSelectAll.visibility = android.view.View.GONE
+        binding.btnDelete.visibility = View.GONE
+        binding.btnSelectAll.visibility = View.GONE
         binding.fileList.layoutManager = LinearLayoutManager(this)
         binding.fileList.adapter = AppAdapter()
         render()

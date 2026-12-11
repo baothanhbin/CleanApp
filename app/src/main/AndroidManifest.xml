@@ -7,18 +7,25 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
-    <!-- Usage access is granted by the user in Settings through AppOps. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <!--activity monitor-->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!--rarely app-->
     <queries>
-        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <application
@@ -32,13 +39,17 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
-        tools:targetApi="n">
+        tools:ignore="DiscouragedApi,LockedOrientationActivity">
 
         <activity
             android:name=".ui.permission.PermissionActivity"
             android:exported="true"
             android:screenOrientation="portrait">
 
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -60,11 +71,6 @@
             android:theme="@style/PrimaryTabTheme">
 
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
@@ -76,33 +82,95 @@
                     android:scheme="example" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.main.home.TrashCleanupActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.FileScanActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.FeatureFilesActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.SimilarPhotosActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.RarelyUsedScanActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.RarelyUsedAppsActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.OptimizerActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.tools.NetworkSpeedActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.CleanupFinishedActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.FeatureDeletedActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.FeatureResultActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.OptimizerScanActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.OptimizerInfoActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.OptimizerViewerActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.OptimizerPreviewActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.home.OptimizerCompressActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.tools.WifiSecurityActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.tools.ActivityMonitorScanActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.tools.ActivityMonitorAppsActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.tools.StoreCheckScanActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".ui.main.tools.StoreCheckAppsActivity" android:exported="false" android:screenOrientation="portrait" />
 
+        <activity
+            android:name=".ui.main.home.TrashCleanupActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.files.FileScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.FeatureFilesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.SimilarPhotosActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.RarelyUsedScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.RarelyUsedAppsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.OptimizerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.tools.NetworkSpeedActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.CleanupFinishedActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.FeatureDeletedActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.FeatureResultActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.OptimizerScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.OptimizerInfoActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.OptimizerViewerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.OptimizerPreviewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.home.OptimizerCompressActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.tools.WifiSecurityActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.tools.ActivityMonitorScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.tools.ActivityMonitorAppsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.tools.StoreCheckScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.main.tools.StoreCheckAppsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".ui.policy.PolicyActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
         <activity
             android:name=".ui.about.AboutActivity"
             android:exported="false"
@@ -120,52 +188,22 @@
 
         <service
             android:name=".service.FirebaseService"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
-                <action android:name="android.intent.action.PICK" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.OPENABLE" />
             </intent-filter>
         </service>
 
         <!--fb-->
         <activity
-            android:name="com.b9default.ui.update.AppUpdateActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.b9default.ui.welcomeback.WelcomeBackActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.b9default.ui.test_native.TestNativeLayoutActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.b9default.ui.no_internet.NoInternetActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.b9default.ui.language.LanguageSettingActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.b9default.ui.language.LanguageStartActivity"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
             android:name="com.b9default.ui.intro.IntroActivity"
-            android:exported="true"
+            android:exported="false"
             android:screenOrientation="portrait" />
         <activity
             android:name="com.b9default.ui.splash.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.App.Starting">
-
-        </activity>
+            android:theme="@style/Theme.App.Starting" />
 
         <meta-data
             android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"

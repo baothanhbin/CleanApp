@@ -102,9 +102,9 @@
 
 
     <style name="tittle_large">
-        <item name="android:textSize">22sp</item>
+        <item name="android:textSize">20sp</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
     </style>
 
     <style name="tittle_semi_large">
@@ -135,19 +135,12 @@
     </style>
 
     <style name="PortMainNavBox">
-        <item name="android:layout_width">49.20dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">14.40dp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
         <item name="android:orientation">vertical</item>
         <item name="android:background">@drawable/bg_nav_ripple</item>
-    </style>
-
-    <style name="PortHomeHeading" parent="header_small">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">27.60dp</item>
-        <item name="android:paddingVertical">3.60dp</item>
-        <item name="android:textColor">#000E00</item>
     </style>
 
 
@@ -177,67 +170,83 @@
         <item name="android:textSize">25sp</item>
         <item name="android:fontFamily">@font/manrope_bold</item>
     </style>
+
     <style name="Text_manrope_bold_18sp">
         <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">@font/manrope_bold</item>
     </style>
+
     <style name="Text_anton_regular_d22ssp">
         <item name="android:textSize">@dimen/_22ssp</item>
         <item name="android:fontFamily">@font/anton_regular</item>
     </style>
+
     <style name="Text_outfit_medium_d13ssp">
         <item name="android:textSize">@dimen/_13ssp</item>
         <item name="android:fontFamily">@font/outfit_medium</item>
     </style>
+
     <style name="Text_outfit_semibold_d13ssp">
         <item name="android:textSize">@dimen/_13ssp</item>
         <item name="android:fontFamily">@font/outfit_semibold</item>
     </style>
+
     <style name="Text_anton_regular_20sp_bold">
         <item name="android:textSize">20sp</item>
         <item name="android:fontFamily">@font/anton_regular</item>
         <item name="android:textStyle">bold</item>
     </style>
+
     <style name="Text_outfit_regular_18sp">
         <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">@font/outfit_regular</item>
     </style>
+
     <style name="Text_outfit_medium_17sp">
         <item name="android:textSize">17sp</item>
         <item name="android:fontFamily">@font/outfit_medium</item>
     </style>
+
     <style name="Text_anton_regular_20sp">
         <item name="android:textSize">20sp</item>
         <item name="android:fontFamily">@font/anton_regular</item>
     </style>
+
     <style name="Text_outfit_medium_14sp">
         <item name="android:textSize">14sp</item>
         <item name="android:fontFamily">@font/outfit_medium</item>
     </style>
+
     <style name="Text_outfit_medium_16sp">
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@font/outfit_medium</item>
     </style>
+
     <style name="Text_sf_pro_semi_bold_d18ssp">
         <item name="android:textSize">@dimen/_18ssp</item>
         <item name="android:fontFamily">@font/sf_pro_semi_bold</item>
     </style>
+
     <style name="Text_sf_pro_medium_d11ssp">
         <item name="android:textSize">@dimen/_11ssp</item>
         <item name="android:fontFamily">@font/sf_pro_medium</item>
     </style>
+
     <style name="Text_sf_pro_medium_d12ssp">
         <item name="android:textSize">@dimen/_12ssp</item>
         <item name="android:fontFamily">@font/sf_pro_medium</item>
     </style>
+
     <style name="Text_manrope_bold_28sp">
         <item name="android:textSize">28sp</item>
         <item name="android:fontFamily">@font/manrope_bold</item>
     </style>
+
     <style name="Text_default_28sp_bold">
         <item name="android:textSize">28sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+
     <style name="Text_anton_regular_22sp">
         <item name="android:textSize">22sp</item>
         <item name="android:fontFamily">@font/anton_regular</item>

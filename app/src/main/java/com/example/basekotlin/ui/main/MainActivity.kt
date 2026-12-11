@@ -31,16 +31,28 @@ import com.example.basekotlin.base.tap
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
     private val navDrawable by lazy {
-        NavBarDrawable(0xfff5f8f2.toInt(), 0xfffdcb29.toInt())
+        NavBarDrawable(0xfff7f6f8.toInt(), 0xffffd3ba.toInt())
     }
     private var notchAnimator: ValueAnimator? = null
     private var selectedTab = 0
     private val tabs: List<Triple<LinearLayout, ViewNavItemBinding, Pair<Int, Int>>> by lazy {
         listOf(
-            Triple(binding.navHome, binding.navHomeContent, R.drawable.ic_nav_home to R.string.home),
-            Triple(binding.navCleanup, binding.navCleanupContent, R.drawable.ic_nav_clean to R.string.cleanup),
-            Triple(binding.navTools, binding.navToolsContent, R.drawable.ic_nav_tools to R.string.tools),
-            Triple(binding.navSettings, binding.navSettingsContent, R.drawable.ic_nav_settings to R.string.settings),
+            Triple(
+                binding.navHome, binding.navHomeContent, R.drawable.ic_nav_home to R.string.home
+            ),
+            Triple(
+                binding.navCleanup,
+                binding.navCleanupContent,
+                R.drawable.ic_nav_clean to R.string.cleanup
+            ),
+            Triple(
+                binding.navTools, binding.navToolsContent, R.drawable.ic_nav_tools to R.string.tools
+            ),
+            Triple(
+                binding.navSettings,
+                binding.navSettingsContent,
+                R.drawable.ic_nav_settings to R.string.settings
+            ),
         )
     }
 
@@ -49,9 +61,15 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         val nativeModel = RemoteConfigOrigin.getConfigObject(
             this, RemoteKey.AD_NATIVE_COLLAP, RemoteConfigAdNativeCollap::class.java
         )
-        AdCommon.loadAndShowNativeCollapse(lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeModel)
+        AdCommon.loadAndShowNativeCollapse(
+            lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeModel
+        )
         AdCommon.loadAndShowAdBanner(
-            lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frBanner, BannerGravity.BOTTOM, nativeModel?.banner
+            lifecycle,
+            RemoteKey.AD_NATIVE_COLLAP,
+            binding.frBanner,
+            BannerGravity.BOTTOM,
+            nativeModel?.banner
         )
         binding.navBar.background = navDrawable
         tabs.forEach { (_, content, res) ->
@@ -97,13 +115,13 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
 
     private fun selectTab(index: Int) {
         selectedTab = index
-        val active = 0xff000e00.toInt()
-        val inactive = 0x66000e00
+        val active = 0xffff6900.toInt()
+        val inactive = 0xff9c9a9e.toInt()
         tabs.forEachIndexed { i, (_, content, _) ->
             val color = if (i == index) active else inactive
             ImageViewCompat.setImageTintList(content.ivIcon, ColorStateList.valueOf(color))
             content.tvLabel.setTextColor(color)
-            val scale = if (i == index) 1.15f else 1f
+            val scale = 1f
             content.ivIcon.animate().cancel()
             if (navDrawable.notchCenterX <= 0f) {
                 content.ivIcon.scaleX = scale

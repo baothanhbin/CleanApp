@@ -12,18 +12,18 @@
         app:layout_constraintEnd_toEndOf="parent">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
             <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/header_small" android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp"
-                android:text="@string/ui_symbol" android:textColor="#000E00" android:gravity="center" />
+                android:text="@string/ui_symbol" android:textColor="#000E00" android:gravity="center" android:contentDescription="@string/ui_back" />
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:id="@+id/tvTitle" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:textColor="#000E00" />
+                android:layout_weight="1" android:textColor="#000E00" android:contentDescription="@null" />
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/btnSelectAll" android:layout_width="wrap_content" android:layout_height="48dp"
                 android:gravity="center" android:paddingHorizontal="8dp" android:text="@string/select_all"
-                android:textColor="#000E00" />
+                android:textColor="#000E00" android:contentDescription="@string/select_all" />
         </LinearLayout>
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/chipFilter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
             android:paddingHorizontal="14dp" android:paddingVertical="8dp" android:background="@drawable/bg_filter_chip"
-            android:text="@string/ui_all_size" android:textColor="#19382A" />
+            android:text="@string/ui_all_size" android:textColor="#19382A" android:contentDescription="@string/ui_all_size" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvCount" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#99000E00" />
+            android:textColor="#99000E00" android:contentDescription="@null" />
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/mediaList" android:layout_width="0dp" android:layout_height="0dp"
         android:clipToPadding="false" android:padding="12dp"
@@ -36,11 +36,10 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
             <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/tittle_medium" android:id="@+id/btnDelete" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:background="@drawable/bg_button_delete" android:gravity="center" android:padding="14dp"
-                android:text="@string/delete" android:textColor="#B73030" />
+                android:text="@string/delete" android:textColor="#B73030" android:contentDescription="@string/delete" />
             <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/tittle_medium" android:id="@+id/btnCompress" android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:layout_marginStart="12dp" android:background="@drawable/bg_button_primary" android:gravity="center"
-                android:padding="14dp" android:text="@string/compress" android:textColor="#FFFFFF"
-                />
+                android:padding="14dp" android:text="@string/compress" android:textColor="#FFFFFF" android:contentDescription="@string/compress" />
         </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

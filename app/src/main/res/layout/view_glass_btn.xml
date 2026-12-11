@@ -25,7 +25,7 @@
             android:maxLines="1"
             android:textColor="@color/glass_btn_text_over_dark"
 
-            android:visibility="gone" />
+            android:visibility="gone" android:contentDescription="@null" />
         <ImageView
             android:id="@+id/ivIconEnd"
             android:layout_width="@dimen/glass_btn_icon_size"

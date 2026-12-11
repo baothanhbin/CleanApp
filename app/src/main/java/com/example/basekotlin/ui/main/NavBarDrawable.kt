@@ -7,48 +7,58 @@ import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
 
-/** Shape and moving marker of the four-tab bar from the reference app. */
 class NavBarDrawable(barColor: Int, dotColor: Int) : Drawable() {
     private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = barColor }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = dotColor }
-    private val path = Path()
-    var notchCenterX: Float = 0f
+    private val bar = Path()
+    private val notch = Path()
+
+    var notchCenterX = 0f
         set(value) { field = value; invalidateSelf() }
 
     override fun draw(canvas: Canvas) {
-        val b = bounds
-        if (b.width() <= 0) return
-        val s = b.width() / 304f
-        val w = b.width().toFloat()
-        val h = b.height().toFloat()
-        val r = 24f * s
-        val cx = if (notchCenterX > 0f) notchCenterX else 44f * s
-        val nh = 19.3137f * s
-        path.reset()
-        path.moveTo(r, 0f)
-        path.lineTo(cx - nh, 0f)
-        path.cubicTo(cx - nh + 2.1216f * s, 0f, cx - nh + 4.1565f * s, .8429f * s, cx - nh + 5.6567f * s, 2.3432f * s)
-        path.lineTo(cx - 5.6568f * s, 10.3432f * s)
-        path.cubicTo(cx - 2.5327f * s, 13.4673f * s, cx + 2.5327f * s, 13.4673f * s, cx + 5.6569f * s, 10.3431f * s)
-        path.lineTo(cx + nh - 5.6568f * s, 2.3431f * s)
-        path.cubicTo(cx + nh - 4.1566f * s, .8429f * s, cx + nh - 2.1217f * s, 0f, cx + nh, 0f)
-        path.lineTo(w - r, 0f)
-        path.quadTo(w, 0f, w, r)
-        path.lineTo(w, h - r)
-        path.quadTo(w, h, w - r, h)
-        path.lineTo(r, h)
-        path.quadTo(0f, h, 0f, h - r)
-        path.lineTo(0f, r)
-        path.quadTo(0f, 0f, r, 0f)
-        path.close()
+        val width = bounds.width().toFloat()
+        if (width <= 0f) return
+        val height = bounds.height().toFloat()
+        val scale = width / 304f
+        val radius = 24f * scale
+        val center = notchCenterX.takeIf { it > 0f } ?: 44f * scale
+
+        bar.apply {
+            rewind()
+            addRoundRect(0f, 0f, width, height, radius, radius, Path.Direction.CW)
+        }
+        notch.apply {
+            rewind()
+            moveTo(center - 19f * scale, -1f)
+            quadTo(center - 15f * scale, 0f, center - 11f * scale, 4f * scale)
+            lineTo(center - 4f * scale, 11f * scale)
+            quadTo(center, 15f * scale, center + 4f * scale, 11f * scale)
+            lineTo(center + 11f * scale, 4f * scale)
+            quadTo(center + 15f * scale, 0f, center + 19f * scale, -1f)
+            close()
+        }
+        bar.op(notch, Path.Op.DIFFERENCE)
+
         canvas.save()
-        canvas.translate(b.left.toFloat(), b.top.toFloat())
-        canvas.drawPath(path, barPaint)
-        canvas.drawCircle(cx, 4f * s, 4f * s, dotPaint)
+        canvas.translate(bounds.left.toFloat(), bounds.top.toFloat())
+        canvas.drawPath(bar, barPaint)
+        canvas.drawCircle(center, 4f * scale, 4f * scale, dotPaint)
         canvas.restore()
     }
 
-    override fun setAlpha(alpha: Int) { barPaint.alpha = alpha; invalidateSelf() }
-    override fun setColorFilter(colorFilter: ColorFilter?) { barPaint.colorFilter = colorFilter; invalidateSelf() }
-    @Deprecated("Deprecated in Java") override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+    override fun setAlpha(alpha: Int) {
+        barPaint.alpha = alpha
+        dotPaint.alpha = alpha
+        invalidateSelf()
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        barPaint.colorFilter = colorFilter
+        dotPaint.colorFilter = colorFilter
+        invalidateSelf()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }

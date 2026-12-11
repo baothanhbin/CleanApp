@@ -7,5 +7,5 @@
         android:layout_height="20.40dp" android:contentDescription="@null" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginStart="7.20dp"
-        android:textColor="#000E00" />
+        android:textColor="#000E00" android:contentDescription="@null" />
 </LinearLayout>

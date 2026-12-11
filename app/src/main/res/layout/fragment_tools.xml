@@ -8,15 +8,15 @@
         android:id="@+id/topBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14.40dp"
-        android:layout_marginEnd="14.40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:paddingVertical="8dp"
         android:gravity="center_vertical"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="@string/tools" android:textColor="#000E00" android:paddingVertical="3.60dp" style="@style/Text_default_28sp_bold" />
+            android:layout_height="wrap_content" android:text="@string/tools" android:textColor="#000E00" android:paddingVertical="3.60dp" style="@style/Text_default_28sp_bold" android:contentDescription="@string/tools" />
     </LinearLayout>
     <androidx.core.widget.NestedScrollView
         android:id="@+id/mainContent"
@@ -31,10 +31,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingHorizontal="14.40dp" android:paddingBottom="14.40dp">
+        android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="16dp">
 
         <FrameLayout android:layout_width="match_parent" android:layout_height="279.60dp"
-            android:layout_marginTop="14.40dp" android:layout_marginHorizontal="-14.40dp"
+            android:layout_marginTop="16dp" android:layout_marginHorizontal="-16dp"
             android:clipChildren="false">
             <FrameLayout android:id="@+id/layoutTileBackdrop" android:layout_width="match_parent"
                 android:layout_height="312.00dp" android:visibility="invisible" android:background="#FFF6DC">
@@ -54,33 +54,33 @@
                 android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
             <include android:id="@+id/tileWifiSecurity" layout="@layout/item_tools_tile"
                 android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
-                android:layout_marginStart="14.40dp" />
+                android:layout_marginStart="16dp" />
         </LinearLayout>
         <LinearLayout android:id="@+id/cardNetwork" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="14.40dp"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
             android:background="@drawable/bg_home_card" android:orientation="vertical"
-            android:paddingHorizontal="14.40dp" android:paddingVertical="7.20dp">
+            android:paddingHorizontal="16dp" android:paddingVertical="7.20dp">
             <include android:id="@+id/rowWifi" layout="@layout/item_cleanup_row" />
             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#22000E00" />
             <include android:id="@+id/rowMobile" layout="@layout/item_cleanup_row" />
         </LinearLayout>
         <LinearLayout android:id="@+id/cardSupport" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="14.40dp"
-            android:background="@drawable/bg_home_card" android:orientation="vertical" android:padding="14.40dp">
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:background="@drawable/bg_home_card" android:orientation="vertical" android:padding="16dp">
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/tools_support"
-                android:textColor="#9A7612" />
+                android:textColor="#9A7612" android:contentDescription="@string/tools_support" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="7.20dp" android:orientation="horizontal">
                 <include android:id="@+id/cellActivity" layout="@layout/item_tools_cell"
                     android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
                 <include android:id="@+id/cellStore" layout="@layout/item_tools_cell"
                     android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                    android:layout_marginStart="14.40dp" />
+                    android:layout_marginStart="16dp" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14.40dp" android:gravity="center_vertical" android:orientation="horizontal">
+            android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal">
             <ImageView android:id="@+id/ivPhone" android:layout_width="69.60dp"
                 android:layout_height="69.60dp" android:scaleType="centerCrop" android:contentDescription="@null" />
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"

@@ -11,9 +11,9 @@
         app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/header_small" android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp"
-            android:text="@string/ui_symbol" android:textColor="#000E00" android:gravity="center" />
+            android:text="@string/ui_symbol" android:textColor="#000E00" android:gravity="center" android:contentDescription="@string/ui_back" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/cleanup" android:textColor="#000E00" />
+            android:text="@string/cleanup" android:textColor="#000E00" android:contentDescription="@string/cleanup" />
     </LinearLayout>
     <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp"
         android:scrollbars="none" app:layout_constraintTop_toBottomOf="@id/header"
@@ -23,10 +23,11 @@
             android:orientation="vertical" android:padding="16dp">
             <FrameLayout android:layout_width="180dp" android:layout_height="180dp" android:layout_gravity="center"
                 android:background="@drawable/bg_home_storage" android:padding="16dp">
-                <com.example.basekotlin.ui.main.scan.ScanRingView android:id="@+id/ringScan"
+                <com.example.basekotlin.ui.scan.AroundScanView
+                    android:id="@+id/AroundScan"
                     android:layout_width="match_parent" android:layout_height="match_parent" />
                 <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:id="@+id/tvJunkSize" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center" android:textColor="#000E00" />
+                    android:layout_gravity="center" android:textColor="#000E00" android:contentDescription="@null" />
             </FrameLayout>
             <LinearLayout android:id="@+id/categoryList" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="16dp"
@@ -39,7 +40,6 @@
         app:layout_constraintEnd_toEndOf="parent">
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/tittle_medium" android:id="@+id/btnCleanUp" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:background="@drawable/bg_button_primary" android:gravity="center"
-            android:padding="14dp" android:text="@string/clean_now" android:textColor="#FFFFFF"
-            />
+            android:padding="14dp" android:text="@string/clean_now" android:textColor="#FFFFFF" android:contentDescription="@string/clean_now" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

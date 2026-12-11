@@ -18,7 +18,7 @@
         android:includeFontPadding="false"
         android:singleLine="true"
         android:text="@string/exit_app"
-        android:textColor="@color/black" style="@style/Text_anton_regular_d22ssp" />
+        android:textColor="@color/black" style="@style/Text_anton_regular_d22ssp" android:contentDescription="@string/exit_app" />
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
         android:id="@+id/tv_content_quit"
@@ -28,7 +28,7 @@
         android:gravity="center"
         android:includeFontPadding="false"
         android:text="@string/exit_app_message"
-        android:textColor="@color/black" style="@style/Text_outfit_medium_d13ssp" />
+        android:textColor="@color/black" style="@style/Text_outfit_medium_d13ssp" android:contentDescription="@string/exit_app_message" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -50,7 +50,7 @@
             android:includeFontPadding="false"
             android:singleLine="true"
             android:text="@string/cancel"
-            android:textColor="@color/black" style="@style/Text_outfit_semibold_d13ssp" />
+            android:textColor="@color/black" style="@style/Text_outfit_semibold_d13ssp" android:contentDescription="@string/cancel" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btn_quit_app"
@@ -65,7 +65,7 @@
             android:includeFontPadding="false"
             android:singleLine="true"
             android:text="@string/exit"
-            android:textColor="@color/white" style="@style/Text_outfit_semibold_d13ssp" />
+            android:textColor="@color/white" style="@style/Text_outfit_semibold_d13ssp" android:contentDescription="@string/exit" />
 
     </LinearLayout>
 

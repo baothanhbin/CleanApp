@@ -10,8 +10,8 @@ import android.view.View
 import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
-import com.example.basekotlin.ui.main.home.updateScanMotion
-import com.example.basekotlin.ui.main.home.installScanBack
+import com.example.basekotlin.ui.scan.updateScanMotion
+import com.example.basekotlin.ui.scan.installScanBack
 import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -48,11 +48,12 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
             startActivity(Intent(this, ActivityMonitorAppsActivity::class.java))
             finish()
         }
+        b.AroundScan.startScan()
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800; repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                b.ringScan.sweep = angle
+                b.AroundScan.sweep = angle
                 b.ivArt.updateScanMotion(angle)
             }; start()
         }
@@ -100,6 +101,7 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
             }
             delay((4200L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
+            b.AroundScan.finishScan()
             b.layoutScanning.visibility = View.GONE
             b.layoutComplete.visibility = View.VISIBLE
             b.layoutFound.visibility = View.VISIBLE

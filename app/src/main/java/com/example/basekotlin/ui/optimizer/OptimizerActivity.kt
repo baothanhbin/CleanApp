@@ -4,11 +4,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Build
 import android.provider.MediaStore
-import android.app.Activity
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import android.text.format.Formatter
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import com.example.basekotlin.base.BaseActivity
@@ -19,9 +19,6 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.data.optimizer.OptimizerItem
 import com.example.basekotlin.data.optimizer.OptimizerKind
-import com.example.basekotlin.data.optimizer.OptimizerQuality
-import com.example.basekotlin.data.optimizer.OptimizerResolution
-import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.data.optimizer.OptimizerScanner
 import com.example.basekotlin.databinding.ActivityOptimizerSelectBinding
 import com.example.basekotlin.databinding.ItemOptimizerThumbBinding
@@ -31,6 +28,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.example.basekotlin.base.tap
+import java.io.File
 
 class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityOptimizerSelectBinding::inflate) {
 
@@ -45,7 +43,7 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
     private var deleting = false
     private var openedPreview = false
     private val deleteLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) afterDelete()
+        if (result.resultCode == RESULT_OK) afterDelete()
         deleting = false
         renderSelection()
     }
@@ -166,7 +164,7 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
     }
 
     private fun afterDelete() {
-        val deleted = allItems.filter { it.path in selected && !java.io.File(it.path).exists() }
+        val deleted = allItems.filter { it.path in selected && !File(it.path).exists() }
         if (deleted.isEmpty()) return
         selected.clear()
         startActivity(Intent(this, FeatureDeletedActivity::class.java))
@@ -191,7 +189,7 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
                 renderSelection()
             }
             val group = groupStarts[position]
-            holder.binding.groupHeader.visibility = if (group == null) android.view.View.GONE else android.view.View.VISIBLE
+            holder.binding.groupHeader.visibility = if (group == null) View.GONE else View.VISIBLE
             if (group != null) {
                 holder.binding.tvGroupDate.text = group.first
                 holder.binding.ivGroupCheck.setImageResource(if (selected.containsAll(group.second))

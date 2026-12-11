@@ -8,6 +8,7 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.databinding.ActivityCleanupFinishedBinding
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.files.FileScanActivity
 
 class CleanupFinishedActivity : BaseActivity<ActivityCleanupFinishedBinding>(ActivityCleanupFinishedBinding::inflate) {
 

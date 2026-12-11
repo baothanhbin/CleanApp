@@ -8,8 +8,8 @@
         android:id="@+id/topBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14.40dp"
-        android:layout_marginEnd="14.40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:paddingVertical="8dp"
         android:gravity="center_vertical"
         app:layout_constraintTop_toTopOf="parent"
@@ -18,7 +18,7 @@
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:layout_width="wrap_content"
             android:layout_height="wrap_content" android:text="@string/cleanup"
             android:textColor="#000E00"
-            android:paddingVertical="3.60dp" style="@style/Text_default_28sp_bold" />
+            android:paddingVertical="3.60dp" style="@style/Text_default_28sp_bold" android:contentDescription="@string/cleanup" />
     </LinearLayout>
     <androidx.core.widget.NestedScrollView
         android:id="@+id/mainContent"
@@ -33,21 +33,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingHorizontal="14.40dp" android:paddingBottom="14.40dp">
+        android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="16dp">
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="31.20dp" android:text="@string/home_utilize"
-            android:textColor="#000E00" />
+            android:textColor="#000E00" android:contentDescription="@string/home_utilize" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="3.60dp" android:text="@string/home_utilize_desc"
-            android:textColor="#99000E00" />
+            android:textColor="#99000E00" android:contentDescription="@string/home_utilize_desc" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="18.00dp" android:orientation="horizontal">
             <include android:id="@+id/tilePhotos" layout="@layout/item_cleanup_tile"
                 android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
             <include android:id="@+id/tileVideos" layout="@layout/item_cleanup_tile"
                 android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:layout_marginStart="14.40dp" />
+                android:layout_marginStart="16dp" />
         </LinearLayout>
         <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="27.60dp"
@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content" android:text="@string/cleanup_storage"
                 android:textColor="#000E00"
                 app:layout_constraintTop_toBottomOf="@id/ivFolder" app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/layoutStorageTools" />
+                app:layout_constraintEnd_toStartOf="@id/layoutStorageTools" android:contentDescription="@string/cleanup_storage" />
             <LinearLayout android:id="@+id/layoutStorageTools" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end"
                 app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent">
@@ -72,10 +72,9 @@
         <LinearLayout android:id="@+id/cardApps" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="20.40dp"
             android:background="@drawable/bg_cleanup_apps" android:orientation="vertical"
-            android:padding="14.40dp">
+            android:padding="16dp">
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="@string/cleanup_apps" android:textColor="#9F4F1F"
-                />
+                android:text="@string/cleanup_apps" android:textColor="#9F4F1F" android:contentDescription="@string/cleanup_apps" />
             <include android:id="@+id/rowRarelyUsed" layout="@layout/item_cleanup_row" />
             <View android:layout_width="match_parent" android:layout_height="1dp"
                 android:background="#22000E00" />

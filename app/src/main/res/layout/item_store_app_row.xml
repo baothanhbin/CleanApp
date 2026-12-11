@@ -28,14 +28,14 @@
                 style="@style/body_large"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#19382A" />
+                android:textColor="#19382A" android:contentDescription="@null" />
             <com.example.basekotlin.view.AlwaysMarqueeTextView
                 style="@style/body_medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/store_removed"
-                android:textColor="#64766A" />
+                android:textColor="#64766A" android:contentDescription="@string/store_removed" />
         </LinearLayout>
     </LinearLayout>
     <LinearLayout
@@ -53,7 +53,7 @@
             android:gravity="center"
             android:paddingHorizontal="16dp"
             android:paddingVertical="10dp"
-            android:text="@string/ignore" />
+            android:text="@string/ignore" android:contentDescription="@string/ignore" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnDetails"
             style="@style/body_large"
@@ -66,6 +66,6 @@
             android:paddingHorizontal="16dp"
             android:paddingVertical="10dp"
             android:text="@string/app_details"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF" android:contentDescription="@string/app_details" />
     </LinearLayout>
 </LinearLayout>

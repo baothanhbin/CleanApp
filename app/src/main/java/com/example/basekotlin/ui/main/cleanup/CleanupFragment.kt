@@ -16,7 +16,7 @@ import com.example.basekotlin.databinding.ItemCleanupRowBinding
 import com.example.basekotlin.databinding.ItemCleanupTileBinding
 import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
-import com.example.basekotlin.ui.main.home.FileScanActivity
+import com.example.basekotlin.ui.files.FileScanActivity
 import com.example.basekotlin.ui.main.home.OptimizerActivity
 import com.example.basekotlin.ui.main.home.OptimizerScanActivity
 import com.example.basekotlin.ui.main.home.RarelyUsedScanActivity

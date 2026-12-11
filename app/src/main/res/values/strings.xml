@@ -180,7 +180,7 @@
     <string name="duration_hours">%1$sh</string>
     <string name="freed_size">Freed %1$s</string>
     <string name="file_name_size">%1$s\n%2$s</string>
-    <string name="storage_with_percent">%1$s (%2$s)</string>
+    <string name="storage_percent_parenthesized">(%1$s)</string>
     <string name="found_selected">%1$s  ·  %2$d selected</string>
     <string name="selected_count">%1$d selected</string>
     <string name="info_size">Size   %1$s</string>
@@ -313,7 +313,7 @@
     <string name="storage">Storage</string>
     <string name="photos">Photos</string>
     <string name="videos">Videos</string>
-    <string name="large_files">Large Files</string>
+    <string name="large_files">Clear Large Files</string>
     <string name="apps">Apps List</string>
     <string name="network">Network</string>
     <string name="device">Device Info</string>
@@ -334,6 +334,8 @@
     <string name="home_used_percent">%1$d%% Used</string>
     <string name="home_storage_value">%1$s / %2$s</string>
     <string name="home_scanning">Scanning...</string>
+    <string name="home_button_scanning">Scanning</string>
     <string name="home_confirm_clean">Delete the selected junk files?</string>
-    <string name="home_junk_size">Junk Files Size: %1$s</string>
+    <string name="home_size_clean">%1$s</string>
+    <string name="home_junk_size">Junk Files Size</string>
 </resources>

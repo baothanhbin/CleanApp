@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.scan
 
 import android.widget.ImageView
 import android.view.View

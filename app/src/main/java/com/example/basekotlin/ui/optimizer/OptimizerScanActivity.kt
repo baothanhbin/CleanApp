@@ -16,6 +16,8 @@ import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.scan.installScanBack
+import com.example.basekotlin.ui.scan.updateScanMotion
 
 internal object OptimizerScanResults {
     var items: List<OptimizerItem> = emptyList()
@@ -39,11 +41,12 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
             startActivity(Intent(this, OptimizerActivity::class.java).putExtra(OptimizerActivity.EXTRA_VIDEO, video))
             finish()
         }
+        b.AroundScan.startScan()
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800; repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                b.ringScan.sweep = angle
+                b.AroundScan.sweep = angle
                 b.ivArt.updateScanMotion(angle)
             }; start()
         }
@@ -54,7 +57,8 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
             OptimizerScanResults.kind = if (video) OptimizerKind.VIDEO else OptimizerKind.PHOTO
             delay((2000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
-            b.ringScan.sweep = 360f
+            b.AroundScan.finishScan()
+            b.AroundScan.sweep = 360f
             b.layoutScanning.visibility = View.GONE
             b.layoutComplete.visibility = View.VISIBLE
             b.layoutFound.visibility = View.VISIBLE

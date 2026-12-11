@@ -34,14 +34,14 @@
             android:gravity="center"
             android:paddingHorizontal="10dp"
             android:text="@string/ui_symbol"
-            android:textColor="#19382A" />
+            android:textColor="#19382A" android:contentDescription="@string/ui_back" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             style="@style/tittle_large"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/ui_cleanup_finished"
-            android:textColor="#19382A" />
+            android:textColor="#19382A" android:contentDescription="@string/ui_cleanup_finished" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -73,7 +73,7 @@
                     android:layout_width="190dp"
                     android:layout_height="190dp">
 
-                    <com.example.basekotlin.ui.main.scan.ScanRingView
+                    <com.example.basekotlin.ui.scan.AroundScanView
                         android:id="@+id/ringDone"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
@@ -92,7 +92,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/ui_cleanup_done"
-                    android:textColor="#19382A" />
+                    android:textColor="#19382A" android:contentDescription="@string/ui_cleanup_done" />
 
                 <com.example.basekotlin.view.AlwaysMarqueeTextView
                     android:id="@+id/tvFreed"
@@ -100,7 +100,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:textColor="#65756A" />
+                    android:textColor="#65756A" android:contentDescription="@null" />
             </LinearLayout>
 
             <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -109,7 +109,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="@string/ui_you_may_also_need"
-                android:textColor="#19382A" />
+                android:textColor="#19382A" android:contentDescription="@string/ui_you_may_also_need" />
 
             <LinearLayout
                 android:id="@+id/cardSimilar"
@@ -164,7 +164,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_similar_photos"
-                        android:textColor="#19382A" />
+                        android:textColor="#19382A" android:contentDescription="@string/ui_similar_photos" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         style="@style/body_medium"
@@ -172,7 +172,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="@string/ui_find_and_remove_repeated_photos"
-                        android:textColor="#667669" />
+                        android:textColor="#667669" android:contentDescription="@string/ui_find_and_remove_repeated_photos" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         android:id="@+id/btnSimilarClean"
@@ -184,7 +184,7 @@
                         android:paddingHorizontal="18dp"
                         android:paddingVertical="10dp"
                         android:text="@string/ui_clean_now"
-                        android:textColor="#FFFFFF" />
+                        android:textColor="#FFFFFF" android:contentDescription="@string/ui_clean_now" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -214,14 +214,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_screenshots_cleaner"
-                        android:textColor="#19382A" />
+                        android:textColor="#19382A" android:contentDescription="@string/ui_screenshots_cleaner" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         style="@style/body_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_find_old_screenshots"
-                        android:textColor="#65756A" />
+                        android:textColor="#65756A" android:contentDescription="@string/ui_find_old_screenshots" />
                 </LinearLayout>
 
                 <ImageView
@@ -256,14 +256,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_large_files"
-                        android:textColor="#19382A" />
+                        android:textColor="#19382A" android:contentDescription="@string/ui_large_files" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         style="@style/body_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ui_find_files_taking_up_space"
-                        android:textColor="#65756A" />
+                        android:textColor="#65756A" android:contentDescription="@string/ui_find_files_taking_up_space" />
                 </LinearLayout>
 
                 <ImageView

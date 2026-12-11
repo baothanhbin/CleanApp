@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="@string/no_internet_connection" />
+        android:text="@string/no_internet_connection" android:contentDescription="@string/no_internet_connection" />
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
         android:id="@+id/tvMessage"
@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:text="@string/please_check_your_internet_connection_and_try_again" />
+        android:text="@string/please_check_your_internet_connection_and_try_again" android:contentDescription="@string/please_check_your_internet_connection_and_try_again" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -39,7 +39,7 @@
             android:gravity="center"
             android:paddingHorizontal="10dp"
             android:paddingVertical="10dp"
-            android:text="@string/cancel" />
+            android:text="@string/cancel" android:contentDescription="@string/cancel" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnSettings"
@@ -52,6 +52,6 @@
             android:gravity="center"
             android:paddingHorizontal="10dp"
             android:paddingVertical="10dp"
-            android:text="@string/settings" />
+            android:text="@string/settings" android:contentDescription="@string/settings" />
     </LinearLayout>
 </LinearLayout>

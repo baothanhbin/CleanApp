@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.view.LayoutInflater
 import android.widget.PopupMenu
 import android.view.View
+import android.widget.TextView
 import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -26,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.files.FileScanActivity
 
 class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
 
@@ -118,7 +120,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             else getString(R.string.delete_count, selected.size)
     }
 
-    private fun bindFilter(chip: android.widget.TextView, labels: List<String>, onSelected: (Int) -> Unit) {
+    private fun bindFilter(chip: TextView, labels: List<String>, onSelected: (Int) -> Unit) {
         chip.tap { anchor ->
             PopupMenu(this, anchor).apply {
                 labels.forEachIndexed { index, label -> menu.add(0, index, index, label) }

@@ -5,6 +5,7 @@ import android.media.MediaScannerConnection
 import android.os.Bundle
 import android.os.Environment
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
@@ -27,6 +28,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.files.FileScanActivity
 
 class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(ActivitySimilarPhotosBinding::inflate) {
     private val b get() = binding
@@ -40,8 +42,8 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         screenshotMode = intent.getStringExtra(FileScanActivity.EXTRA_MODE) == FileScanActivity.SCREENSHOT
-        b.tvTitle.setText(if (screenshotMode) com.example.basekotlin.R.string.screenshots
-            else com.example.basekotlin.R.string.similar_photos)
+        b.tvTitle.setText(if (screenshotMode) R.string.screenshots
+            else R.string.similar_photos)
         if (screenshotMode) {
             val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
             val byDate = ImageScanResults.screenshots.groupBy { formatter.format(Date(it.modified)) }
@@ -66,7 +68,7 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
     }
     private fun renderSelection() {
         val count = groups.sumOf { it.size }
-        b.tvSelectAll.text = getString(com.example.basekotlin.R.string.select_all_count, count)
+        b.tvSelectAll.text = getString(R.string.select_all_count, count)
         b.tvFound.text = getString(R.string.found_photos, count)
         b.ivSelectAll.setImageResource(if (count > 0 && selected.size == count) R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
         b.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
@@ -140,7 +142,7 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val file = group[position]
             Glide.with(holder.b.ivPhoto).load(file.file).centerCrop().into(holder.b.ivPhoto)
-            holder.b.tvBadge.visibility = if (!screenshotMode && position == 0) android.view.View.VISIBLE else android.view.View.GONE
+            holder.b.tvBadge.visibility = if (!screenshotMode && position == 0) View.VISIBLE else View.GONE
             holder.b.ivCheck.setImageResource(if (file.path in selected) R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
             holder.b.root.tap {
                 if (!selected.add(file.path)) selected.remove(file.path)

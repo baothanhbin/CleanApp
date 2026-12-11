@@ -9,6 +9,7 @@ import com.example.basekotlin.R
 import com.example.basekotlin.databinding.ActivityFeatureResultBinding
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.files.FileScanActivity
 
 class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(ActivityFeatureResultBinding::inflate) {
 
@@ -63,7 +64,8 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
         when (suggestion) {
             Suggestion.PHOTO, Suggestion.VIDEO -> startActivity(Intent(this, OptimizerScanActivity::class.java)
                 .putExtra(OptimizerActivity.EXTRA_VIDEO, suggestion == Suggestion.VIDEO))
-            else -> startActivity(Intent(this, FileScanActivity::class.java).putExtra(FileScanActivity.EXTRA_MODE,
+            else -> startActivity(Intent(this, FileScanActivity::class.java).putExtra(
+                FileScanActivity.EXTRA_MODE,
                 when (suggestion) {
                     Suggestion.SIMILAR -> FileScanActivity.SIMILAR
                     Suggestion.DUPLICATE -> FileScanActivity.DUPLICATE

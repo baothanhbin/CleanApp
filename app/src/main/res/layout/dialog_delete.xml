@@ -25,7 +25,7 @@
             android:textColor="@color/black"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" style="@style/Text_manrope_bold_25sp" />
+            app:layout_constraintTop_toTopOf="parent" style="@style/Text_manrope_bold_25sp" android:contentDescription="@string/delete" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvDeleteMessage"
@@ -39,7 +39,7 @@
             android:textColor="#39323D"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDeleteTitle" style="@style/body_large" />
+            app:layout_constraintTop_toBottomOf="@id/tvDeleteTitle" style="@style/body_large" android:contentDescription="@string/delete_confirm_channel_message" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/buttonCenterGuide"
@@ -64,7 +64,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/buttonCenterGuide"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDeleteMessage" style="@style/Text_manrope_bold_18sp" />
+            app:layout_constraintTop_toBottomOf="@id/tvDeleteMessage" style="@style/Text_manrope_bold_18sp" android:contentDescription="@string/cancel" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnDelete"
@@ -81,7 +81,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/btnCancel"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/buttonCenterGuide"
-            app:layout_constraintTop_toTopOf="@+id/btnCancel" style="@style/Text_manrope_bold_18sp" />
+            app:layout_constraintTop_toTopOf="@+id/btnCancel" style="@style/Text_manrope_bold_18sp" android:contentDescription="@string/delete" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

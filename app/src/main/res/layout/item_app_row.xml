@@ -26,21 +26,21 @@
             style="@style/body_large"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#19382A" />
+            android:textColor="#19382A" android:contentDescription="@null" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvDetails"
             style="@style/body_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="#64766A" />
+            android:textColor="#64766A" android:contentDescription="@null" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvLastUsed"
             style="@style/body_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="#64766A"
-            android:visibility="gone" />
+            android:visibility="gone" android:contentDescription="@null" />
     </LinearLayout>
     <ImageView
         android:layout_width="22dp"

@@ -25,7 +25,7 @@
             android:textColor="@color/black"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" style="@style/Text_anton_regular_20sp" />
+            app:layout_constraintTop_toTopOf="parent" style="@style/Text_anton_regular_20sp" android:contentDescription="@string/grant_storage_access" />
 
         <TextView
             android:id="@+id/tvDescription"
@@ -38,7 +38,7 @@
             android:textColor="#CC0F0A05"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle" style="@style/Text_outfit_medium_14sp" />
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" style="@style/Text_outfit_medium_14sp" android:contentDescription="@string/video_permission_settings_steps" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnCancel"
@@ -57,7 +57,7 @@
             app:layout_constraintEnd_toStartOf="@id/btnOpenSettings"
             app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDescription" style="@style/Text_outfit_medium_16sp" />
+            app:layout_constraintTop_toBottomOf="@id/tvDescription" style="@style/Text_outfit_medium_16sp" android:contentDescription="@string/cancel" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnOpenSettings"
@@ -75,7 +75,7 @@
             android:textColor="@color/black"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/btnCancel"
-            app:layout_constraintTop_toBottomOf="@id/tvDescription" style="@style/Text_outfit_medium_16sp" />
+            app:layout_constraintTop_toBottomOf="@id/tvDescription" style="@style/Text_outfit_medium_16sp" android:contentDescription="@string/open_settings" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

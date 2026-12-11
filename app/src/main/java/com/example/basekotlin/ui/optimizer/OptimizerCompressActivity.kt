@@ -1,6 +1,5 @@
 package com.example.basekotlin.ui.main.home
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -15,6 +14,7 @@ import com.example.basekotlin.base.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.basekotlin.R
 import com.example.basekotlin.data.optimizer.OptimizerQuality
 import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
@@ -22,6 +22,7 @@ import com.example.basekotlin.databinding.ActivityOptimizerCompressBinding
 import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import com.example.basekotlin.base.tap
+import java.io.File
 
 class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>(ActivityOptimizerCompressBinding::inflate) {
     private val b get() = binding
@@ -29,7 +30,7 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
     private var deleting = false
     private var deletingPaths: Set<String> = emptySet()
     private val deleteLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) afterDelete()
+        if (result.resultCode == RESULT_OK) afterDelete()
         deleting = false
         renderSelection()
     }
@@ -48,7 +49,7 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
                 val item = OptimizerSelection.items[position]
                 Glide.with(holder.b.ivThumb).load(item.uri).centerCrop().into(holder.b.ivThumb)
                 holder.b.ivCheck.setImageResource(if (item.path in excluded)
-                    com.example.basekotlin.R.drawable.ic_check_box_blank else com.example.basekotlin.R.drawable.ic_check_box_checked)
+                    R.drawable.ic_check_box_blank else R.drawable.ic_check_box_checked)
                 holder.b.ivThumb.tap {
                     Glide.with(this@OptimizerCompressActivity).load(item.uri).fitCenter().into(b.ivPreview)
                 }
@@ -87,8 +88,8 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
             finish()
         }
         b.btnDelete.tap {
-            DeleteDialog(this, getString(com.example.basekotlin.R.string.delete_confirmation),
-                getString(com.example.basekotlin.R.string.delete_confirmation_message)) { deleteSelected() }.show()
+            DeleteDialog(this, getString(R.string.delete_confirmation),
+                getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
         }
     }
     private fun highlight(views: List<TextView>, selected: Int) = views.forEachIndexed { index, view ->
@@ -99,8 +100,9 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
 
     private fun renderSelection() {
         val items = chosen()
-        b.tvSelected.text = getString(com.example.basekotlin.R.string.selected_count, items.size)
-        b.btnCompress.text = getString(com.example.basekotlin.R.string.compress_size,
+        b.tvSelected.text = getString(R.string.selected_count, items.size)
+        b.btnCompress.text = getString(
+            R.string.compress_size,
             Formatter.formatFileSize(this, items.sumOf { it.sizeBytes }))
         val enabled = items.isNotEmpty() && !deleting
         b.btnDelete.isEnabled = enabled
@@ -127,7 +129,7 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
         }
     }
     private fun afterDelete() {
-        if (deletingPaths.none { !java.io.File(it).exists() }) return
+        if (deletingPaths.none { !File(it).exists() }) return
         startActivity(Intent(this, FeatureDeletedActivity::class.java))
         finish()
     }

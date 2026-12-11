@@ -7,8 +7,8 @@
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
         android:layout_weight="1" android:layout_marginStart="12.00dp" android:orientation="vertical">
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:textColor="#000E00" />
+            android:layout_height="wrap_content" android:textColor="#000E00" android:contentDescription="@null" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvDesc" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:textColor="#99000E00" />
+            android:layout_height="wrap_content" android:textColor="#99000E00" android:contentDescription="@null" />
     </LinearLayout>
 </LinearLayout>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_main"
@@ -7,10 +8,11 @@
     android:paddingHorizontal="16dp">
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
-        style="@style/tittle_large"
+        style="@style/header_small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="30dp"
+        android:contentDescription="@string/permission"
         android:gravity="center"
         android:text="@string/permission" />
 
@@ -27,35 +29,80 @@
             android:orientation="vertical"
             android:paddingVertical="16dp">
 
-            <ImageView
+            <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/ivFolder"
-                android:layout_width="240dp"
-                android:layout_height="240dp"
+                android:layout_width="270dp"
+                android:layout_height="270dp"
                 android:contentDescription="@string/permission_illustration"
-                android:scaleType="fitCenter" />
+                android:scaleType="fitCenter"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/iv_permission" />
 
             <com.example.basekotlin.view.AlwaysMarqueeTextView
                 android:id="@+id/tvDesc"
-                style="@style/body_medium"
+                style="@style/tittle_small"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:contentDescription="@string/permission_message_compact"
                 android:gravity="center"
                 android:text="@string/permission_message_compact" />
 
-            <include
+            <LinearLayout
                 android:id="@+id/rowAllFiles"
-                layout="@layout/item_feature_permission_row"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp" />
+                android:layout_height="56dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_permission_row"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
 
-            <include
+                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                    style="@style/tittle_medium"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/permission_all_files"
+                    android:text="@string/permission_all_files" />
+
+                <ImageView
+                    android:id="@+id/swAllFiles"
+                    android:layout_width="53dp"
+                    android:layout_height="30dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/iv_sw_off" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/rowUsage"
-                layout="@layout/item_feature_permission_row"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" />
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_permission_row"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                    style="@style/tittle_medium"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/permission_usage_access"
+                    android:text="@string/permission_usage_access" />
+
+                <ImageView
+                    android:id="@+id/swUsage"
+                    android:layout_width="53dp"
+                    android:layout_height="30dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/iv_sw_off" />
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 
@@ -66,13 +113,14 @@
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
         android:id="@+id/tvContinue"
-        style="@style/tittle_semi_large"
+        style="@style/tittle_large"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:background="@drawable/bg_button_primary"
+        android:contentDescription="@string/skip_and_continue"
         android:gravity="center"
+        android:textColor="@color/orange_normal"
         android:paddingHorizontal="10dp"
         android:paddingVertical="10dp"
-        android:text="@string/agree_and_continue" />
+        android:text="@string/skip_and_continue" />
 </LinearLayout>

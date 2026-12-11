@@ -29,7 +29,7 @@
             android:textColor="@android:color/black"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" style="@style/Text_anton_regular_20sp_bold" />
+            app:layout_constraintTop_toTopOf="parent" style="@style/Text_anton_regular_20sp_bold" android:contentDescription="@string/permission" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutVideo"
@@ -65,7 +65,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/switchVideo"
                 app:layout_constraintStart_toEndOf="@id/ivVideo"
-                app:layout_constraintTop_toTopOf="parent" style="@style/Text_outfit_regular_18sp" />
+                app:layout_constraintTop_toTopOf="parent" style="@style/Text_outfit_regular_18sp" android:contentDescription="@string/storage_permission" />
 
             <ImageView
                 android:id="@+id/switchVideo"
@@ -98,7 +98,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutVideo"
-            app:layout_constraintWidth_max="500dp" style="@style/Text_outfit_medium_17sp" />
+            app:layout_constraintWidth_max="500dp" style="@style/Text_outfit_medium_17sp" android:contentDescription="@string/cancel" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

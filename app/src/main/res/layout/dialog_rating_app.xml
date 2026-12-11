@@ -7,11 +7,11 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="14.40dp"
+        android:layout_marginHorizontal="16dp"
         android:background="@drawable/bg_rating_dialog"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="14.40dp">
+        android:padding="16dp">
 
         <ImageView
             android:id="@+id/imgIcon"
@@ -24,11 +24,11 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14.40dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:includeFontPadding="false"
             android:text="@string/your_opinion_matter_to_us"
-            android:textColor="@color/white" style="@style/Text_sf_pro_semi_bold_d18ssp" />
+            android:textColor="@color/white" style="@style/Text_sf_pro_semi_bold_d18ssp" android:contentDescription="@string/your_opinion_matter_to_us" />
 
         <TextView
             android:id="@+id/tvContent"
@@ -38,14 +38,14 @@
             android:gravity="center"
             android:includeFontPadding="false"
             android:text="@string/if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then"
-            android:textColor="@color/white" style="@style/Text_sf_pro_medium_d11ssp" />
+            android:textColor="@color/white" style="@style/Text_sf_pro_medium_d11ssp" android:contentDescription="@string/if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then" />
 
         <RatingBar
             android:id="@+id/rtb"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="14.40dp"
+            android:layout_marginTop="16dp"
             android:numStars="5"
             android:progressBackgroundTint="#4DFFF732"
             android:progressTint="#FFF732"
@@ -64,7 +64,7 @@
             android:includeFontPadding="false"
             android:text="@string/rate_us"
             android:textAllCaps="false"
-            android:textColor="@color/white" style="@style/Text_sf_pro_medium_d12ssp" />
+            android:textColor="@color/white" style="@style/Text_sf_pro_medium_d12ssp" android:contentDescription="@string/rate_us" />
 
         <TextView
             android:id="@+id/btnNotNow"
@@ -76,7 +76,7 @@
             android:includeFontPadding="false"
             android:text="@string/not_now"
             android:textAllCaps="false"
-            android:textColor="@color/white" style="@style/Text_sf_pro_medium_d12ssp" />
+            android:textColor="@color/white" style="@style/Text_sf_pro_medium_d12ssp" android:contentDescription="@string/not_now" />
 
     </LinearLayout>
 

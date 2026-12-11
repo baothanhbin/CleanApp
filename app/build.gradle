@@ -140,6 +140,7 @@ dependencies {
     implementation 'androidx.navigation:navigation-ui-ktx:2.9.8'
     implementation 'androidx.viewpager2:viewpager2:1.1.0'
     implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("com.airbnb.android:lottie:6.6.7")
     implementation("androidx.media3:media3-database:1.7.1")
     implementation("androidx.media3:media3-datasource:1.7.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.7.1")

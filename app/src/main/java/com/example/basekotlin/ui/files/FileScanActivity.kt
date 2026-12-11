@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.files
 
 import android.animation.ValueAnimator
 import android.content.Intent
@@ -15,6 +15,10 @@ import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.main.home.FeatureFilesActivity
+import com.example.basekotlin.ui.main.home.SimilarPhotosActivity
+import com.example.basekotlin.ui.scan.installScanBack
+import com.example.basekotlin.ui.scan.updateScanMotion
 
 class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatureScanBinding::inflate) {
 
@@ -44,12 +48,13 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
                 .putExtra(EXTRA_MODE, mode))
             finish()
         }
+        binding.AroundScan.startScan()
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800
             repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                binding.ringScan.sweep = angle
+                binding.AroundScan.sweep = angle
                 binding.ivArt.updateScanMotion(angle)
             }
             start()
@@ -69,7 +74,8 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
             }
             delay((minimumMs - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
-            binding.ringScan.sweep = 360f
+            binding.AroundScan.finishScan()
+            binding.AroundScan.sweep = 360f
             binding.layoutScanning.visibility = View.GONE
             binding.layoutComplete.visibility = View.VISIBLE
             binding.layoutFound.visibility = View.VISIBLE

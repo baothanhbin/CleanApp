@@ -41,11 +41,13 @@ class TrashCleanupActivity : BaseActivity<ActivityTrashCleanupBinding>(ActivityT
     private fun scan() {
         binding.tvJunkSize.setText(R.string.home_scanning)
         binding.btnCleanUp.isEnabled = false
-        binding.ringScan.sweep = 0f
+        binding.AroundScan.startScan()
+        binding.AroundScan.sweep = 0f
         lifecycleScope.launch { showResult(JunkScanner.scan()) }
     }
 
     private fun showResult(value: JunkResult) {
+        binding.AroundScan.finishScan()
         result = value
         selected.clear()
         binding.categoryList.removeAllViews()
@@ -80,7 +82,7 @@ class TrashCleanupActivity : BaseActivity<ActivityTrashCleanupBinding>(ActivityT
         val bytes = selected.sumOf { value.group(it).bytes }
         val total = value.totalBytes
         binding.tvJunkSize.text = Formatter.formatFileSize(this, bytes)
-        binding.ringScan.sweep = if (total > 0L) bytes * 360f / total else 0f
+        binding.AroundScan.sweep = if (total > 0L) bytes * 360f / total else 0f
         binding.btnCleanUp.text = getString(R.string.trash_clean_up_button, Formatter.formatFileSize(this, bytes))
         binding.btnCleanUp.isEnabled = bytes > 0L && !cleaning
         binding.btnCleanUp.alpha = if (binding.btnCleanUp.isEnabled) 1f else .5f

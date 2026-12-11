@@ -1,12 +1,10 @@
 package com.example.basekotlin.ui.main.home
 
 import android.animation.ValueAnimator
-import android.app.AppOpsManager
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
-import android.os.Process
 import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
@@ -17,6 +15,8 @@ import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.scan.installScanBack
+import com.example.basekotlin.ui.scan.updateScanMotion
 
 object RarelyUsedResults { var apps: List<RarelyUsedApp> = emptyList() }
 
@@ -37,12 +37,13 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             startActivity(Intent(this, RarelyUsedAppsActivity::class.java))
             finish()
         }
+        binding.AroundScan.startScan()
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800
             repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                binding.ringScan.sweep = angle
+                binding.AroundScan.sweep = angle
                 binding.ivArt.updateScanMotion(angle)
             }
             start()
@@ -52,7 +53,8 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             RarelyUsedResults.apps = RarelyUsedAppScanner.scan(this@RarelyUsedScanActivity)
             delay((4500L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
-            binding.ringScan.sweep = 360f
+            binding.AroundScan.finishScan()
+            binding.AroundScan.sweep = 360f
             binding.layoutScanning.visibility = View.GONE
             binding.layoutComplete.visibility = View.VISIBLE
             binding.layoutFound.visibility = View.VISIBLE
