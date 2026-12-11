@@ -11,17 +11,17 @@
         app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/frBanner"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
     <FrameLayout android:id="@+id/layoutNav" android:layout_width="0dp" android:layout_height="wrap_content"
-        android:padding="@dimen/_12sdp" android:background="@drawable/bg_port_nav_fade"
+        android:padding="14.40dp" android:background="@drawable/bg_nav_fade"
         app:layout_constraintBottom_toTopOf="@id/frBanner"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <LinearLayout android:id="@+id/navBar" android:layout_width="@dimen/_221sdp" android:layout_height="@dimen/_52sdp"
+        <LinearLayout android:id="@+id/navBar" android:layout_width="265.20dp" android:layout_height="62.40dp"
             android:layout_gravity="center" android:gravity="center_vertical" android:orientation="horizontal"
-            android:paddingStart="@dimen/_12sdp" android:paddingEnd="@dimen/_12sdp"
-            android:paddingTop="@dimen/_6sdp" android:elevation="@dimen/_2sdp">
-            <LinearLayout android:id="@+id/navHome" style="@style/PortMainNavBox" android:layout_marginStart="0dp"><include android:id="@+id/navHomeContent" layout="@layout/view_port_nav_item" /></LinearLayout>
-            <LinearLayout android:id="@+id/navCleanup" style="@style/PortMainNavBox"><include android:id="@+id/navCleanupContent" layout="@layout/view_port_nav_item" /></LinearLayout>
-            <LinearLayout android:id="@+id/navTools" style="@style/PortMainNavBox"><include android:id="@+id/navToolsContent" layout="@layout/view_port_nav_item" /></LinearLayout>
-            <LinearLayout android:id="@+id/navSettings" style="@style/PortMainNavBox"><include android:id="@+id/navSettingsContent" layout="@layout/view_port_nav_item" /></LinearLayout>
+            android:paddingStart="14.40dp" android:paddingEnd="14.40dp"
+            android:paddingTop="7.20dp" android:elevation="2.40dp">
+            <LinearLayout android:id="@+id/navHome" style="@style/PortMainNavBox" android:layout_marginStart="0dp"><include android:id="@+id/navHomeContent" layout="@layout/view_nav_item" /></LinearLayout>
+            <LinearLayout android:id="@+id/navCleanup" style="@style/PortMainNavBox"><include android:id="@+id/navCleanupContent" layout="@layout/view_nav_item" /></LinearLayout>
+            <LinearLayout android:id="@+id/navTools" style="@style/PortMainNavBox"><include android:id="@+id/navToolsContent" layout="@layout/view_nav_item" /></LinearLayout>
+            <LinearLayout android:id="@+id/navSettings" style="@style/PortMainNavBox"><include android:id="@+id/navSettingsContent" layout="@layout/view_nav_item" /></LinearLayout>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout android:id="@+id/frBanner" android:layout_width="match_parent" android:layout_height="wrap_content"

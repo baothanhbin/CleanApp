@@ -14,7 +14,7 @@ import com.example.basekotlin.data.junk.JunkResult
 import com.example.basekotlin.data.junk.JunkScanner
 import com.example.basekotlin.data.junk.JunkType
 import com.example.basekotlin.databinding.ActivityTrashCleanupBinding
-import com.example.basekotlin.databinding.ItemPortJunkCategoryBinding
+import com.example.basekotlin.databinding.ItemJunkCategoryBinding
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
 
@@ -39,7 +39,7 @@ class TrashCleanupActivity : BaseActivity<ActivityTrashCleanupBinding>(ActivityT
     }
 
     private fun scan() {
-        binding.tvJunkSize.setText(R.string.port_home_scanning)
+        binding.tvJunkSize.setText(R.string.home_scanning)
         binding.btnCleanUp.isEnabled = false
         binding.ringScan.sweep = 0f
         lifecycleScope.launch { showResult(JunkScanner.scan()) }
@@ -52,7 +52,7 @@ class TrashCleanupActivity : BaseActivity<ActivityTrashCleanupBinding>(ActivityT
         for (type in JunkType.entries) {
             val group = value.group(type)
             if (group.bytes > 0) selected.add(type)
-            val row = ItemPortJunkCategoryBinding.inflate(LayoutInflater.from(this), binding.categoryList, false)
+            val row = ItemJunkCategoryBinding.inflate(LayoutInflater.from(this), binding.categoryList, false)
             row.tvName.setText(when (type) {
                 JunkType.TEMP -> R.string.junk_temp_files
                 JunkType.AD -> R.string.junk_ad_files

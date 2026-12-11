@@ -14,6 +14,6 @@
         android:layout_width="26dp"
         android:layout_height="26dp"
         android:layout_gravity="bottom|end"
-        android:contentDescription="@string/port_select_file"
+        android:contentDescription="@string/select_file"
         android:src="@drawable/ic_check_box_checked" />
 </FrameLayout>

@@ -14,12 +14,12 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
 
     private val permissionGate = FeaturePermissionGate(this)
     private enum class Suggestion(val titleRes: Int, val descRes: Int, val icon: Int) {
-        LARGE(R.string.port_ui_large_files, R.string.port_ui_find_files_taking_up_space, R.drawable.ic_home_large_files),
-        SIMILAR(R.string.port_ui_similar_photos, R.string.port_ui_find_and_remove_repeated_photos, R.drawable.ic_cleanup_similar),
-        DUPLICATE(R.string.port_suggestion_duplicate, R.string.port_suggestion_remove_duplicates, R.drawable.ic_cleanup_duplicate),
-        SCREENSHOTS(R.string.port_filter_screenshots, R.string.port_ui_find_old_screenshots, R.drawable.ic_home_screenshot),
-        PHOTO(R.string.port_optimizer_photos, R.string.port_suggestion_compress_photos, R.drawable.ic_cleanup_photos),
-        VIDEO(R.string.port_optimizer_videos, R.string.port_suggestion_compress_videos, R.drawable.ic_cleanup_videos)
+        LARGE(R.string.ui_large_files, R.string.ui_find_files_taking_up_space, R.drawable.ic_home_large_files),
+        SIMILAR(R.string.ui_similar_photos, R.string.ui_find_and_remove_repeated_photos, R.drawable.ic_cleanup_similar),
+        DUPLICATE(R.string.suggestion_duplicate, R.string.suggestion_remove_duplicates, R.drawable.ic_cleanup_duplicate),
+        SCREENSHOTS(R.string.filter_screenshots, R.string.ui_find_old_screenshots, R.drawable.ic_home_screenshot),
+        PHOTO(R.string.optimizer_photos, R.string.suggestion_compress_photos, R.drawable.ic_cleanup_photos),
+        VIDEO(R.string.optimizer_videos, R.string.suggestion_compress_videos, R.drawable.ic_cleanup_videos)
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +27,7 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
         binding.ringDone.sweep = 360f
         val compress = intent.getBooleanExtra(EXTRA_COMPRESS, false)
         val freed = intent.getLongExtra(EXTRA_FREED_BYTES, 0)
-        binding.tvHeading.setText(if (compress) R.string.port_compression_complete else R.string.port_ui_released_space)
+        binding.tvHeading.setText(if (compress) R.string.compression_complete else R.string.ui_released_space)
         binding.tvReleased.text = Formatter.formatFileSize(this, freed)
         val source = intent.getStringExtra(EXTRA_SOURCE).orEmpty()
         val suggestions = when (source) {

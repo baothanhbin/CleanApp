@@ -4,9 +4,6 @@ import android.annotation.SuppressLint
 import android.graphics.Paint
 import android.view.View
 import com.bumptech.glide.Glide
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import com.example.basekotlin.BuildConfig
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
@@ -29,15 +26,5 @@ class AboutActivity : BaseActivity<ActivityAboutBinding>(ActivityAboutBinding::i
     }
     override fun initView() {
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        applySystemBarInsets()
-    }
-    private fun applySystemBarInsets() {
-        val contentTopPadding = binding.root.paddingTop
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-            view.updatePadding(top = contentTopPadding + statusBarInsets.top)
-            insets
-        }
-        ViewCompat.requestApplyInsets(binding.root)
     }
 }

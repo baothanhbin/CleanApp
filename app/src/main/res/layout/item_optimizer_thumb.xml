@@ -6,11 +6,11 @@
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tvGroupDate" style="@style/body_medium"
             android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="#19382A" />
         <ImageView android:id="@+id/ivGroupCheck" android:layout_width="26dp" android:layout_height="26dp"
-            android:src="@drawable/ic_check_box_blank" android:contentDescription="@string/port_select_all" />
+            android:src="@drawable/ic_check_box_blank" android:contentDescription="@string/select_all" />
     </LinearLayout>
     <LinearLayout android:id="@+id/mediaCard" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="horizontal"
-        android:gravity="center_vertical" android:padding="8dp" android:background="@drawable/bg_port_home_card">
+        android:gravity="center_vertical" android:padding="8dp" android:background="@drawable/bg_home_card">
     <ImageView android:id="@+id/ivThumb" android:layout_width="64dp" android:layout_height="64dp"
         android:scaleType="centerCrop" android:contentDescription="@null" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"

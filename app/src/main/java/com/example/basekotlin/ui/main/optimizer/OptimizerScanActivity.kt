@@ -29,7 +29,7 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
         super.onCreate(savedInstanceState)
         val video = intent.getBooleanExtra(OptimizerActivity.EXTRA_VIDEO, false)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.tvTitle.setText(if (video) R.string.port_optimizer_videos else R.string.port_optimizer_photos)
+        b.tvTitle.setText(if (video) R.string.optimizer_videos else R.string.optimizer_photos)
         Glide.with(this).load(if (video) "file:///android_asset/ui/cleanup/video_scan_sample.jpg"
             else "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg").into(b.ivArt)
         installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
@@ -59,7 +59,7 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
             b.layoutComplete.visibility = View.VISIBLE
             b.layoutFound.visibility = View.VISIBLE
             b.ringDone.sweep = 360f
-            b.tvFound.text = getString(R.string.port_found_files, OptimizerScanResults.items.size)
+            b.tvFound.text = getString(R.string.found_files, OptimizerScanResults.items.size)
             b.btnViewFiles.isEnabled = OptimizerScanResults.items.isNotEmpty()
             b.btnViewFiles.alpha = if (b.btnViewFiles.isEnabled) 1f else .5f
         }

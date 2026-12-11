@@ -21,20 +21,20 @@ class OptimizerInfoActivity : BaseActivity<ActivityOptimizerInfoBinding>(Activit
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         Glide.with(this).load(item.uri).fitCenter().into(b.ivPhoto)
         b.tvTitle.setText(if (OptimizerScanResults.kind == OptimizerKind.VIDEO)
-            com.example.basekotlin.R.string.port_optimizer_videos else com.example.basekotlin.R.string.port_optimizer_photos)
-        b.tvSize.text = getString(com.example.basekotlin.R.string.port_info_size, Formatter.formatFileSize(this, item.sizeBytes))
-        b.tvResolution.text = getString(com.example.basekotlin.R.string.port_info_resolution, item.width, item.height)
+            com.example.basekotlin.R.string.optimizer_videos else com.example.basekotlin.R.string.optimizer_photos)
+        b.tvSize.text = getString(com.example.basekotlin.R.string.info_size, Formatter.formatFileSize(this, item.sizeBytes))
+        b.tvResolution.text = getString(com.example.basekotlin.R.string.info_resolution, item.width, item.height)
         val seconds = item.durationMs / 1000
-        b.tvDuration.text = getString(com.example.basekotlin.R.string.port_info_duration,
-            getString(com.example.basekotlin.R.string.port_duration_clock, seconds / 60, seconds % 60))
+        b.tvDuration.text = getString(com.example.basekotlin.R.string.info_duration,
+            getString(com.example.basekotlin.R.string.duration_clock, seconds / 60, seconds % 60))
         b.tvDuration.visibility = if (OptimizerScanResults.kind == OptimizerKind.VIDEO) android.view.View.VISIBLE else android.view.View.GONE
-        b.tvType.text = getString(com.example.basekotlin.R.string.port_info_type,
-            item.name.substringAfterLast('.', getString(com.example.basekotlin.R.string.port_file_type)).uppercase())
-        b.tvPath.text = getString(com.example.basekotlin.R.string.port_info_path, item.path)
+        b.tvType.text = getString(com.example.basekotlin.R.string.info_type,
+            item.name.substringAfterLast('.', getString(com.example.basekotlin.R.string.file_type)).uppercase())
+        b.tvPath.text = getString(com.example.basekotlin.R.string.info_path, item.path)
         b.tvPath.setSingleLine(false)
         b.tvPath.ellipsize = null
         b.tvPath.maxLines = 4
-        b.tvDate.text = getString(com.example.basekotlin.R.string.port_info_date,
+        b.tvDate.text = getString(com.example.basekotlin.R.string.info_date,
             SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(item.added)))
         b.btnBack.tap { finish() }
         b.btnView.tap { startActivity(Intent(this, OptimizerViewerActivity::class.java).putExtra(EXTRA_PATH, item.path)) }

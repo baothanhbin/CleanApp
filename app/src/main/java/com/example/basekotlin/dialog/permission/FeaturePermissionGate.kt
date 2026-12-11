@@ -35,7 +35,7 @@ class FeaturePermissionGate private constructor(
         }
         pending = action
         dialog?.dismiss()
-        dialog = FeatureAccessDialog(activity, R.drawable.ic_home_topic, R.string.port_permission_all_files,
+        dialog = FeatureAccessDialog(activity, R.drawable.ic_home_topic, R.string.permission_all_files,
             { StorageAccess.hasAccess(activity) }, {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
                     activity.startActivity(StorageAccess.settingsIntent(activity))
@@ -51,7 +51,7 @@ class FeaturePermissionGate private constructor(
         }
         pending = action
         dialog?.dismiss()
-        dialog = FeatureAccessDialog(activity, R.drawable.ic_cleanup_rarely_used, R.string.port_permission_usage_access,
+        dialog = FeatureAccessDialog(activity, R.drawable.ic_cleanup_rarely_used, R.string.permission_usage_access,
             { hasUsageAccess(activity) }, {
                 activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
             }).also { it.show() }

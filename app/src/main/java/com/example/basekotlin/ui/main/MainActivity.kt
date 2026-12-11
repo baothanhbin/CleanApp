@@ -18,7 +18,7 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.databinding.ActivityMainBinding
-import com.example.basekotlin.databinding.ViewPortNavItemBinding
+import com.example.basekotlin.databinding.ViewNavItemBinding
 import com.example.basekotlin.dialog.exit.ExitAppDialog
 import com.example.basekotlin.ui.main.cleanup.CleanupFragment
 import com.example.basekotlin.ui.main.home.HomeFragment
@@ -35,11 +35,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
     }
     private var notchAnimator: ValueAnimator? = null
     private var selectedTab = 0
-    private val tabs: List<Triple<LinearLayout, ViewPortNavItemBinding, Pair<Int, Int>>> by lazy {
+    private val tabs: List<Triple<LinearLayout, ViewNavItemBinding, Pair<Int, Int>>> by lazy {
         listOf(
             Triple(binding.navHome, binding.navHomeContent, R.drawable.ic_nav_home to R.string.home),
-            Triple(binding.navCleanup, binding.navCleanupContent, R.drawable.ic_nav_clean to R.string.port_cleanup),
-            Triple(binding.navTools, binding.navToolsContent, R.drawable.ic_nav_tools to R.string.port_tools),
+            Triple(binding.navCleanup, binding.navCleanupContent, R.drawable.ic_nav_clean to R.string.cleanup),
+            Triple(binding.navTools, binding.navToolsContent, R.drawable.ic_nav_tools to R.string.tools),
             Triple(binding.navSettings, binding.navSettingsContent, R.drawable.ic_nav_settings to R.string.settings),
         )
     }

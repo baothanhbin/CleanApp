@@ -40,8 +40,8 @@ class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermi
             start()
         }
         AdCommon.loadAndShowAdNativeAdvance(lifecycle, RemoteKey.AD_NATIVE_PERMISSION, binding.frAds)
-        binding.rowAllFiles.tvName.setText(R.string.port_permission_all_files)
-        binding.rowUsage.tvName.setText(R.string.port_permission_usage_access)
+        binding.rowAllFiles.tvName.setText(R.string.permission_all_files)
+        binding.rowUsage.tvName.setText(R.string.permission_usage_access)
         renderPermissions()
     }
 

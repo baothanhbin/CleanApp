@@ -16,8 +16,8 @@ import com.example.basekotlin.R
 import com.example.basekotlin.data.files.StorageFile
 import com.example.basekotlin.data.similar.ImageScanResults
 import com.example.basekotlin.databinding.ActivitySimilarPhotosBinding
-import com.example.basekotlin.databinding.ItemPortSimilarGroupBinding
-import com.example.basekotlin.databinding.ItemPortSimilarPhotoBinding
+import com.example.basekotlin.databinding.ItemSimilarGroupBinding
+import com.example.basekotlin.databinding.ItemSimilarPhotoBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,8 +40,8 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         screenshotMode = intent.getStringExtra(FileScanActivity.EXTRA_MODE) == FileScanActivity.SCREENSHOT
-        b.tvTitle.setText(if (screenshotMode) com.example.basekotlin.R.string.port_screenshots
-            else com.example.basekotlin.R.string.port_similar_photos)
+        b.tvTitle.setText(if (screenshotMode) com.example.basekotlin.R.string.screenshots
+            else com.example.basekotlin.R.string.similar_photos)
         if (screenshotMode) {
             val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
             val byDate = ImageScanResults.screenshots.groupBy { formatter.format(Date(it.modified)) }
@@ -49,7 +49,7 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
             groups = byDate.values.toList()
         } else {
             groups = ImageScanResults.similarGroups
-            labels = groups.indices.map { getString(R.string.port_select_all_photos, groups[it].size) }
+            labels = groups.indices.map { getString(R.string.select_all_photos, groups[it].size) }
         }
         b.btnBack.tap { finish() }
         adapter = GroupAdapter()
@@ -66,18 +66,18 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
     }
     private fun renderSelection() {
         val count = groups.sumOf { it.size }
-        b.tvSelectAll.text = getString(com.example.basekotlin.R.string.port_select_all_count, count)
-        b.tvFound.text = getString(R.string.port_found_photos, count)
+        b.tvSelectAll.text = getString(com.example.basekotlin.R.string.select_all_count, count)
+        b.tvFound.text = getString(R.string.found_photos, count)
         b.ivSelectAll.setImageResource(if (count > 0 && selected.size == count) R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
         b.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
         b.btnDelete.alpha = if (b.btnDelete.isEnabled) 1f else .5f
         b.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
-            else getString(R.string.port_delete_count, selected.size)
+            else getString(R.string.delete_count, selected.size)
     }
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(this, getString(R.string.port_delete_confirmation),
-            getString(R.string.port_delete_confirmation_message)) { deleteSelected() }.show()
+        DeleteDialog(this, getString(R.string.delete_confirmation),
+            getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
     }
     private fun deleteSelected() {
         if (deleting) return
@@ -113,13 +113,13 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         }
     }
     private inner class GroupAdapter : RecyclerView.Adapter<GroupAdapter.Holder>() {
-        inner class Holder(val b: ItemPortSimilarGroupBinding) : RecyclerView.ViewHolder(b.root)
+        inner class Holder(val b: ItemSimilarGroupBinding) : RecyclerView.ViewHolder(b.root)
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-            ItemPortSimilarGroupBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ItemSimilarGroupBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun getItemCount() = groups.size
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val group = groups[position]
-            holder.b.tvGroup.text = if (screenshotMode) getString(R.string.port_select_all_group, labels[position])
+            holder.b.tvGroup.text = if (screenshotMode) getString(R.string.select_all_group, labels[position])
                 else labels[position]
             holder.b.ivSelectGroup.setImageResource(if (group.all { it.path in selected }) R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
             holder.b.btnSelectGroup.tap {
@@ -133,9 +133,9 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         }
     }
     private inner class PhotoAdapter(val group: List<StorageFile>, val groupIndex: Int) : RecyclerView.Adapter<PhotoAdapter.Holder>() {
-        inner class Holder(val b: ItemPortSimilarPhotoBinding) : RecyclerView.ViewHolder(b.root)
+        inner class Holder(val b: ItemSimilarPhotoBinding) : RecyclerView.ViewHolder(b.root)
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-            ItemPortSimilarPhotoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ItemSimilarPhotoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun getItemCount() = group.size
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val file = group[position]

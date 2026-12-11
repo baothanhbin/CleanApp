@@ -43,8 +43,8 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
         if (OptimizerSelection.items.isEmpty()) return finish()
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         b.tvTitle.setText(if (OptimizerSelection.kind == OptimizerKind.VIDEO)
-            com.example.basekotlin.R.string.port_optimizer_videos else com.example.basekotlin.R.string.port_optimizer_photos)
-        b.tvSelected.text = getString(com.example.basekotlin.R.string.port_selected_count, OptimizerSelection.items.size)
+            com.example.basekotlin.R.string.optimizer_videos else com.example.basekotlin.R.string.optimizer_photos)
+        b.tvSelected.text = getString(com.example.basekotlin.R.string.selected_count, OptimizerSelection.items.size)
         b.btnBack.tap { if (!compressing) finish() }
         b.btnPrev.tap { if (!compressing) { index = (index - 1 + OptimizerSelection.items.size) % OptimizerSelection.items.size; render() } }
         b.btnNextItem.tap { if (!compressing) { index = (index + 1) % OptimizerSelection.items.size; render() } }
@@ -68,20 +68,20 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
         val item = OptimizerSelection.items[index]
         Glide.with(this).load(item.uri).fitCenter().into(b.ivPreview)
         b.tvName.text = item.name
-        b.tvOriginal.text = getString(com.example.basekotlin.R.string.port_original_size, Formatter.formatFileSize(this, item.sizeBytes))
-        b.tvPage.text = getString(com.example.basekotlin.R.string.port_page_count, index + 1, OptimizerSelection.items.size)
+        b.tvOriginal.text = getString(com.example.basekotlin.R.string.original_size, Formatter.formatFileSize(this, item.sizeBytes))
+        b.tvPage.text = getString(com.example.basekotlin.R.string.page_count, index + 1, OptimizerSelection.items.size)
         renderEstimate()
     }
     private fun renderEstimate() {
         if (OptimizerSelection.items.isEmpty()) return
         val item = OptimizerSelection.items[index]
         val percent = OptimizerSelection.qualityPercent
-        b.tvQuality.text = getString(com.example.basekotlin.R.string.port_quality_percent, percent)
+        b.tvQuality.text = getString(com.example.basekotlin.R.string.quality_percent, percent)
         estimateJob?.cancel()
         estimateJob = lifecycleScope.launch {
             val bytes = MediaCompressor.estimateBytes(item, OptimizerSelection.kind,
                 OptimizerSelection.resolution, percent)
-            b.tvCompressed.text = getString(com.example.basekotlin.R.string.port_estimated_size,
+            b.tvCompressed.text = getString(com.example.basekotlin.R.string.estimated_size,
                 Formatter.formatFileSize(this@OptimizerPreviewActivity, bytes))
         }
     }
@@ -97,7 +97,7 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
             var compressed = 0L
             val items = OptimizerSelection.items
             for ((i, item) in items.withIndex()) {
-                b.btnCompress.text = getString(com.example.basekotlin.R.string.port_compressing_count, i + 1, items.size)
+                b.btnCompress.text = getString(com.example.basekotlin.R.string.compressing_count, i + 1, items.size)
                 val output = runCatching {
                     if (OptimizerSelection.kind == OptimizerKind.PHOTO)
                         MediaCompressor.compressPhoto(this@OptimizerPreviewActivity, item,
@@ -125,7 +125,7 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
             } else {
                 b.btnCompress.isEnabled = true
                 b.seekQuality.isEnabled = true
-                b.btnCompress.text = getString(com.example.basekotlin.R.string.port_code_nothing_saved_retry)
+                b.btnCompress.text = getString(com.example.basekotlin.R.string.code_nothing_saved_retry)
             }
         }
     }

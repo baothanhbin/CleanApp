@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="12dp"
-    android:background="@drawable/bg_port_home_card"
+    android:background="@drawable/bg_home_card"
     android:orientation="vertical"
     android:padding="8dp">
     <LinearLayout
@@ -34,7 +34,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/port_store_removed"
+                android:text="@string/store_removed"
                 android:textColor="#64766A" />
         </LinearLayout>
     </LinearLayout>
@@ -53,7 +53,7 @@
             android:gravity="center"
             android:paddingHorizontal="16dp"
             android:paddingVertical="10dp"
-            android:text="@string/port_ignore" />
+            android:text="@string/ignore" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnDetails"
             style="@style/body_large"
@@ -65,7 +65,7 @@
             android:gravity="center"
             android:paddingHorizontal="16dp"
             android:paddingVertical="10dp"
-            android:text="@string/port_app_details"
+            android:text="@string/app_details"
             android:textColor="#FFFFFF" />
     </LinearLayout>
 </LinearLayout>

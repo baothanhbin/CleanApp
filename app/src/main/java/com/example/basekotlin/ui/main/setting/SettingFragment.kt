@@ -4,10 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
 import com.b9default.ui.language.LanguageSettingActivity
 import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.base.gone
@@ -34,7 +30,6 @@ class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
     }
 
     override fun initView() {
-        applySystemBarInsets()
         refreshSettings()
     }
 
@@ -58,21 +53,4 @@ class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
         if (SharedPreUtils.getInstance().isRated(requireContext())) binding.btnRateUs.gone()
     }
 
-    private fun applySystemBarInsets() {
-        val initialTopMargin =
-            (binding.topBar.layoutParams as ConstraintLayout.LayoutParams).topMargin
-        ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer) { _, insets ->
-            val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-            binding.topBar.updateLayoutParams<ConstraintLayout.LayoutParams> {
-                topMargin = initialTopMargin + statusBar.top
-            }
-            insets
-        }
-        ViewCompat.requestApplyInsets(binding.contentContainer)
-    }
-
-    override fun onDestroyView() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.contentContainer, null)
-        super.onDestroyView()
-    }
 }

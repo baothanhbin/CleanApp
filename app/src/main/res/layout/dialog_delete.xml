@@ -9,7 +9,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginHorizontal="12.00dp"
         android:background="@drawable/bg_rename_dialog"
         android:paddingStart="15dp"
         android:paddingTop="24dp"

@@ -11,10 +11,10 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.databinding.FragmentToolsBinding
-import com.example.basekotlin.databinding.ItemPortCleanupRowBinding
-import com.example.basekotlin.databinding.ItemPortToolsCellBinding
-import com.example.basekotlin.databinding.ItemPortToolsPillBinding
-import com.example.basekotlin.databinding.ItemPortToolsTileBinding
+import com.example.basekotlin.databinding.ItemCleanupRowBinding
+import com.example.basekotlin.databinding.ItemToolsCellBinding
+import com.example.basekotlin.databinding.ItemToolsPillBinding
+import com.example.basekotlin.databinding.ItemToolsTileBinding
 import com.example.basekotlin.dialog.network.NoInternetDialog
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.ui.main.home.SystemShortcut
@@ -31,14 +31,14 @@ class ToolsFragment : BaseFragment<FragmentToolsBinding>() {
         Glide.with(this).load("file:///android_asset/ui/tools/img_tower.webp").into(binding.ivBackdropTower)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBackdropBg)
         Glide.with(this).load("file:///android_asset/ui/tools/img_phone.webp").into(binding.ivPhone)
-        setTile(binding.tileSpeed, R.drawable.ic_tools_speed, R.string.port_network_speed, R.string.port_network_speed_desc)
-        setTile(binding.tileWifiSecurity, R.drawable.ic_tools_wifi_lock, R.string.port_wifi_security, R.string.port_wifi_security_desc)
-        setRow(binding.rowWifi, R.drawable.ic_tools_area_chart, R.string.port_home_wifi, R.string.port_wifi_settings_desc)
-        setRow(binding.rowMobile, R.drawable.ic_tools_list, R.string.port_home_mobile, R.string.port_mobile_network_desc)
-        setCell(binding.cellActivity, R.drawable.ic_tools_edgesensor_low, R.string.port_activity_monitor, R.string.port_activity_monitor_desc)
-        setCell(binding.cellStore, R.drawable.ic_tools_store, R.string.port_store_check, R.string.port_store_check_desc)
-        setPill(binding.pillBattery, R.drawable.ic_tools_battery, R.string.port_home_battery)
-        setPill(binding.pillDevice, R.drawable.ic_tools_device_unknown, R.string.port_device)
+        setTile(binding.tileSpeed, R.drawable.ic_tools_speed, R.string.network_speed, R.string.network_speed_desc)
+        setTile(binding.tileWifiSecurity, R.drawable.ic_tools_wifi_lock, R.string.wifi_security, R.string.wifi_security_desc)
+        setRow(binding.rowWifi, R.drawable.ic_tools_area_chart, R.string.home_wifi, R.string.wifi_settings_desc)
+        setRow(binding.rowMobile, R.drawable.ic_tools_list, R.string.home_mobile, R.string.mobile_network_desc)
+        setCell(binding.cellActivity, R.drawable.ic_tools_edgesensor_low, R.string.activity_monitor, R.string.activity_monitor_desc)
+        setCell(binding.cellStore, R.drawable.ic_tools_store, R.string.store_check, R.string.store_check_desc)
+        setPill(binding.pillBattery, R.drawable.ic_tools_battery, R.string.home_battery)
+        setPill(binding.pillDevice, R.drawable.ic_tools_device_unknown, R.string.device)
     }
 
     override fun bindView() {
@@ -71,16 +71,16 @@ class ToolsFragment : BaseFragment<FragmentToolsBinding>() {
     private fun withUsageAccess(action: () -> Unit) {
         permissionGate.runWithUsageAccess(action)
     }
-    private fun setTile(tile: ItemPortToolsTileBinding, icon: Int, title: Int, desc: Int) {
+    private fun setTile(tile: ItemToolsTileBinding, icon: Int, title: Int, desc: Int) {
         tile.ivIcon.setImageResource(icon); tile.tvTitle.setText(title); tile.tvDesc.setText(desc)
     }
-    private fun setRow(row: ItemPortCleanupRowBinding, icon: Int, title: Int, desc: Int) {
+    private fun setRow(row: ItemCleanupRowBinding, icon: Int, title: Int, desc: Int) {
         row.ivIcon.setImageResource(icon); row.tvTitle.setText(title); row.tvDesc.setText(desc)
     }
-    private fun setCell(cell: ItemPortToolsCellBinding, icon: Int, title: Int, desc: Int) {
+    private fun setCell(cell: ItemToolsCellBinding, icon: Int, title: Int, desc: Int) {
         cell.ivIcon.setImageResource(icon); cell.tvTitle.setText(title); cell.tvDesc.setText(desc)
     }
-    private fun setPill(pill: ItemPortToolsPillBinding, icon: Int, title: Int) {
+    private fun setPill(pill: ItemToolsPillBinding, icon: Int, title: Int) {
         pill.ivIcon.setImageResource(icon); pill.tvTitle.setText(title)
     }
 }

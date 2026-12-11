@@ -18,7 +18,7 @@
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
@@ -33,14 +33,14 @@
             android:layout_height="48dp"
             android:gravity="center"
             android:paddingHorizontal="10dp"
-            android:text="@string/port_ui_symbol"
+            android:text="@string/ui_symbol"
             android:textColor="#19382A" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             style="@style/tittle_large"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/port_ui_cleanup_finished"
+            android:text="@string/ui_cleanup_finished"
             android:textColor="#19382A" />
     </LinearLayout>
 
@@ -64,7 +64,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_port_home_card"
+                android:background="@drawable/bg_home_card"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="18dp">
@@ -73,7 +73,7 @@
                     android:layout_width="190dp"
                     android:layout_height="190dp">
 
-                    <com.example.basekotlin.ui.main.home.ScanRingView
+                    <com.example.basekotlin.ui.main.scan.ScanRingView
                         android:id="@+id/ringDone"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
@@ -91,7 +91,7 @@
                     style="@style/tittle_large"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/port_ui_cleanup_done"
+                    android:text="@string/ui_cleanup_done"
                     android:textColor="#19382A" />
 
                 <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -108,7 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
-                android:text="@string/port_ui_you_may_also_need"
+                android:text="@string/ui_you_may_also_need"
                 android:textColor="#19382A" />
 
             <LinearLayout
@@ -116,7 +116,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_port_home_card"
+                android:background="@drawable/bg_home_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="14dp">
@@ -163,7 +163,7 @@
                         style="@style/tittle_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/port_ui_similar_photos"
+                        android:text="@string/ui_similar_photos"
                         android:textColor="#19382A" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -171,7 +171,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:text="@string/port_ui_find_and_remove_repeated_photos"
+                        android:text="@string/ui_find_and_remove_repeated_photos"
                         android:textColor="#667669" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -183,7 +183,7 @@
                         android:background="@drawable/bg_button_primary"
                         android:paddingHorizontal="18dp"
                         android:paddingVertical="10dp"
-                        android:text="@string/port_ui_clean_now"
+                        android:text="@string/ui_clean_now"
                         android:textColor="#FFFFFF" />
                 </LinearLayout>
             </LinearLayout>
@@ -193,7 +193,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_port_home_card"
+                android:background="@drawable/bg_home_card"
                 android:gravity="center_vertical"
                 android:padding="16dp">
 
@@ -213,14 +213,14 @@
                         style="@style/tittle_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/port_ui_screenshots_cleaner"
+                        android:text="@string/ui_screenshots_cleaner"
                         android:textColor="#19382A" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         style="@style/body_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/port_ui_find_old_screenshots"
+                        android:text="@string/ui_find_old_screenshots"
                         android:textColor="#65756A" />
                 </LinearLayout>
 
@@ -235,7 +235,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_port_home_card"
+                android:background="@drawable/bg_home_card"
                 android:gravity="center_vertical"
                 android:padding="16dp">
 
@@ -255,14 +255,14 @@
                         style="@style/tittle_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/port_ui_large_files"
+                        android:text="@string/ui_large_files"
                         android:textColor="#19382A" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         style="@style/body_medium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/port_ui_find_files_taking_up_space"
+                        android:text="@string/ui_find_files_taking_up_space"
                         android:textColor="#65756A" />
                 </LinearLayout>
 

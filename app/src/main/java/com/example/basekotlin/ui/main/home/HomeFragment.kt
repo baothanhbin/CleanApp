@@ -19,9 +19,9 @@ import com.example.basekotlin.data.junk.JunkScanner
 import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.databinding.FragmentHomeBinding
-import com.example.basekotlin.databinding.ItemPortHomeFeatureBinding
-import com.example.basekotlin.databinding.ItemPortHomeShortcutBinding
-import com.example.basekotlin.databinding.ItemPortHomeTileBinding
+import com.example.basekotlin.databinding.ItemHomeFeatureBinding
+import com.example.basekotlin.databinding.ItemHomeShortcutBinding
+import com.example.basekotlin.databinding.ItemHomeTileBinding
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
@@ -38,24 +38,24 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             binding.tvAppName, ContextCompat.getColor(requireContext(), R.color.orange_normal)
         )
         setFeature(
-            binding.cardLargeFiles, R.drawable.ic_home_large_files, R.string.port_large_files
+            binding.cardLargeFiles, R.drawable.ic_home_large_files, R.string.large_files
         )
         setFeature(
-            binding.cardRarelyUsed, R.drawable.ic_home_rarely_used, R.string.port_home_rarely_used
+            binding.cardRarelyUsed, R.drawable.ic_home_rarely_used, R.string.home_rarely_used
         )
-        setTile(binding.tilePhotos, R.drawable.ic_home_photos, R.string.port_photos)
-        setTile(binding.tileVideos, R.drawable.ic_home_videos, R.string.port_videos)
+        setTile(binding.tilePhotos, R.drawable.ic_home_photos, R.string.photos)
+        setTile(binding.tileVideos, R.drawable.ic_home_videos, R.string.videos)
         setShortcut(
-            binding.cardDuplicate, R.drawable.ic_home_duplicate, R.string.port_home_duplicate
+            binding.cardDuplicate, R.drawable.ic_home_duplicate, R.string.home_duplicate
         )
-        setShortcut(binding.scWifi, R.drawable.ic_home_wifi, R.string.port_home_wifi)
-        setShortcut(binding.scMobile, R.drawable.ic_home_network_cell, R.string.port_home_mobile)
-        setShortcut(binding.scBattery, R.drawable.ic_home_battery, R.string.port_home_battery)
-        setShortcut(binding.scDateTime, R.drawable.ic_home_access_time, R.string.port_home_datetime)
-        setShortcut(binding.scAppList, R.drawable.ic_home_list, R.string.port_apps)
-        setShortcut(binding.scFileManager, R.drawable.ic_home_topic, R.string.port_home_files)
-        setShortcut(binding.scDisplay, R.drawable.ic_home_display, R.string.port_home_display)
-        setShortcut(binding.scDeviceInfo, R.drawable.ic_home_info, R.string.port_device)
+        setShortcut(binding.scWifi, R.drawable.ic_home_wifi, R.string.home_wifi)
+        setShortcut(binding.scMobile, R.drawable.ic_home_network_cell, R.string.home_mobile)
+        setShortcut(binding.scBattery, R.drawable.ic_home_battery, R.string.home_battery)
+        setShortcut(binding.scDateTime, R.drawable.ic_home_access_time, R.string.home_datetime)
+        setShortcut(binding.scAppList, R.drawable.ic_home_list, R.string.apps)
+        setShortcut(binding.scFileManager, R.drawable.ic_home_topic, R.string.home_files)
+        setShortcut(binding.scDisplay, R.drawable.ic_home_display, R.string.home_display)
+        setShortcut(binding.scDeviceInfo, R.drawable.ic_home_info, R.string.device)
         renderStorage()
     }
 
@@ -94,7 +94,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             renderStorage()
             permissionGate.refresh()
             if (StorageAccess.hasAccess(requireContext())) scanJunk() else {
-                binding.tvUsedPercent.text = getString(R.string.port_home_junk_size, "0 B")
+                binding.tvUsedPercent.text = getString(R.string.home_junk_size, "0 B")
                 binding.ringScan.sweep = 0f
             }
         }
@@ -120,21 +120,21 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         val used = total - stat.availableBytes
         val percent = ((used * 100) / total).toInt()
         val storageValue = getString(
-            R.string.port_home_storage_value,
+            R.string.home_storage_value,
             android.text.format.Formatter.formatFileSize(requireContext(), used),
             android.text.format.Formatter.formatFileSize(requireContext(), total)
         )
         binding.tvStorage.text = getString(
-            R.string.port_storage_with_percent,
+            R.string.storage_with_percent,
             storageValue,
-            getString(R.string.port_home_used_percent, percent)
+            getString(R.string.home_used_percent, percent)
         )
     }
 
     private fun scanJunk() {
         if (scanJob?.isActive == true) return
         JunkRepository.lastResult?.also { showJunk(it.totalBytes) }
-            ?: binding.tvUsedPercent.setText(R.string.port_home_scanning)
+            ?: binding.tvUsedPercent.setText(R.string.home_scanning)
         scanJob =
             viewLifecycleOwner.lifecycleScope.launch { showJunk(JunkScanner.scan().totalBytes) }
     }
@@ -153,7 +153,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         permissionGate.runWithUsageAccess(action)
     }
 
-    private fun setFeature(card: ItemPortHomeFeatureBinding, icon: Int, title: Int) {
+    private fun setFeature(card: ItemHomeFeatureBinding, icon: Int, title: Int) {
         card.ivIcon.setImageResource(icon)
         card.tvTitle.setText(title)
     }
@@ -169,12 +169,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         textView.text = styledText
     }
 
-    private fun setTile(tile: ItemPortHomeTileBinding, icon: Int, title: Int) {
+    private fun setTile(tile: ItemHomeTileBinding, icon: Int, title: Int) {
         tile.ivIcon.setImageResource(icon)
         tile.tvTitle.setText(title)
     }
 
-    private fun setShortcut(row: ItemPortHomeShortcutBinding, icon: Int, title: Int) {
+    private fun setShortcut(row: ItemHomeShortcutBinding, icon: Int, title: Int) {
         row.ivIcon.setImageResource(icon)
         row.tvTitle.setText(title)
     }

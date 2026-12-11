@@ -36,7 +36,7 @@
     <color name="nav_rim_highlight_mid">#1FEFEFEF</color>
     <color name="nav_rim_highlight_bottom">#33FFFFFF</color>
 
-    <!-- Merged from port_colors.xml -->
+    <!-- Merged from colors.xml -->
     <color name="background_grey_1">#cdcdcd</color>
     <color name="background_grey_light_3">#e6e8f0</color>
     <color name="background_panel">#f5f8f1</color>

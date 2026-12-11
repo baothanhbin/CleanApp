@@ -19,7 +19,7 @@ import com.example.basekotlin.data.files.FileScanResults
 import com.example.basekotlin.data.files.StorageFile
 import com.example.basekotlin.data.similar.ImageScanResults
 import com.example.basekotlin.databinding.ActivityFileListBinding
-import com.example.basekotlin.databinding.ItemPortFileEntryBinding
+import com.example.basekotlin.databinding.ItemFileEntryBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -37,16 +37,16 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
     private var sizeIndex = 0
     private var timeIndex = 0
     private val typeLabels by lazy { listOf(
-        R.string.port_ui_all_types, R.string.port_filter_photo, R.string.port_filter_video,
-        R.string.port_filter_audio, R.string.port_filter_app, R.string.port_filter_other
+        R.string.ui_all_types, R.string.filter_photo, R.string.filter_video,
+        R.string.filter_audio, R.string.filter_app, R.string.filter_other
     ).map(::getString) }
     private val sizeLabels by lazy { listOf(
-        R.string.port_ui_all_size, R.string.port_filter_10mb, R.string.port_filter_50mb,
-        R.string.port_filter_100mb, R.string.port_filter_1gb
+        R.string.ui_all_size, R.string.filter_10mb, R.string.filter_50mb,
+        R.string.filter_100mb, R.string.filter_1gb
     ).map(::getString) }
     private val timeLabels by lazy { listOf(
-        R.string.port_ui_all_time, R.string.port_filter_last_7_days, R.string.port_filter_last_30_days,
-        R.string.port_filter_last_3_months, R.string.port_filter_last_6_months, R.string.port_filter_last_1_year
+        R.string.ui_all_time, R.string.filter_last_7_days, R.string.filter_last_30_days,
+        R.string.filter_last_3_months, R.string.filter_last_6_months, R.string.filter_last_1_year
     ).map(::getString) }
     private val selected = mutableSetOf<String>()
     private var deleting = false
@@ -61,10 +61,10 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         mode = intent.getStringExtra(FileScanActivity.EXTRA_MODE) ?: FileScanActivity.LARGE
         binding.tvTitle.setText(when (mode) {
-            FileScanActivity.DUPLICATE -> R.string.port_duplicate_files
-            FileScanActivity.SIMILAR -> R.string.port_similar_photos
-            FileScanActivity.SCREENSHOT -> R.string.port_screenshots
-            else -> R.string.port_large_files
+            FileScanActivity.DUPLICATE -> R.string.duplicate_files
+            FileScanActivity.SIMILAR -> R.string.similar_photos
+            FileScanActivity.SCREENSHOT -> R.string.screenshots
+            else -> R.string.large_files
         })
         files = when (mode) {
             FileScanActivity.DUPLICATE -> FileScanResults.duplicates.flatten()
@@ -107,7 +107,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
     }
 
     private fun renderCount() {
-        binding.tvCount.text = getString(R.string.port_found_files, files.size)
+        binding.tvCount.text = getString(R.string.found_files, files.size)
         binding.tvNoData.visibility = if (files.isEmpty()) View.VISIBLE else View.GONE
         binding.btnSelectAll.visibility = if (files.isEmpty()) View.GONE else View.VISIBLE
         binding.ivSelectAll.setImageResource(if (files.isNotEmpty() && files.all { it.path in selected })
@@ -115,7 +115,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
         binding.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
         binding.btnDelete.alpha = if (binding.btnDelete.isEnabled) 1f else .5f
         binding.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
-            else getString(R.string.port_delete_count, selected.size)
+            else getString(R.string.delete_count, selected.size)
     }
 
     private fun bindFilter(chip: android.widget.TextView, labels: List<String>, onSelected: (Int) -> Unit) {
@@ -156,8 +156,8 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
 
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(this, getString(R.string.port_delete_confirmation),
-            getString(R.string.port_delete_confirmation_message)) { deleteSelected() }.show()
+        DeleteDialog(this, getString(R.string.delete_confirmation),
+            getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
@@ -196,9 +196,9 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
     }
 
     private inner class FileAdapter : RecyclerView.Adapter<FileAdapter.Holder>() {
-        inner class Holder(val b: ItemPortFileEntryBinding) : RecyclerView.ViewHolder(b.root)
+        inner class Holder(val b: ItemFileEntryBinding) : RecyclerView.ViewHolder(b.root)
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder = Holder(
-            ItemPortFileEntryBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ItemFileEntryBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun getItemCount() = files.size
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val file = files[position]

@@ -26,10 +26,10 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
         mode = intent.getStringExtra(EXTRA_MODE) ?: LARGE
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(when (mode) {
-            DUPLICATE -> R.string.port_duplicate_files
-            SIMILAR -> R.string.port_similar_photos
-            SCREENSHOT -> R.string.port_screenshots
-            else -> R.string.port_large_files
+            DUPLICATE -> R.string.duplicate_files
+            SIMILAR -> R.string.similar_photos
+            SCREENSHOT -> R.string.screenshots
+            else -> R.string.large_files
         })
         Glide.with(this).load(when (mode) {
             DUPLICATE -> "file:///android_asset/ui/cleanup/scan_files.webp"
@@ -74,7 +74,7 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
             binding.layoutComplete.visibility = View.VISIBLE
             binding.layoutFound.visibility = View.VISIBLE
             binding.ringDone.sweep = 360f
-            binding.tvFound.text = getString(R.string.port_found_files, count)
+            binding.tvFound.text = getString(R.string.found_files, count)
             binding.btnViewFiles.isEnabled = count > 0
             binding.btnViewFiles.alpha = if (count > 0) 1f else .5f
         }

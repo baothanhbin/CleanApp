@@ -11,9 +11,9 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.databinding.FragmentCleanupBinding
-import com.example.basekotlin.databinding.ItemPortCleanupPillBinding
-import com.example.basekotlin.databinding.ItemPortCleanupRowBinding
-import com.example.basekotlin.databinding.ItemPortCleanupTileBinding
+import com.example.basekotlin.databinding.ItemCleanupPillBinding
+import com.example.basekotlin.databinding.ItemCleanupRowBinding
+import com.example.basekotlin.databinding.ItemCleanupTileBinding
 import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.ui.main.home.FileScanActivity
@@ -35,16 +35,16 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
 
     override fun initView() {
         Glide.with(this).load("file:///android_asset/ui/cleanup/img_folder.webp").into(binding.ivFolder)
-        setTile(binding.tilePhotos, R.drawable.ic_cleanup_photos, R.string.port_photos)
-        setTile(binding.tileVideos, R.drawable.ic_cleanup_videos, R.string.port_videos)
-        setPill(binding.pillSimilar, R.drawable.ic_cleanup_similar, R.string.port_similar_photos)
-        setPill(binding.pillDuplicate, R.drawable.ic_cleanup_duplicate, R.string.port_duplicate_files)
-        setPill(binding.pillLarge, R.drawable.ic_home_large_files, R.string.port_large_files)
-        setPill(binding.pillScreenshot, R.drawable.ic_cleanup_screenshot, R.string.port_screenshots)
+        setTile(binding.tilePhotos, R.drawable.ic_cleanup_photos, R.string.photos)
+        setTile(binding.tileVideos, R.drawable.ic_cleanup_videos, R.string.videos)
+        setPill(binding.pillSimilar, R.drawable.ic_cleanup_similar, R.string.similar_photos)
+        setPill(binding.pillDuplicate, R.drawable.ic_cleanup_duplicate, R.string.duplicate_files)
+        setPill(binding.pillLarge, R.drawable.ic_home_large_files, R.string.large_files)
+        setPill(binding.pillScreenshot, R.drawable.ic_cleanup_screenshot, R.string.screenshots)
         setRow(binding.rowRarelyUsed, R.drawable.ic_cleanup_rarely_used,
-            R.string.port_home_rarely_used, R.string.port_rarely_desc)
+            R.string.home_rarely_used, R.string.rarely_desc)
         setRow(binding.rowAppsList, R.drawable.ic_cleanup_list,
-            R.string.port_apps, R.string.port_apps_desc)
+            R.string.apps, R.string.apps_desc)
     }
 
     override fun bindView() {
@@ -67,8 +67,8 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         if (StorageAccess.hasAccess(requireContext())) {
             renderCounts()
         } else {
-            binding.tilePhotos.tvCount.setText(R.string.port_permission_required)
-            binding.tileVideos.tvCount.setText(R.string.port_permission_required)
+            binding.tilePhotos.tvCount.setText(R.string.permission_required)
+            binding.tileVideos.tvCount.setText(R.string.permission_required)
         }
     }
 
@@ -77,8 +77,8 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         if (!hidden && isResumed && view != null) {
             if (StorageAccess.hasAccess(requireContext())) renderCounts()
             else {
-                binding.tilePhotos.tvCount.setText(R.string.port_permission_required)
-                binding.tileVideos.tvCount.setText(R.string.port_permission_required)
+                binding.tilePhotos.tvCount.setText(R.string.permission_required)
+                binding.tileVideos.tvCount.setText(R.string.permission_required)
             }
         }
     }
@@ -87,8 +87,8 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         viewLifecycleOwner.lifecycleScope.launch {
             val photos = mediaCount(MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             val videos = mediaCount(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
-            binding.tilePhotos.tvCount.text = getString(R.string.port_photos_count, photos)
-            binding.tileVideos.tvCount.text = getString(R.string.port_videos_count, videos)
+            binding.tilePhotos.tvCount.text = getString(R.string.photos_count, photos)
+            binding.tileVideos.tvCount.text = getString(R.string.videos_count, videos)
         }
     }
 
@@ -97,15 +97,15 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
             ?.use { it.count } ?: 0
     }
 
-    private fun setTile(tile: ItemPortCleanupTileBinding, icon: Int, title: Int) {
+    private fun setTile(tile: ItemCleanupTileBinding, icon: Int, title: Int) {
         tile.ivIcon.setImageResource(icon)
         tile.tvTitle.setText(title)
     }
-    private fun setPill(pill: ItemPortCleanupPillBinding, icon: Int, title: Int) {
+    private fun setPill(pill: ItemCleanupPillBinding, icon: Int, title: Int) {
         pill.ivIcon.setImageResource(icon)
         pill.tvTitle.setText(title)
     }
-    private fun setRow(row: ItemPortCleanupRowBinding, icon: Int, title: Int, desc: Int) {
+    private fun setRow(row: ItemCleanupRowBinding, icon: Int, title: Int, desc: Int) {
         row.ivIcon.setImageResource(icon)
         row.tvTitle.setText(title)
         row.tvDesc.setText(desc)

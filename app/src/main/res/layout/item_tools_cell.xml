@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/_6sdp">
-    <ImageView android:id="@+id/ivIcon" android:layout_width="@dimen/_23sdp"
-        android:layout_height="@dimen/_23sdp" android:contentDescription="@null" />
+    android:layout_height="wrap_content" android:orientation="vertical" android:padding="7.20dp">
+    <ImageView android:id="@+id/ivIcon" android:layout_width="27.60dp"
+        android:layout_height="27.60dp" android:contentDescription="@null" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:textColor="#000E00" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvDesc" android:layout_width="match_parent"

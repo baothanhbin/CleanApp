@@ -22,19 +22,19 @@ class NetworkSpeedActivity : BaseActivity<ActivityNetworkSpeedBinding>(ActivityN
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.btnBack.tap { finish() }
         binding.btnRetry.tap { startTest() }
-        binding.rowPreparing.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_preparing)
-        binding.rowDownload.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_download_upload)
-        binding.rowResult.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_result)
-        binding.valueDownload.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_download)
-        binding.valuePing.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_ping)
-        binding.valueUpload.tvLabel.text = getString(com.example.basekotlin.R.string.port_code_upload)
+        binding.rowPreparing.tvLabel.text = getString(com.example.basekotlin.R.string.code_preparing)
+        binding.rowDownload.tvLabel.text = getString(com.example.basekotlin.R.string.code_download_upload)
+        binding.rowResult.tvLabel.text = getString(com.example.basekotlin.R.string.code_result)
+        binding.valueDownload.tvLabel.text = getString(com.example.basekotlin.R.string.code_download)
+        binding.valuePing.tvLabel.text = getString(com.example.basekotlin.R.string.code_ping)
+        binding.valueUpload.tvLabel.text = getString(com.example.basekotlin.R.string.code_upload)
         binding.ivNeedle.post { binding.ivNeedle.pivotY = binding.ivNeedle.height.toFloat() }
         startTest()
     }
 
     private fun startTest() {
         testJob?.cancel()
-        binding.tvStep.setText(R.string.port_speed_preparing)
+        binding.tvStep.setText(R.string.speed_preparing)
         binding.tvDownload.text = ""
         binding.tvPing.text = ""
         binding.tvUpload.text = ""
@@ -46,9 +46,9 @@ class NetworkSpeedActivity : BaseActivity<ActivityNetworkSpeedBinding>(ActivityN
         testJob = lifecycleScope.launch {
             val result = SpeedTester.test { step ->
                 binding.tvStep.setText(when (step) {
-                    1 -> R.string.port_speed_downloading
-                    2 -> R.string.port_speed_uploading
-                    else -> R.string.port_speed_preparing
+                    1 -> R.string.speed_downloading
+                    2 -> R.string.speed_uploading
+                    else -> R.string.speed_preparing
                 })
                 if (step == 1) {
                     binding.rowPreparing.ivState.setImageResource(R.drawable.ic_tools_beenhere_success)
@@ -56,13 +56,13 @@ class NetworkSpeedActivity : BaseActivity<ActivityNetworkSpeedBinding>(ActivityN
                 }
                 if (step == 2) binding.rowDownload.ivState.setImageResource(R.drawable.ic_tools_hourglass)
             }
-            binding.tvStep.setText(R.string.port_speed_result)
+            binding.tvStep.setText(R.string.speed_result)
             binding.rowDownload.ivState.setImageResource(R.drawable.ic_tools_beenhere_success)
             binding.rowResult.ivState.setImageResource(R.drawable.ic_tools_beenhere_success)
             binding.tvSpeed.text = result.downloadMbps?.let { String.format(Locale.US, "%.1f", it) } ?: "--"
-            binding.tvDownload.text = getString(R.string.port_speed_download, result.downloadMbps?.let { String.format(Locale.US, "%.1f", it) } ?: "--")
-            binding.tvPing.text = getString(R.string.port_speed_ping, result.pingMs?.toString() ?: "--")
-            binding.tvUpload.text = getString(R.string.port_speed_upload, result.uploadMbps?.let { String.format(Locale.US, "%.1f", it) } ?: "--")
+            binding.tvDownload.text = getString(R.string.speed_download, result.downloadMbps?.let { String.format(Locale.US, "%.1f", it) } ?: "--")
+            binding.tvPing.text = getString(R.string.speed_ping, result.pingMs?.toString() ?: "--")
+            binding.tvUpload.text = getString(R.string.speed_upload, result.uploadMbps?.let { String.format(Locale.US, "%.1f", it) } ?: "--")
             binding.valueDownload.tvValue.text = result.downloadMbps?.let { String.format(Locale.US, "%.1f Mbps", it) } ?: "--"
             binding.valuePing.tvValue.text = result.pingMs?.let { "$it ms" } ?: "--"
             binding.valueUpload.tvValue.text = result.uploadMbps?.let { String.format(Locale.US, "%.1f Mbps", it) } ?: "--"

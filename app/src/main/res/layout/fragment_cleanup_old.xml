@@ -5,20 +5,20 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="16dp">
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/header_small" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/port_cleanup" android:textColor="@android:color/white" />
+            android:text="@string/cleanup" android:textColor="@android:color/white" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_large" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:text="@string/port_ui_utilize_your_files"
+            android:layout_marginTop="24dp" android:text="@string/ui_utilize_your_files"
             android:textColor="@android:color/white" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/port_ui_compress_or_remove_unwanted_files_on_your_device"
+            android:text="@string/ui_compress_or_remove_unwanted_files_on_your_device"
             android:textColor="#BBD0D8E8" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:orientation="horizontal">
-            <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tilePhotos" style="@style/PortTile" android:text="@string/port_photos" />
-            <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tileVideos" style="@style/PortTile" android:text="@string/port_videos" />
+            <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tilePhotos" style="@style/PortTile" android:text="@string/photos" />
+            <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/tileVideos" style="@style/PortTile" android:text="@string/videos" />
         </LinearLayout>
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/cardStorage" style="@style/PortRow" android:text="@string/port_storage" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/cardLargeFiles" style="@style/PortRow" android:text="@string/port_large_files" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/cardApps" style="@style/PortRow" android:text="@string/port_apps" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/cardStorage" style="@style/PortRow" android:text="@string/storage" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/cardLargeFiles" style="@style/PortRow" android:text="@string/large_files" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView android:id="@+id/cardApps" style="@style/PortRow" android:text="@string/apps" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

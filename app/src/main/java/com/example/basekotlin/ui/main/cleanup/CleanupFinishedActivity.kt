@@ -20,7 +20,7 @@ class CleanupFinishedActivity : BaseActivity<ActivityCleanupFinishedBinding>(Act
         Glide.with(this).load("file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg").centerCrop().into(binding.ivPhotoMid)
         Glide.with(this).load("file:///android_asset/ui/home_clean_finish/sample_photo_down.jpg").centerCrop().into(binding.ivPhotoDown)
         val freed = intent.getLongExtra(EXTRA_FREED_BYTES, 0L)
-        binding.tvFreed.text = getString(com.example.basekotlin.R.string.port_freed_size, Formatter.formatFileSize(this, freed))
+        binding.tvFreed.text = getString(com.example.basekotlin.R.string.freed_size, Formatter.formatFileSize(this, freed))
         binding.ringDone.sweep = 360f
         binding.ivCheck.alpha = 0f
         binding.ivCheck.animate().alpha(1f).scaleX(1.12f).scaleY(1.12f).setDuration(650).withEndAction {

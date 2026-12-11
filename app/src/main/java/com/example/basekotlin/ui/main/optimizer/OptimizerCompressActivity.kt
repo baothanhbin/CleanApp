@@ -19,7 +19,7 @@ import com.example.basekotlin.data.optimizer.OptimizerQuality
 import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerCompressBinding
-import com.example.basekotlin.databinding.ItemPortOptimizerPreviewThumbBinding
+import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import com.example.basekotlin.base.tap
 
@@ -42,7 +42,7 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
         b.rcvThumbs.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
         b.rcvThumbs.adapter = object : RecyclerView.Adapter<ThumbHolder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ThumbHolder(
-                ItemPortOptimizerPreviewThumbBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+                ItemOptimizerPreviewThumbBinding.inflate(LayoutInflater.from(parent.context), parent, false))
             override fun getItemCount() = OptimizerSelection.items.size
             override fun onBindViewHolder(holder: ThumbHolder, position: Int) {
                 val item = OptimizerSelection.items[position]
@@ -87,8 +87,8 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
             finish()
         }
         b.btnDelete.tap {
-            DeleteDialog(this, getString(com.example.basekotlin.R.string.port_delete_confirmation),
-                getString(com.example.basekotlin.R.string.port_delete_confirmation_message)) { deleteSelected() }.show()
+            DeleteDialog(this, getString(com.example.basekotlin.R.string.delete_confirmation),
+                getString(com.example.basekotlin.R.string.delete_confirmation_message)) { deleteSelected() }.show()
         }
     }
     private fun highlight(views: List<TextView>, selected: Int) = views.forEachIndexed { index, view ->
@@ -99,8 +99,8 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
 
     private fun renderSelection() {
         val items = chosen()
-        b.tvSelected.text = getString(com.example.basekotlin.R.string.port_selected_count, items.size)
-        b.btnCompress.text = getString(com.example.basekotlin.R.string.port_compress_size,
+        b.tvSelected.text = getString(com.example.basekotlin.R.string.selected_count, items.size)
+        b.btnCompress.text = getString(com.example.basekotlin.R.string.compress_size,
             Formatter.formatFileSize(this, items.sumOf { it.sizeBytes }))
         val enabled = items.isNotEmpty() && !deleting
         b.btnDelete.isEnabled = enabled
@@ -131,5 +131,5 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
         startActivity(Intent(this, FeatureDeletedActivity::class.java))
         finish()
     }
-    private class ThumbHolder(val b: ItemPortOptimizerPreviewThumbBinding) : RecyclerView.ViewHolder(b.root)
+    private class ThumbHolder(val b: ItemOptimizerPreviewThumbBinding) : RecyclerView.ViewHolder(b.root)
 }

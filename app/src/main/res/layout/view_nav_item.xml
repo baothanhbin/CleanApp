@@ -2,8 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical" android:gravity="center">
-    <ImageView android:id="@+id/ivIcon" android:layout_width="@dimen/_17sdp" android:layout_height="@dimen/_17sdp"
+    <ImageView android:id="@+id/ivIcon" android:layout_width="20.40dp" android:layout_height="20.40dp"
         android:contentDescription="@null" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvLabel" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:paddingVertical="@dimen/_3sdp" />
+        android:gravity="center" android:paddingVertical="3.60dp" />
 </LinearLayout>

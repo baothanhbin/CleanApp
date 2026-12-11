@@ -7,16 +7,16 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_12sdp"
+        android:layout_marginHorizontal="14.40dp"
         android:background="@drawable/bg_rating_dialog"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="@dimen/_12sdp">
+        android:padding="14.40dp">
 
         <ImageView
             android:id="@+id/imgIcon"
-            android:layout_width="@dimen/_56sdp"
-            android:layout_height="@dimen/_56sdp"
+            android:layout_width="67.20dp"
+            android:layout_height="67.20dp"
             android:layout_gravity="center"
             android:background="@drawable/rating_0" />
 
@@ -24,7 +24,7 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginTop="14.40dp"
             android:gravity="center"
             android:includeFontPadding="false"
             android:text="@string/your_opinion_matter_to_us"
@@ -34,7 +34,7 @@
             android:id="@+id/tvContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginTop="7.20dp"
             android:gravity="center"
             android:includeFontPadding="false"
             android:text="@string/if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then"
@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginTop="14.40dp"
             android:numStars="5"
             android:progressBackgroundTint="#4DFFF732"
             android:progressTint="#FFF732"
@@ -56,9 +56,9 @@
 
         <TextView
             android:id="@+id/btnRateUs"
-            android:layout_width="@dimen/_111sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_width="133.20dp"
+            android:layout_height="43.20dp"
+            android:layout_marginTop="12.00dp"
             android:background="@drawable/bg_age_button_primary"
             android:gravity="center"
             android:includeFontPadding="false"
@@ -68,9 +68,9 @@
 
         <TextView
             android:id="@+id/btnNotNow"
-            android:layout_width="@dimen/_111sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_width="133.20dp"
+            android:layout_height="43.20dp"
+            android:layout_marginTop="12.00dp"
             android:background="@drawable/bg_age_button_secondary"
             android:gravity="center"
             android:includeFontPadding="false"

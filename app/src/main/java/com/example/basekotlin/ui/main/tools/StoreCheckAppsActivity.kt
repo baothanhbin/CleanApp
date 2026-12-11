@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.basekotlin.databinding.ActivityFileListBinding
-import com.example.basekotlin.databinding.ItemPortStoreAppRowBinding
+import com.example.basekotlin.databinding.ItemStoreAppRowBinding
 import com.example.basekotlin.base.tap
 
 class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
@@ -21,7 +21,7 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.tvTitle.text = getString(com.example.basekotlin.R.string.port_code_store_check)
+        b.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
         b.btnDelete.visibility = View.GONE
         b.btnSelectAll.visibility = View.GONE
         b.btnBack.tap { finish() }
@@ -36,12 +36,12 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
         StoreCheckResults.apps = StoreCheckResults.apps.filter { (_, pkg) ->
             pkg !in ignored && runCatching { packageManager.getPackageInfo(pkg, 0) }.isSuccess
         }
-        b.tvCount.text = getString(com.example.basekotlin.R.string.port_apps_count, StoreCheckResults.apps.size)
+        b.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, StoreCheckResults.apps.size)
         adapter.notifyDataSetChanged()
     }
     private inner class Adapter : RecyclerView.Adapter<Holder>() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder = Holder(
-            ItemPortStoreAppRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ItemStoreAppRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun getItemCount() = StoreCheckResults.apps.size
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val (label, pkg) = StoreCheckResults.apps[position]
@@ -56,5 +56,5 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
             }
         }
     }
-    private class Holder(val b: ItemPortStoreAppRowBinding) : RecyclerView.ViewHolder(b.root)
+    private class Holder(val b: ItemStoreAppRowBinding) : RecyclerView.ViewHolder(b.root)
 }

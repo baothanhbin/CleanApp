@@ -24,7 +24,7 @@ import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.data.optimizer.OptimizerScanner
 import com.example.basekotlin.databinding.ActivityOptimizerSelectBinding
-import com.example.basekotlin.databinding.ItemPortOptimizerThumbBinding
+import com.example.basekotlin.databinding.ItemOptimizerThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -54,12 +54,12 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
         super.onCreate(savedInstanceState)
         kind = if (intent.getBooleanExtra(EXTRA_VIDEO, false)) OptimizerKind.VIDEO else OptimizerKind.PHOTO
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        binding.tvTitle.setText(if (kind == OptimizerKind.PHOTO) R.string.port_optimizer_photos else R.string.port_optimizer_videos)
+        binding.tvTitle.setText(if (kind == OptimizerKind.PHOTO) R.string.optimizer_photos else R.string.optimizer_videos)
         binding.btnBack.tap { finish() }
         binding.chipFilter.tap { anchor ->
             val labels = if (kind == OptimizerKind.PHOTO)
-                listOf(R.string.port_ui_all_size, R.string.port_filter_1mb, R.string.port_filter_5mb, R.string.port_filter_10mb).map(::getString)
-            else listOf(R.string.port_ui_all_size, R.string.port_filter_5mb, R.string.port_filter_10mb, R.string.port_filter_50mb).map(::getString)
+                listOf(R.string.ui_all_size, R.string.filter_1mb, R.string.filter_5mb, R.string.filter_10mb).map(::getString)
+            else listOf(R.string.ui_all_size, R.string.filter_5mb, R.string.filter_10mb, R.string.filter_50mb).map(::getString)
             PopupMenu(this, anchor).apply {
                 labels.forEachIndexed { index, label -> menu.add(0, index, index, label) }
                 setOnMenuItemClickListener { item ->
@@ -88,7 +88,7 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
             startActivity(Intent(this, OptimizerCompressActivity::class.java))
         }
         binding.btnDelete.tap { confirmDelete() }
-        binding.tvCount.setText(R.string.port_home_scanning)
+        binding.tvCount.setText(R.string.home_scanning)
         binding.btnCompress.isEnabled = false
         lifecycleScope.launch {
             allItems = if (OptimizerScanResults.kind == kind) OptimizerScanResults.items
@@ -132,8 +132,8 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
     }
 
     private fun renderSelection() {
-        binding.tvCount.text = getString(R.string.port_found_selected,
-            getString(R.string.port_found_files, items.size), selected.size)
+        binding.tvCount.text = getString(R.string.found_selected,
+            getString(R.string.found_files, items.size), selected.size)
         binding.btnCompress.isEnabled = selected.isNotEmpty() && !compressing
         binding.btnCompress.alpha = if (binding.btnCompress.isEnabled) 1f else .5f
         binding.btnDelete.isEnabled = selected.isNotEmpty() && !compressing && !deleting
@@ -142,8 +142,8 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
 
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(this, getString(R.string.port_delete_confirmation),
-            getString(R.string.port_delete_confirmation_message)) { deleteSelected() }.show()
+        DeleteDialog(this, getString(R.string.delete_confirmation),
+            getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
@@ -174,9 +174,9 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
     }
 
     private inner class ItemAdapter : RecyclerView.Adapter<ItemAdapter.Holder>() {
-        inner class Holder(val binding: ItemPortOptimizerThumbBinding) : RecyclerView.ViewHolder(binding.root)
+        inner class Holder(val binding: ItemOptimizerThumbBinding) : RecyclerView.ViewHolder(binding.root)
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-            ItemPortOptimizerThumbBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ItemOptimizerThumbBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         override fun getItemCount() = items.size
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val item = items[position]

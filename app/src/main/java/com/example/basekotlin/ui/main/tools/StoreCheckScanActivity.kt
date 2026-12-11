@@ -35,10 +35,10 @@ class StoreCheckScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         Glide.with(this).load("file:///android_asset/ui/tools/scan_store.webp").into(b.ivArt)
-        b.tvTitle.text = getString(com.example.basekotlin.R.string.port_code_store_check)
-        b.tvStatus.text = getString(com.example.basekotlin.R.string.port_code_scanning_installed_apps)
+        b.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
+        b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning_installed_apps)
         installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
-        b.btnViewFiles.text = getString(com.example.basekotlin.R.string.port_code_view_apps)
+        b.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f
         b.btnViewFiles.tap {
@@ -72,7 +72,7 @@ class StoreCheckScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             b.layoutComplete.visibility = View.VISIBLE
             b.layoutFound.visibility = View.VISIBLE
             b.ringDone.sweep = 360f
-            b.tvFound.text = getString(com.example.basekotlin.R.string.port_apps_found, StoreCheckResults.apps.size)
+            b.tvFound.text = getString(com.example.basekotlin.R.string.apps_found, StoreCheckResults.apps.size)
             b.btnViewFiles.isEnabled = StoreCheckResults.apps.isNotEmpty()
             b.btnViewFiles.alpha = if (b.btnViewFiles.isEnabled) 1f else .5f
         }

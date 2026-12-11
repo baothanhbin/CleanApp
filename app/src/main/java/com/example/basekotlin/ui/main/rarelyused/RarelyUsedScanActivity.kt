@@ -27,10 +27,10 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        binding.tvTitle.setText(R.string.port_home_rarely_used)
+        binding.tvTitle.setText(R.string.home_rarely_used)
         Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(binding.ivArt)
         installScanBack(binding.btnBack) { binding.layoutScanning.visibility == View.VISIBLE }
-        binding.btnViewFiles.setText(R.string.port_view_apps)
+        binding.btnViewFiles.setText(R.string.view_apps)
         binding.btnViewFiles.isEnabled = false
         binding.btnViewFiles.alpha = .5f
         binding.btnViewFiles.tap {
@@ -57,7 +57,7 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             binding.layoutComplete.visibility = View.VISIBLE
             binding.layoutFound.visibility = View.VISIBLE
             binding.ringDone.sweep = 360f
-            binding.tvFound.text = getString(R.string.port_found_apps, RarelyUsedResults.apps.size)
+            binding.tvFound.text = getString(R.string.found_apps, RarelyUsedResults.apps.size)
             binding.btnViewFiles.isEnabled = RarelyUsedResults.apps.isNotEmpty()
             binding.btnViewFiles.alpha = if (binding.btnViewFiles.isEnabled) 1f else .5f
         }
