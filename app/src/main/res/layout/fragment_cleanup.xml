@@ -71,7 +71,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
         <com.example.basekotlin.widget.GlassCard android:id="@+id/cardApps" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="20.40dp"
-            app:glassPreset="light_frost" app:cornerRadius="20dp" android:orientation="vertical"
+            app:glassPreset="light_frost" app:cornerRadius="24dp" android:orientation="vertical"
             android:padding="16dp">
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/cleanup_apps" android:textColor="#9F4F1F" android:contentDescription="@string/cleanup_apps" />

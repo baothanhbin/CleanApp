@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.example.basekotlin.widget.GlassCard xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="wrap_content" android:layout_marginTop="7.20dp" app:glassPreset="light_frost" app:cornerRadius="20dp">
+    android:layout_height="wrap_content" android:layout_marginTop="7.20dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="horizontal" android:gravity="center_vertical" android:padding="10.80dp">
     <ImageView android:id="@+id/ivIcon" android:layout_width="20.40dp"

@@ -277,7 +277,7 @@
     <string name="ui_delete">Delete</string>
     <string name="ui_display_settings">Display Settings</string>
     <string name="ui_done">Done</string>
-    <string name="ui_find_and_remove_repeated_photos">Find and remove repeated photos</string>
+    <string name="ui_find_and_remove_repeated_photos">Find similar photos and clean them up</string>
     <string name="ui_find_files_taking_up_space">Find files taking up space</string>
     <string name="ui_find_old_screenshots">Find old screenshots</string>
     <string name="ui_large_files">Large files</string>
@@ -305,7 +305,7 @@
     <string name="ui_view">View</string>
     <string name="ui_view_files">View files</string>
     <string name="ui_wi_fi_security">Wi-Fi Security</string>
-    <string name="ui_you_may_also_need">You may also need</string>
+    <string name="ui_you_may_need">You May Need!</string>
 
     <!-- Merged from strings.xml -->
     <string name="trash_cleanup">Trash Cleanup</string>

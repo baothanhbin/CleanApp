@@ -55,8 +55,6 @@
                 android:layout_height="184dp"
                 android:layout_marginTop="16dp">
 
-
-
                 <com.example.basekotlin.widget.GlassCard
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -209,7 +207,7 @@
             <FrameLayout android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="16dp">
 <com.example.basekotlin.widget.GlassCard
                 android:id="@+id/cardDuplicate"
-                app:cornerRadius="20dp"
+                app:cornerRadius="24dp"
 
                 app:glassPreset="light_frost" android:layout_width="match_parent" android:layout_height="match_parent">
 

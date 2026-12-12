@@ -57,7 +57,7 @@
                 android:layout_marginStart="16dp" />
         </LinearLayout>
         <com.example.basekotlin.widget.GlassCard android:id="@+id/cardNetwork" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="20dp">
+            android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
             android:paddingHorizontal="16dp" android:paddingVertical="7.20dp">
             <include android:id="@+id/rowWifi" layout="@layout/item_cleanup_row" />
@@ -66,7 +66,7 @@
         </LinearLayout>
 </com.example.basekotlin.widget.GlassCard>
         <com.example.basekotlin.widget.GlassCard android:id="@+id/cardSupport" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="20dp">
+            android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/tools_support"

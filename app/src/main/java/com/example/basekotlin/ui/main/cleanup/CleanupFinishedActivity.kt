@@ -17,12 +17,6 @@ class CleanupFinishedActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        Glide.with(this).load("file:///android_asset/ui/home_clean_finish/sample_photo_up.jpg")
-            .centerCrop().into(binding.ivPhotoUp)
-        Glide.with(this).load("file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg")
-            .centerCrop().into(binding.ivPhotoMid)
-        Glide.with(this).load("file:///android_asset/ui/home_clean_finish/sample_photo_down.jpg")
-            .centerCrop().into(binding.ivPhotoDown)
         val freed = intent.getLongExtra(EXTRA_FREED_BYTES, 0L)
         binding.ringDone.sweep = 360f
         binding.ivBack.tap { finish() }
