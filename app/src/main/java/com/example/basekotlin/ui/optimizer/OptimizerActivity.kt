@@ -53,7 +53,7 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
         kind = if (intent.getBooleanExtra(EXTRA_VIDEO, false)) OptimizerKind.VIDEO else OptimizerKind.PHOTO
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(if (kind == OptimizerKind.PHOTO) R.string.optimizer_photos else R.string.optimizer_videos)
-        binding.btnBack.tap { finish() }
+        binding.ivBack.tap { finish() }
         binding.chipFilter.tap { anchor ->
             val labels = if (kind == OptimizerKind.PHOTO)
                 listOf(R.string.ui_all_size, R.string.filter_1mb, R.string.filter_5mb, R.string.filter_10mb).map(::getString)

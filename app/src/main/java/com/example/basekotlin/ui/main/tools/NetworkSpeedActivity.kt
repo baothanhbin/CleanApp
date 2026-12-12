@@ -20,7 +20,7 @@ class NetworkSpeedActivity : BaseActivity<ActivityNetworkSpeedBinding>(ActivityN
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        binding.btnBack.tap { finish() }
+        binding.ivBack.tap { finish() }
         binding.btnRetry.tap { startTest() }
         binding.rowPreparing.tvLabel.text = getString(com.example.basekotlin.R.string.code_preparing)
         binding.rowDownload.tvLabel.text = getString(com.example.basekotlin.R.string.code_download_upload)

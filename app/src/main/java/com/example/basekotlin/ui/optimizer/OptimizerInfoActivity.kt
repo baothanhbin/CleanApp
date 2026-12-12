@@ -41,7 +41,7 @@ class OptimizerInfoActivity : BaseActivity<ActivityOptimizerInfoBinding>(Activit
         b.tvDate.text = getString(
             R.string.info_date,
             SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(item.added)))
-        b.btnBack.tap { finish() }
+        b.ivBack.tap { finish() }
         b.btnView.tap { startActivity(Intent(this, OptimizerViewerActivity::class.java).putExtra(EXTRA_PATH, item.path)) }
     }
     companion object { const val EXTRA_PATH = "EXTRA_PATH" }

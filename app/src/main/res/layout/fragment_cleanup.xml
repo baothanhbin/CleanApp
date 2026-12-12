@@ -16,9 +16,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
         <com.example.basekotlin.view.AlwaysMarqueeTextView android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="@string/cleanup"
+            android:layout_height="wrap_content" android:text="@string/trash_cleanup"
             android:textColor="#000E00"
-            android:paddingVertical="3.60dp" style="@style/Text_default_28sp_bold" android:contentDescription="@string/cleanup" />
+            android:paddingVertical="3.60dp" style="@style/Text_default_28sp_bold" android:contentDescription="@string/trash_cleanup" />
     </LinearLayout>
     <androidx.core.widget.NestedScrollView
         android:id="@+id/mainContent"

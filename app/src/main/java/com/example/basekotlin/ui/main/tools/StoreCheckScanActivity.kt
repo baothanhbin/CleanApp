@@ -37,7 +37,7 @@ class StoreCheckScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         Glide.with(this).load("file:///android_asset/ui/tools/scan_store.webp").into(b.ivArt)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
         b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning_installed_apps)
-        installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
+        installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f

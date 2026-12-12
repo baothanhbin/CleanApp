@@ -34,7 +34,7 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
         b.tvTitle.setText(if (video) R.string.optimizer_videos else R.string.optimizer_photos)
         Glide.with(this).load(if (video) "file:///android_asset/ui/cleanup/video_scan_sample.jpg"
             else "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg").into(b.ivArt)
-        installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
+        installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f
         b.btnViewFiles.tap {

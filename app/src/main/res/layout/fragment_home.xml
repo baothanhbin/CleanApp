@@ -70,20 +70,38 @@
                         android:layout_height="match_parent" />
 
                     <LinearLayout
-                        android:layout_width="105.60dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:orientation="vertical">
 
-                        <com.example.basekotlin.view.AlwaysMarqueeTextView
-                            android:id="@+id/tvUsedPercent"
-                            style="@style/header_small"
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:contentDescription="@string/ui_0"
-                            android:text="@string/ui_0"
-                            android:textColor="#000E00" />
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="horizontal">
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                android:id="@+id/tvUsedPercent"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:includeFontPadding="false"
+                                android:text="0"
+                                android:textColor="#000E00"
+                                android:textSize="50sp" />
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                android:id="@+id/tvUsedUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                                android:includeFontPadding="false"
+                                android:text="MB"
+                                android:textColor="#000E00"
+                                android:textSize="20sp" />
+                        </LinearLayout>
 
                         <com.example.basekotlin.view.AlwaysMarqueeTextView
                             style="@style/label_small"

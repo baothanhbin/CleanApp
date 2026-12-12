@@ -24,7 +24,7 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
         b.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
         b.btnDelete.visibility = View.GONE
         b.btnSelectAll.visibility = View.GONE
-        b.btnBack.tap { finish() }
+        b.ivBack.tap { finish() }
         adapter = Adapter()
         b.fileList.layoutManager = LinearLayoutManager(this)
         b.fileList.adapter = adapter

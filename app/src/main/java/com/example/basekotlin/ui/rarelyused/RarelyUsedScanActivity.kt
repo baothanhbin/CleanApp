@@ -29,7 +29,7 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(R.string.home_rarely_used)
         Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(binding.ivArt)
-        installScanBack(binding.btnBack) { binding.layoutScanning.visibility == View.VISIBLE }
+        installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.setText(R.string.view_apps)
         binding.btnViewFiles.isEnabled = false
         binding.btnViewFiles.alpha = .5f

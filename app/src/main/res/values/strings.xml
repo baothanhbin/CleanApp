@@ -308,7 +308,8 @@
     <string name="ui_you_may_also_need">You may also need</string>
 
     <!-- Merged from strings.xml -->
-    <string name="cleanup">Clean Up</string>
+    <string name="trash_cleanup">Trash Cleanup</string>
+    <string name="clean_up">Clean Up</string>
     <string name="tools">Tools</string>
     <string name="storage">Storage</string>
     <string name="photos">Photos</string>

@@ -30,21 +30,28 @@ import com.example.basekotlin.base.tap
 class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     private val permissionGate = FeaturePermissionGate(this).apply { continueAfterGrant = true }
 
-    override fun setBinding(inflater: LayoutInflater?, container: ViewGroup?, saveInstanceState: Bundle?) =
-        FragmentCleanupBinding.inflate(requireNotNull(inflater), container, false)
+    override fun setBinding(
+        inflater: LayoutInflater?, container: ViewGroup?, saveInstanceState: Bundle?
+    ) = FragmentCleanupBinding.inflate(requireNotNull(inflater), container, false)
 
     override fun initView() {
-        Glide.with(this).load("file:///android_asset/ui/cleanup/img_folder.webp").into(binding.ivFolder)
+        Glide.with(this).load("file:///android_asset/ui/cleanup/img_folder.webp")
+            .into(binding.ivFolder)
         setTile(binding.tilePhotos, R.drawable.ic_cleanup_photos, R.string.photos)
         setTile(binding.tileVideos, R.drawable.ic_cleanup_videos, R.string.videos)
         setPill(binding.pillSimilar, R.drawable.ic_cleanup_similar, R.string.similar_photos)
         setPill(binding.pillDuplicate, R.drawable.ic_cleanup_duplicate, R.string.duplicate_files)
         setPill(binding.pillLarge, R.drawable.ic_home_large_files, R.string.large_files)
         setPill(binding.pillScreenshot, R.drawable.ic_cleanup_screenshot, R.string.screenshots)
-        setRow(binding.rowRarelyUsed, R.drawable.ic_cleanup_rarely_used,
-            R.string.home_rarely_used, R.string.rarely_desc)
-        setRow(binding.rowAppsList, R.drawable.ic_cleanup_list,
-            R.string.apps, R.string.apps_desc)
+        setRow(
+            binding.rowRarelyUsed,
+            R.drawable.ic_cleanup_rarely_used,
+            R.string.home_rarely_used,
+            R.string.rarely_desc
+        )
+        setRow(
+            binding.rowAppsList, R.drawable.ic_cleanup_list, R.string.apps, R.string.apps_desc
+        )
     }
 
     override fun bindView() {
@@ -54,9 +61,11 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         binding.pillDuplicate.root.tap { withStorageAccess { openScan(FileScanActivity.DUPLICATE) } }
         binding.pillLarge.root.tap { withStorageAccess { openScan(FileScanActivity.LARGE) } }
         binding.pillScreenshot.root.tap { withStorageAccess { openScan(FileScanActivity.SCREENSHOT) } }
-        binding.rowRarelyUsed.root.tap { withUsageAccess {
-            startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
-        } }
+        binding.rowRarelyUsed.root.tap {
+            withUsageAccess {
+                startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
+            }
+        }
         binding.rowAppsList.root.tap { requireActivity().openSystemShortcut(SystemShortcut.APP_LIST) }
     }
 
@@ -93,32 +102,47 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     }
 
     private suspend fun mediaCount(uri: Uri) = withContext(Dispatchers.IO) {
-        requireContext().contentResolver.query(uri, arrayOf(MediaStore.MediaColumns._ID), null, null, null)
-            ?.use { it.count } ?: 0
+        requireContext().contentResolver.query(
+            uri, arrayOf(MediaStore.MediaColumns._ID), null, null, null
+        )?.use { it.count } ?: 0
     }
 
     private fun setTile(tile: ItemCleanupTileBinding, icon: Int, title: Int) {
         tile.ivIcon.setImageResource(icon)
         tile.tvTitle.setText(title)
     }
+
     private fun setPill(pill: ItemCleanupPillBinding, icon: Int, title: Int) {
         pill.ivIcon.setImageResource(icon)
         pill.tvTitle.setText(title)
     }
+
     private fun setRow(row: ItemCleanupRowBinding, icon: Int, title: Int, desc: Int) {
         row.ivIcon.setImageResource(icon)
         row.tvTitle.setText(title)
         row.tvDesc.setText(desc)
     }
+
     private fun openScan(mode: String) {
-        startActivity(Intent(requireContext(), FileScanActivity::class.java).putExtra(FileScanActivity.EXTRA_MODE, mode))
+        startActivity(
+            Intent(requireContext(), FileScanActivity::class.java).putExtra(
+                FileScanActivity.EXTRA_MODE, mode
+            )
+        )
     }
+
     private fun openOptimizer(video: Boolean) {
-        startActivity(Intent(requireContext(), OptimizerScanActivity::class.java).putExtra(OptimizerActivity.EXTRA_VIDEO, video))
+        startActivity(
+            Intent(requireContext(), OptimizerScanActivity::class.java).putExtra(
+                OptimizerActivity.EXTRA_VIDEO, video
+            )
+        )
     }
+
     private fun withStorageAccess(action: () -> Unit) {
         permissionGate.runWithAccess(action)
     }
+
     private fun withUsageAccess(action: () -> Unit) {
         permissionGate.runWithUsageAccess(action)
     }

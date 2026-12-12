@@ -53,7 +53,7 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
         binding.tvSecond.setText(suggestions[2].titleRes)
         binding.tvSecondDesc.setText(suggestions[2].descRes)
         binding.rowSecond.tap { open(suggestions[2]) }
-        binding.btnBack.tap { finish() }
+        binding.ivBack.tap { finish() }
     }
 
     private fun open(suggestion: Suggestion) {

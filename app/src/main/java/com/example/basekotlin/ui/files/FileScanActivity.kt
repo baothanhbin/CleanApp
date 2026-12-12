@@ -40,7 +40,7 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
             LARGE -> "file:///android_asset/ui/cleanup/scan_folder.webp"
             else -> "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg"
         }).into(binding.ivArt)
-        installScanBack(binding.btnBack) { binding.layoutScanning.visibility == View.VISIBLE }
+        installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.isEnabled = false
         binding.btnViewFiles.alpha = .5f
         binding.btnViewFiles.tap {

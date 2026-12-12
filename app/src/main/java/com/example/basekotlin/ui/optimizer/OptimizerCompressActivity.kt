@@ -79,7 +79,7 @@ class OptimizerCompressActivity : BaseActivity<ActivityOptimizerCompressBinding>
         highlight(resolutionTabs, OptimizerSelection.resolution.ordinal)
         highlight(qualityCards, OptimizerSelection.quality.ordinal)
         highlight(saveTabs, OptimizerSelection.saveMode.ordinal)
-        b.btnBack.tap { finish() }
+        b.ivBack.tap { finish() }
         b.btnCompress.tap {
             val chosen = chosen()
             if (chosen.isEmpty() || deleting) return@tap

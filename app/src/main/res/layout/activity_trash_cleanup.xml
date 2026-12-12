@@ -1,45 +1,337 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FAFAFA">
-    <ImageView android:id="@+id/ivBg" android:layout_width="0dp" android:layout_height="0dp"
-        android:scaleType="centerCrop" android:contentDescription="@null"
-        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
-    <LinearLayout android:id="@+id/header" android:layout_width="0dp" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp"
-        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/header_small" android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp"
-            android:text="@string/ui_symbol" android:textColor="#000E00" android:gravity="center" android:contentDescription="@string/ui_back" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/cleanup" android:textColor="#000E00" android:contentDescription="@string/cleanup" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <ImageView
+        android:id="@+id/ivBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ui_back"
+            android:scaleType="centerInside"
+            android:src="@drawable/iv_back" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            style="@style/header_small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:contentDescription="@string/trash_cleanup"
+            android:text="@string/trash_cleanup"
+            android:textColor="#000E00"
+            android:textSize="22sp" />
     </LinearLayout>
-    <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp"
-        android:scrollbars="none" app:layout_constraintTop_toBottomOf="@id/header"
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/layoutBottom"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:padding="16dp">
-            <FrameLayout android:layout_width="180dp" android:layout_height="180dp" android:layout_gravity="center"
-                android:background="@drawable/bg_home_storage" android:padding="16dp">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:layout_width="248dp"
+                android:layout_height="224dp"
+                android:layout_gravity="center"
+                android:background="@drawable/iv_strash_cleanup_top"
+                android:padding="16dp">
+
                 <com.example.basekotlin.ui.scan.AroundScanView
                     android:id="@+id/AroundScan"
-                    android:layout_width="match_parent" android:layout_height="match_parent" />
-                <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:id="@+id/tvJunkSize" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_gravity="center" android:textColor="#000E00" android:contentDescription="@null" />
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="bottom|center_horizontal"
+                        android:orientation="horizontal">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            android:id="@+id/tvJunkSize"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:includeFontPadding="false"
+                            android:text="0"
+                            android:textColor="#000E00"
+                            android:textSize="50sp" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            android:id="@+id/tvJunkUnit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:fontFamily="@font/plus_jakarta_sans_semibold"
+                            android:includeFontPadding="false"
+                            android:text="B"
+                            android:textColor="#000E00"
+                            android:textSize="20sp" />
+                    </LinearLayout>
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/label_small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/home_junk_size"
+                        android:text="@string/home_junk_size"
+                        android:textColor="#CC0A050F" />
+                </LinearLayout>
+
             </FrameLayout>
-            <LinearLayout android:id="@+id/categoryList" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="16dp"
-                android:orientation="vertical" android:background="@drawable/bg_home_storage" android:padding="12dp" />
+
+            <LinearLayout
+                android:id="@+id/categoryList"
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/iv_trash_cleanup_center"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp">
+
+                <LinearLayout
+                    android:id="@+id/categoryTemp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="9dp">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/junk_temp_files"
+                        android:textColor="#19382A"
+                        android:textSize="16sp" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/sizeTemp"
+                        style="@style/body_medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:text="0 B"
+                        android:textColor="@color/black" />
+
+                    <ImageView
+                        android:id="@+id/checkTemp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_box_blank" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/categoryAd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="9dp">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/junk_ad_files"
+                        android:textColor="#19382A"
+                        android:textSize="16sp" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/sizeAd"
+                        style="@style/body_medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:text="0 B"
+                        android:textColor="@color/black" />
+
+                    <ImageView
+                        android:id="@+id/checkAd"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_box_blank" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/categoryPackages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="9dp">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/junk_packages"
+                        android:textColor="#19382A"
+                        android:textSize="16sp" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/sizePackages"
+                        style="@style/body_medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:text="0 B"
+                        android:textColor="@color/black" />
+
+                    <ImageView
+                        android:id="@+id/checkPackages"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_box_blank" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/categoryEmptyFolders"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="9dp">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/junk_empty_folders"
+                        android:textColor="#19382A"
+                        android:textSize="16sp" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/sizeEmptyFolders"
+                        style="@style/body_medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:text="0 B"
+                        android:textColor="@color/black" />
+
+                    <ImageView
+                        android:id="@+id/checkEmptyFolders"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_box_blank" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/categoryOther"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="9dp">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/tittle_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/junk_other_files"
+                        android:textColor="#19382A"
+                        android:textSize="16sp" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/sizeOther"
+                        style="@style/body_medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:text="0 B"
+                        android:textColor="@color/black" />
+
+                    <ImageView
+                        android:id="@+id/checkOther"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_box_blank" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-    <FrameLayout android:id="@+id/layoutBottom" android:layout_width="0dp" android:layout_height="wrap_content"
-        android:background="@drawable/bg_nav_fade" android:padding="16dp"
-        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/tittle_medium" android:id="@+id/btnCleanUp" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary" android:gravity="center"
-            android:padding="14dp" android:text="@string/clean_now" android:textColor="#FFFFFF" android:contentDescription="@string/clean_now" />
+
+    <FrameLayout
+        android:id="@+id/layoutBottom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/btnCleanUp"
+            style="@style/tittle_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_button_scanning"
+            android:contentDescription="@string/clean_now"
+            android:gravity="center"
+            android:padding="14dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/clean_now"
+            android:textColor="#D99367" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

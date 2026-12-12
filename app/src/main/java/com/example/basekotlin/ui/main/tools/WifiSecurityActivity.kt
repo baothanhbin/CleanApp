@@ -28,7 +28,7 @@ class WifiSecurityActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.btnBack.tap { finish() }
+        b.ivBack.tap { finish() }
         b.btnReplace.tap { openSystemShortcut(SystemShortcut.WIFI) }
         b.rowInternet.tvLabel.text = getString(com.example.basekotlin.R.string.code_internet_access)
         b.rowEncryption.tvLabel.text =

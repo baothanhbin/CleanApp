@@ -4,9 +4,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.view.View
 import android.widget.LinearLayout
-import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
@@ -43,7 +41,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
             Triple(
                 binding.navCleanup,
                 binding.navCleanupContent,
-                R.drawable.ic_nav_clean to R.string.cleanup
+                R.drawable.ic_nav_clean to R.string.clean_up
             ),
             Triple(
                 binding.navTools, binding.navToolsContent, R.drawable.ic_nav_tools to R.string.tools

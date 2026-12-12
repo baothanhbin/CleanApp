@@ -46,7 +46,7 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
         b.tvTitle.setText(if (OptimizerSelection.kind == OptimizerKind.VIDEO)
             R.string.optimizer_videos else R.string.optimizer_photos)
         b.tvSelected.text = getString(R.string.selected_count, OptimizerSelection.items.size)
-        b.btnBack.tap { if (!compressing) finish() }
+        b.ivBack.tap { if (!compressing) finish() }
         b.btnPrev.tap { if (!compressing) { index = (index - 1 + OptimizerSelection.items.size) % OptimizerSelection.items.size; render() } }
         b.btnNextItem.tap { if (!compressing) { index = (index + 1) % OptimizerSelection.items.size; render() } }
         b.ivPreview.tap {

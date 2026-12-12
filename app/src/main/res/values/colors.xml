@@ -68,7 +68,7 @@
     <color name="nav_fade_mid">#ccfcfdfb</color>
     <color name="nav_fade_start">#00ffffff</color>
     <color name="photo_border">#330d0d0d</color>
-    <color name="pitch_green_primary_35">#3f6d00</color>
+    <color name="pitch_green_primary_35">@color/orange_normal</color>
     <color name="pitch_green_primary_40">#4a7f00</color>
     <color name="pitch_green_primary_99">#faffef</color>
     <color name="pitch_green_transparent_primary_98_16">#29f2ffe2</color>

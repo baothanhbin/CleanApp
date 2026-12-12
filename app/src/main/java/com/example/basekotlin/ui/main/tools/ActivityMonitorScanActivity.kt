@@ -40,7 +40,7 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
         Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(b.ivArt)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.code_activity_monitor)
         b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning_activity)
-        installScanBack(b.btnBack) { b.layoutScanning.visibility == View.VISIBLE }
+        installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
         b.btnViewFiles.isEnabled = false
         b.btnViewFiles.alpha = .5f

@@ -27,7 +27,7 @@ class ActivityMonitorAppsActivity : BaseActivity<ActivityFileListBinding>(Activi
         b.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, ActivityMonitorResults.apps.size)
         b.btnDelete.visibility = View.GONE
         b.btnSelectAll.visibility = View.GONE
-        b.btnBack.tap { finish() }
+        b.ivBack.tap { finish() }
         b.fileList.layoutManager = LinearLayoutManager(this)
         b.fileList.adapter = object : RecyclerView.Adapter<Holder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(

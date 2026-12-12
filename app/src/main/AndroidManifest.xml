@@ -84,7 +84,7 @@
         </activity>
 
         <activity
-            android:name=".ui.main.home.TrashCleanupActivity"
+            android:name=".ui.trash_cleanup.TrashCleanupActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -116,7 +116,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.CleanupFinishedActivity"
+            android:name=".ui.main.cleanup.CleanupFinishedActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

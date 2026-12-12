@@ -53,7 +53,7 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
             groups = ImageScanResults.similarGroups
             labels = groups.indices.map { getString(R.string.select_all_photos, groups[it].size) }
         }
-        b.btnBack.tap { finish() }
+        b.ivBack.tap { finish() }
         adapter = GroupAdapter()
         b.rcvGroups.layoutManager = LinearLayoutManager(this)
         b.rcvGroups.adapter = adapter

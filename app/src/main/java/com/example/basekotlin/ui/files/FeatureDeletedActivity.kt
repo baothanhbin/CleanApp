@@ -18,7 +18,7 @@ class FeatureDeletedActivity : BaseActivity<ActivityFeatureDeletedBinding>(Activ
         binding.ivTrash.animate().translationY(-18f).rotation(5f).setDuration(700).withEndAction {
             binding.ivTrash.animate().translationY(0f).rotation(0f).setDuration(700).start()
         }.start()
-        binding.btnBack.tap { backToMain() }
+        binding.ivBack.tap { backToMain() }
         binding.btnDone.tap {
             if (intent.hasExtra(FeatureResultActivity.EXTRA_SOURCE)) {
                 startActivity(Intent(this, FeatureResultActivity::class.java).putExtras(intent))

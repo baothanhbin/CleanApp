@@ -12,7 +12,7 @@
         app:layout_constraintBottom_toTopOf="@+id/tv_title"
         app:layout_constraintTop_toTopOf="parent"/>
     <TextView
-        android:textColor="#3f6d00"
+        android:textColor="@color/orange_normal"
         android:ellipsize="end"
         android:gravity="center"
         android:id="@+id/tv_title"

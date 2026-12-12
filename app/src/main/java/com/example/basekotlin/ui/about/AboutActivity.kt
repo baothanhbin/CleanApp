@@ -21,7 +21,7 @@ class AboutActivity : BaseActivity<ActivityAboutBinding>(ActivityAboutBinding::i
     }
 
     override fun bindView() {
-        binding.btnBack.tap { onBack() }
+        binding.ivBack.tap { onBack() }
         binding.tvPolicy.tap { startNextActivity(PolicyActivity::class.java, null) }
     }
     override fun initView() {

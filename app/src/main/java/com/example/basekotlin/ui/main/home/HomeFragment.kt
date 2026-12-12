@@ -8,7 +8,9 @@ import android.os.StatFs
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.util.TypedValue
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
@@ -25,6 +27,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.ui.files.FileScanActivity
+import com.example.basekotlin.ui.trash_cleanup.TrashCleanupActivity
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private var scanJob: Job? = null
@@ -81,7 +84,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             renderStorage()
             permissionGate.refresh()
             if (StorageAccess.hasAccess(requireContext())) scanJunk() else {
-                binding.tvUsedPercent.text = getString(R.string.home_size_clean, "0 B")
+                showSize(0L)
                 binding.AroundScan.stopScan()
                 binding.AroundScan.sweep = 0f
                 setCleanNowScanning(false)
@@ -137,8 +140,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     private fun scanJunk() {
         if (scanJob?.isActive == true) return
-        JunkRepository.lastResult?.also { showJunk(it.totalBytes) }
-            ?: binding.tvUsedPercent.setText(R.string.home_scanning)
+        JunkRepository.lastResult?.also { showJunk(it.totalBytes) } ?: run {
+            binding.tvUsedPercent.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            binding.tvUsedPercent.setText(R.string.home_scanning)
+            binding.tvUsedUnit.visibility = View.GONE
+        }
         binding.AroundScan.startScan()
         setCleanNowScanning(true)
         scanJob =
@@ -147,9 +153,17 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     private fun showJunk(bytes: Long) {
         binding.AroundScan.finishScan { setCleanNowScanning(false) }
-        binding.tvUsedPercent.text =
-            android.text.format.Formatter.formatFileSize(requireContext(), bytes)
+        showSize(bytes)
         binding.AroundScan.sweep = if (bytes > 0) 360f else 0f
+    }
+
+    private fun showSize(bytes: Long) {
+        val formatted = android.text.format.Formatter.formatFileSize(requireContext(), bytes)
+        val split = formatted.lastIndexOfAny(charArrayOf(' ', '\u00A0', '\u202F'))
+        binding.tvUsedPercent.setTextSize(TypedValue.COMPLEX_UNIT_SP, 57f)
+        binding.tvUsedPercent.text = if (split >= 0) formatted.substring(0, split) else formatted
+        binding.tvUsedUnit.text = if (split >= 0) formatted.substring(split + 1) else ""
+        binding.tvUsedUnit.visibility = View.VISIBLE
     }
 
     private fun setCleanNowScanning(scanning: Boolean) {

@@ -96,7 +96,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             bindFilter(binding.chipTime, timeLabels) { timeIndex = it; applyFilters() }
             applyFilters()
         }
-        binding.btnBack.tap { finish() }
+        binding.ivBack.tap { finish() }
         binding.btnSelectAll.tap {
             val visiblePaths = files.map { it.path }.toSet()
             if (selected.containsAll(visiblePaths)) selected.removeAll(visiblePaths)

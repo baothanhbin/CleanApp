@@ -5,7 +5,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="16dp">
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/header_small" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/cleanup" android:textColor="@android:color/white" android:contentDescription="@string/cleanup" />
+            android:text="@string/trash_cleanup" android:textColor="@android:color/white" android:contentDescription="@string/trash_cleanup" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_large" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="24dp" android:text="@string/ui_utilize_your_files"
             android:textColor="@android:color/white" android:contentDescription="@string/ui_utilize_your_files" />
