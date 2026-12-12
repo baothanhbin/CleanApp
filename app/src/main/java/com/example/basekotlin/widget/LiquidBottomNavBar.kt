@@ -22,7 +22,6 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.example.basekotlin.R
 import com.example.basekotlin.util.DevicePerformanceUtils
-import com.example.liquidglass.GlassMaterial
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -39,7 +38,7 @@ class LiquidBottomNavBar @JvmOverloads constructor(
     // 3 icon trạng thái chưa chọn nằm trên thân thanh nav
     private val inactiveIconViews: Array<ImageView>
 
-    // Nút tròn kính 72dp trượt theo tab đang chọn (dùng GlassCard có tiết lưu chụp nền khi cuộn)
+    // Nút tròn light frost 72dp trượt theo tab đang chọn.
     private val activeGlassCircle: ActiveCircleGlassView
 
     // Lớp quầng sáng phát ra từ icon đang chọn (blur 10dp trên API 31+, radial glow trên API 29-30)
@@ -76,7 +75,6 @@ class LiquidBottomNavBar @JvmOverloads constructor(
     private var animatingTargetX: Float = -1f
     private var displayedActiveIconIndex: Int = TAB_HOME
     private var slideAnimator: ValueAnimator? = null
-    private var customBackdropSource: View? = null
 
     // Trạng thái thao tác chạm & kéo trượt
     private val touchSlop: Int = ViewConfiguration.get(context).scaledTouchSlop
@@ -92,7 +90,7 @@ class LiquidBottomNavBar @JvmOverloads constructor(
         isClickable = true
         isFocusable = true
 
-        // 1. Tạo lớp nền kính Union (GlassCard preset DARK_REGULAR)
+        // 1. Tạo lớp nền light frost hình Union.
         unionGlassView = UnionMorphGlassView(context).apply {
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
         }
@@ -112,15 +110,15 @@ class LiquidBottomNavBar @JvmOverloads constructor(
             }.also { addView(it) }
         }
 
-        // 3. Tạo nút tròn kính 72dp đang chọn (GlassCard preset DARK_DEEP = rgba(0,0,0,0.7) đúng Figma)
+        // 3. Tạo nút tròn light frost 72dp đang chọn.
         val circleSizePx = dpToPx(ACTIVE_CIRCLE_DP)
         activeGlassCircle = ActiveCircleGlassView(context).apply {
             layoutParams = LayoutParams(circleSizePx, circleSizePx).apply {
                 gravity = Gravity.TOP or Gravity.START
             }
-            applyPreset(GlassCard.Preset.DARK_DEEP)
+            applyPreset(GlassCard.Preset.LIGHT_FROST)
             cornerRadius = resources.getDimension(R.dimen.glass_radius_pill)
-            // Tắt vòng lặp invalidate 60fps khi đứng yên; kính vẫn tự cập nhật khi cuộn (OnScrollChangedListener) & chuyển tab
+            // Chỉ vẽ lại khi vị trí tab thay đổi.
             enableDynamicBackground = false
             enablePressEffect = false
             enableShadow = false
@@ -165,32 +163,6 @@ class LiquidBottomNavBar @JvmOverloads constructor(
     /** Chặn toàn bộ touch ở ViewGroup cha để các GlassCard con không nuốt sự kiện bấm tab */
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean = true
 
-    /** Gắn nguồn nền cụ thể nếu muốn chỉ định vùng backdrop cho cả 2 lớp kính */
-    fun setBackdropSourceView(view: View?) {
-        customBackdropSource = view
-        syncBackdropSource()
-    }
-
-    /** Chụp lại nền phía sau cho cả 2 lớp kính khi nội dung phía sau thay đổi mà không cuộn */
-    fun refreshBackdrop() {
-        post {
-            unionGlassView.invalidateImmediate()
-            activeGlassCircle.invalidateImmediate()
-        }
-    }
-
-    override fun onAttachedToWindow() {
-        super.onAttachedToWindow()
-        syncBackdropSource()
-    }
-
-    private fun syncBackdropSource() {
-        // Lấy View cha trực tiếp của LiquidBottomNavBar (chứa bg_main + view_pager)
-        // để cả 2 lớp kính chụp được nội dung thật phía sau thay vì chụp FrameLayout rỗng
-        val source = customBackdropSource ?: (parent as? View)
-        unionGlassView.backdropSource = source
-        activeGlassCircle.backdropSource = source
-    }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val defaultW = dpToPx(FIGMA_WIDTH_DP + INSET_DP * 2f)
@@ -446,8 +418,6 @@ class LiquidBottomNavBar @JvmOverloads constructor(
     override fun onDetachedFromWindow() {
         slideAnimator?.cancel()
         slideAnimator = null
-        unionGlassView.backdropSource = null
-        activeGlassCircle.backdropSource = null
         super.onDetachedFromWindow()
     }
 
@@ -455,8 +425,7 @@ class LiquidBottomNavBar @JvmOverloads constructor(
     private fun dpToPxF(dp: Float): Float = dp * density
 
     /**
-     * Nút tròn kính 72dp kế thừa GlassCard có tiết lưu tần suất chụp nền khi cuộn nhanh
-     * trên máy trung bình yếu (~30fps khi cuộn, 60fps khi chuyển tab, 0fps khi đứng yên).
+     * Nút tròn light frost 72dp kế thừa GlassCard.
      */
     private class ActiveCircleGlassView(context: Context) : GlassCard(context) {
         private val minBackdropRefreshNs: Long =
@@ -506,9 +475,7 @@ class LiquidBottomNavBar @JvmOverloads constructor(
     }
 
     /**
-     * Lớp nền kính Union kế thừa trực tiếp GlassCard chuẩn dự án:
-     * - API 33+: Dùng GPU AGSL SDF Smooth-Min (setPrimaryShape + setSecondaryShape) cho kính thật.
-     * - API 29-32: Cắt Canvas theo Path Figma Bezier rồi vẽ hiệu ứng GlassCard + viền sáng.
+     * Lớp nền Union light frost, cắt Canvas theo đường bao Bezier.
      */
     private class UnionMorphGlassView(context: Context) : GlassCard(context) {
 
@@ -536,11 +503,9 @@ class LiquidBottomNavBar @JvmOverloads constructor(
         private var contentInset: Float = 0f
 
         init {
-            // Dùng preset DARK_CLEAR của GlassCard kết hợp chất liệu REGULAR
-            // để làm mờ nền sống phía sau mà vẫn giữ độ trong suốt khúc xạ thật
-            applyPreset(Preset.DARK_CLEAR)
-            material = GlassMaterial.REGULAR
-            // Tắt vòng lặp 60fps khi đứng yên; vẫn cập nhật sống qua OnScrollChangedListener & chuyển tab
+            // Dùng cùng preset light frost tĩnh với các card khác.
+            applyPreset(Preset.LIGHT_FROST)
+            // Không vẽ lại khi đứng yên.
             enableDynamicBackground = false
             enablePressEffect = false
             enableShadow = false
@@ -620,7 +585,6 @@ class LiquidBottomNavBar @JvmOverloads constructor(
 
             val pillRadius = FIGMA_PILL_RADIUS_DP * scale
             val bulgeRadius = FIGMA_BULGE_RADIUS_DP * scale
-            val blendSmoothing = FIGMA_SDF_BLEND_DP * scale
 
             // 1. Khối chính: Thanh pill ngang (0..250, 14..74, R=30)
             primaryRect.set(
@@ -637,38 +601,25 @@ class LiquidBottomNavBar @JvmOverloads constructor(
                 centerY + bulgeRadius
             )
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                // AGSL GPU Smooth-Min tạo hình Union + khúc xạ + viền phản quang thật trong 1 pass (60fps khi chuyển tab)
-                if (trailingScheduled) {
-                    removeCallbacks(trailingRefreshRunnable)
-                    trailingScheduled = false
-                }
-                isDirectUpdate = true
-                setPrimaryShape(primaryRect, pillRadius)
-                setSecondaryShape(secondaryRect, bulgeRadius, blendSmoothing)
-                lastInvalidateNs = System.nanoTime()
-                isDirectUpdate = false
-            } else {
-                buildFallbackUnionPath(
-                    left = contentInset,
-                    right = contentInset + contentW,
-                    centerY = centerY,
-                    pillRadius = pillRadius,
-                    bulgeRadius = bulgeRadius,
-                    cx = bulgeCenterX,
-                    scale = scale
-                )
-                invalidateImmediate()
-            }
+            buildFallbackUnionPath(
+                left = contentInset,
+                right = contentInset + contentW,
+                centerY = centerY,
+                pillRadius = pillRadius,
+                bulgeRadius = bulgeRadius,
+                cx = bulgeCenterX,
+                scale = scale
+            )
+            invalidateImmediate()
         }
 
         override fun draw(canvas: Canvas) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || fallbackUnionPath.isEmpty) {
+            if (fallbackUnionPath.isEmpty) {
                 super.draw(canvas)
                 return
             }
 
-            // Fallback API 29-32: cắt đúng đường bao Union trước khi vẽ lớp kính blur thật
+            // Cắt đúng đường bao Union trước khi vẽ lớp light frost.
             val saveCount = canvas.save()
             canvas.clipPath(fallbackUnionPath)
             super.draw(canvas)

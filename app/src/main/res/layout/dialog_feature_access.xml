@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_dialog_permission"
@@ -13,14 +13,14 @@
         android:gravity="center"
         android:text="@string/permission" android:contentDescription="@string/permission" />
 
-    <LinearLayout
+    <com.example.basekotlin.widget.GlassCard
         android:id="@+id/permissionRow"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_permission_row"
-        android:gravity="center_vertical"
+        android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="22dp"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
         android:orientation="horizontal"
+
+        android:gravity="center_vertical"
         android:paddingHorizontal="12dp">
         <ImageView
             android:id="@+id/ivIcon"
@@ -39,7 +39,7 @@
             android:layout_width="53dp"
             android:layout_height="30dp"
             android:contentDescription="@null" />
-    </LinearLayout>
+    </LinearLayout></com.example.basekotlin.widget.GlassCard>
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
         android:id="@+id/btnCancel"

@@ -152,7 +152,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun showJunk(bytes: Long) {
-        binding.AroundScan.finishScan { setCleanNowScanning(false) }
+        binding.AroundScan.finishScan {
+            if (bytes == 0L) binding.AroundScan.stopScan()
+            setCleanNowScanning(false)
+        }
         showSize(bytes)
         binding.AroundScan.sweep = if (bytes > 0) 360f else 0f
     }

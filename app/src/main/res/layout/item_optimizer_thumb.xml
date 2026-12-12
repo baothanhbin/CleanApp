@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
     android:layout_height="wrap_content" android:orientation="vertical">
     <LinearLayout android:id="@+id/groupHeader" android:layout_width="match_parent" android:layout_height="40dp"
         android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
@@ -8,9 +8,10 @@
         <ImageView android:id="@+id/ivGroupCheck" android:layout_width="26dp" android:layout_height="26dp"
             android:src="@drawable/ic_check_box_blank" android:contentDescription="@string/select_all" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/mediaCard" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="horizontal"
-        android:gravity="center_vertical" android:padding="8dp" android:background="@drawable/bg_home_card">
+    <com.example.basekotlin.widget.GlassCard android:id="@+id/mediaCard" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginBottom="8dp" app:glassPreset="light_frost" app:cornerRadius="20dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical" android:padding="8dp">
     <ImageView android:id="@+id/ivThumb" android:layout_width="64dp" android:layout_height="64dp"
         android:scaleType="centerCrop" android:contentDescription="@null" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
@@ -22,4 +23,5 @@
     </LinearLayout>
     <CheckBox android:id="@+id/checkBox" android:layout_width="48dp" android:layout_height="48dp" />
     </LinearLayout>
+</com.example.basekotlin.widget.GlassCard>
 </LinearLayout>

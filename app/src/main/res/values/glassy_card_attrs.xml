@@ -7,12 +7,8 @@
 
     <declare-styleable name="GlassCard">
         <attr name="glassPreset" format="enum">
-            <enum name="dark_regular" value="0" />
-            <enum name="dark_clear" value="1" />
-            <enum name="dark_deep" value="2" />
-            <enum name="tinted" value="3" />
+            <enum name="light_frost" value="4" />
         </attr>
-        <attr name="glassDynamicBackground" format="boolean" />
         <attr name="glassPressEnabled" format="boolean" />
         <attr name="glassPressScale" format="float" />
     </declare-styleable>

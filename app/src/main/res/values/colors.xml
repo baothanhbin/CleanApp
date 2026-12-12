@@ -23,6 +23,7 @@
     <color name="glass_tint_dark_clear">#4D262626</color>
     <color name="glass_tint_dark_deep">#B3000000</color>
     <color name="glass_tint_primary">#663C8B00</color>
+    <color name="glass_tint_light_frost">#1AFFFFFF</color>
     <color name="glass_btn_text_over_dark">#FFFFFFFF</color>
     <color name="glass_btn_text_over_light">#DE000000</color>
     <color name="glass_btn_text_shadow">#80000000</color>

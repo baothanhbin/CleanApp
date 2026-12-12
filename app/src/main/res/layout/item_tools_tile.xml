@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:background="@drawable/bg_home_card"
-    android:gravity="center_vertical" android:orientation="horizontal" android:padding="10.80dp">
+<com.example.basekotlin.widget.GlassCard xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" app:glassPreset="light_frost" app:cornerRadius="20dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
+    android:gravity="center_vertical" android:padding="10.80dp">
     <ImageView android:id="@+id/ivIcon" android:layout_width="27.60dp"
         android:layout_height="27.60dp" android:contentDescription="@null" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
@@ -12,3 +13,4 @@
             android:layout_height="wrap_content" android:textColor="#99000E00" android:contentDescription="@null" />
     </LinearLayout>
 </LinearLayout>
+</com.example.basekotlin.widget.GlassCard>

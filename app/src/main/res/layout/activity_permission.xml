@@ -49,14 +49,14 @@
                 android:gravity="center"
                 android:text="@string/permission_message_compact" />
 
-            <LinearLayout
+            <com.example.basekotlin.widget.GlassCard
                 android:id="@+id/rowAllFiles"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_permission_row"
-                android:gravity="center_vertical"
+                android:layout_marginTop="18dp" app:glassPreset="light_frost" app:cornerRadius="22dp"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
                 android:orientation="horizontal"
+
+                android:gravity="center_vertical"
                 android:paddingHorizontal="14dp">
 
                 <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -74,16 +74,16 @@
                     android:layout_height="30dp"
                     android:contentDescription="@null"
                     android:src="@drawable/iv_sw_off" />
-            </LinearLayout>
+            </LinearLayout></com.example.basekotlin.widget.GlassCard>
 
-            <LinearLayout
+            <com.example.basekotlin.widget.GlassCard
                 android:id="@+id/rowUsage"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_permission_row"
-                android:gravity="center_vertical"
+                android:layout_marginTop="12dp" app:glassPreset="light_frost" app:cornerRadius="22dp"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
                 android:orientation="horizontal"
+
+                android:gravity="center_vertical"
                 android:paddingHorizontal="14dp">
 
                 <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -101,7 +101,7 @@
                     android:layout_height="30dp"
                     android:contentDescription="@null"
                     android:src="@drawable/iv_sw_off" />
-            </LinearLayout>
+            </LinearLayout></com.example.basekotlin.widget.GlassCard>
 
         </LinearLayout>
     </ScrollView>

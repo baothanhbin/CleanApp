@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="120dp"
-    android:background="@drawable/bg_home_card"
+<FrameLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="120dp">
+<com.example.basekotlin.widget.GlassCard
+    app:glassPreset="light_frost"
+    app:cornerRadius="20dp"  android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -31,3 +32,5 @@
         android:text="@string/home_find_large"
         android:textColor="#99000E00" android:contentDescription="@string/home_find_large" />
 </LinearLayout>
+    </com.example.basekotlin.widget.GlassCard>
+</FrameLayout>

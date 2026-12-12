@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_home_card">
+<com.example.basekotlin.widget.GlassCard xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" app:glassPreset="light_frost" app:cornerRadius="20dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center">
     <ImageView android:id="@+id/ivIcon" android:layout_width="20.40dp"
         android:layout_height="20.40dp" android:contentDescription="@null" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:gravity="center" android:textColor="#000E00" android:contentDescription="@null" />
 </LinearLayout>
+</com.example.basekotlin.widget.GlassCard>

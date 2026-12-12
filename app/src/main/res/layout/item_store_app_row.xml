@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.example.basekotlin.widget.GlassCard xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="12dp"
-    android:background="@drawable/bg_home_card"
+    android:layout_marginTop="12dp" app:glassPreset="light_frost" app:cornerRadius="20dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="8dp">
     <LinearLayout
@@ -69,3 +69,4 @@
             android:textColor="#FFFFFF" android:contentDescription="@string/app_details" />
     </LinearLayout>
 </LinearLayout>
+</com.example.basekotlin.widget.GlassCard>

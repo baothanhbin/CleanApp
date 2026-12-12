@@ -69,9 +69,9 @@
                 <include android:id="@+id/pillScreenshot" layout="@layout/item_cleanup_pill" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <LinearLayout android:id="@+id/cardApps" android:layout_width="match_parent"
+        <com.example.basekotlin.widget.GlassCard android:id="@+id/cardApps" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="20.40dp"
-            android:background="@drawable/bg_cleanup_apps" android:orientation="vertical"
+            app:glassPreset="light_frost" app:cornerRadius="20dp" android:orientation="vertical"
             android:padding="16dp">
             <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="@string/cleanup_apps" android:textColor="#9F4F1F" android:contentDescription="@string/cleanup_apps" />
@@ -79,7 +79,7 @@
             <View android:layout_width="match_parent" android:layout_height="1dp"
                 android:background="#22000E00" />
             <include android:id="@+id/rowAppsList" layout="@layout/item_cleanup_row" />
-        </LinearLayout>
+        </com.example.basekotlin.widget.GlassCard>
     </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
