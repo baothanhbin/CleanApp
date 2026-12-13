@@ -6,16 +6,17 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.getSystemService
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.viewbinding.ViewBinding
 import com.example.basekotlin.R
 import com.example.basekotlin.util.SystemUtil
@@ -57,13 +58,24 @@ abstract class BaseActivity<VB : ViewBinding>(val bindingFactory: (LayoutInflate
     private fun applySystemBarInsets() {
         val topBar = binding.root.findViewById<View>(R.id.topBar)
             ?: binding.root.findViewById<View>(R.id.header)
-            ?: return
-        val initialTopMargin = (topBar.layoutParams as? ConstraintLayout.LayoutParams)?.topMargin ?: return
         val container = binding.root.findViewById<View>(R.id.contentContainer) ?: binding.root
-        ViewCompat.setOnApplyWindowInsetsListener(container) { _, insets ->
-            topBar.updateLayoutParams<ConstraintLayout.LayoutParams> {
-                topMargin = initialTopMargin + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+        if (topBar != null) {
+            val initialTopMargin = (topBar.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin ?: return
+            ViewCompat.setOnApplyWindowInsetsListener(container) { _, insets ->
+                topBar.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    topMargin = initialTopMargin + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+                }
+                insets
             }
+            ViewCompat.requestApplyInsets(container)
+            return
+        }
+        val layoutTop = binding.root.findViewById<View>(R.id.layoutTop) ?: return
+        val initialTopPadding = layoutTop.paddingTop
+        ViewCompat.setOnApplyWindowInsetsListener(container) { _, insets ->
+            layoutTop.updatePadding(
+                top = initialTopPadding + insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            )
             insets
         }
         ViewCompat.requestApplyInsets(container)

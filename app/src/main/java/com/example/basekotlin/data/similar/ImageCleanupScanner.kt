@@ -14,11 +14,10 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicInteger
 
 object ImageScanResults {
     @Volatile var similar: List<StorageFile> = emptyList()
@@ -42,22 +41,33 @@ object ImageCleanupScanner {
 
     suspend fun similar(context: Context): List<StorageFile> = withContext(Dispatchers.IO) {
         val items = OptimizerScanner.scan(context, OptimizerKind.PHOTO)
+        if (items.isEmpty()) {
+            ImageScanResults.similarGroups = emptyList()
+            ImageScanResults.similar = emptyList()
+            return@withContext emptyList()
+        }
         val pixelAreas = HashMap<String, Long>(items.size)
         for (item in items) {
             pixelAreas[item.path] = item.width.toLong() * item.height
         }
 
-        val semaphore = Semaphore(DevicePerformance.imageHashConcurrency(context))
+        val workerCount = minOf(DevicePerformance.imageHashConcurrency(context), items.size)
+        val nextIndex = AtomicInteger(0)
         val hashedItems = coroutineScope {
-            items.map { item ->
+            List(workerCount) {
                 async(Dispatchers.IO) {
-                    semaphore.withPermit {
+                    val local = ArrayList<Pair<StorageFile, Long>>()
+                    while (true) {
                         currentCoroutineContext().ensureActive()
-                        val hash = hashOf(item.path) ?: return@withPermit null
-                        StorageFile(item.path, item.sizeBytes, item.added) to hash
+                        val idx = nextIndex.getAndIncrement()
+                        if (idx >= items.size) break
+                        val item = items[idx]
+                        val hash = hashOf(item.path) ?: continue
+                        local.add(StorageFile(item.path, item.sizeBytes, item.added) to hash)
                     }
+                    local
                 }
-            }.awaitAll().filterNotNull()
+            }.awaitAll().flatten()
         }
 
         val groups = mutableListOf<MutableList<StorageFile>>()

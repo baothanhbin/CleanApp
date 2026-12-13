@@ -37,7 +37,6 @@ class RarelyUsedAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
         binding.btnSelectAll.visibility = View.GONE
         binding.fileList.layoutManager = LinearLayoutManager(this)
         binding.fileList.adapter = AppAdapter()
-        render()
     }
 
     override fun onResume() {

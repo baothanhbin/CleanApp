@@ -23,19 +23,21 @@ import com.example.basekotlin.ui.main.home.RarelyUsedScanActivity
 import com.example.basekotlin.ui.main.home.SystemShortcut
 import com.example.basekotlin.ui.main.home.openSystemShortcut
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.example.basekotlin.base.tap
 
 class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     private val permissionGate = FeaturePermissionGate(this).apply { continueAfterGrant = true }
+    private var countJob: Job? = null
 
     override fun setBinding(
         inflater: LayoutInflater?, container: ViewGroup?, saveInstanceState: Bundle?
     ) = FragmentCleanupBinding.inflate(requireNotNull(inflater), container, false)
 
     override fun initView() {
-        Glide.with(this).load("file:///android_asset/ui/cleanup/img_folder.webp")
+        Glide.with(this).load("file:///android_asset/ui/cleanup/img_folder_orange.png")
             .into(binding.ivFolder)
         setTile(binding.tilePhotos, R.drawable.ic_cleanup_photos, R.string.photos)
         setTile(binding.tileVideos, R.drawable.ic_cleanup_videos, R.string.videos)
@@ -71,7 +73,7 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
 
     override fun onResume() {
         super.onResume()
-        if (view == null) return
+        if (view == null || isHidden) return
         permissionGate.refresh()
         if (StorageAccess.hasAccess(requireContext())) {
             renderCounts()
@@ -81,9 +83,16 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         }
     }
 
+    override fun onPause() {
+        countJob?.cancel()
+        super.onPause()
+    }
+
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        if (!hidden && isResumed && view != null) {
+        if (hidden) {
+            countJob?.cancel()
+        } else if (isResumed && view != null) {
             if (StorageAccess.hasAccess(requireContext())) renderCounts()
             else {
                 binding.tilePhotos.tvCount.setText(R.string.permission_required)
@@ -93,12 +102,19 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     }
 
     private fun renderCounts() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        countJob?.cancel()
+        countJob = viewLifecycleOwner.lifecycleScope.launch {
             val photos = mediaCount(MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             val videos = mediaCount(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
             binding.tilePhotos.tvCount.text = getString(R.string.photos_count, photos)
             binding.tileVideos.tvCount.text = getString(R.string.videos_count, videos)
         }
+    }
+
+    override fun onDestroyView() {
+        countJob?.cancel()
+        countJob = null
+        super.onDestroyView()
     }
 
     private suspend fun mediaCount(uri: Uri) = withContext(Dispatchers.IO) {

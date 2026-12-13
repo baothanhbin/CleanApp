@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
@@ -25,6 +26,7 @@ import com.example.basekotlin.databinding.ItemFileEntryBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import com.example.basekotlin.ui.files.FileScanActivity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -53,6 +55,8 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
     ).map(::getString) }
     private val selected = mutableSetOf<String>()
     private var deleting = false
+    private var filterJob: Job? = null
+    private val thumbPx by lazy { (52 * resources.displayMetrics.density).toInt().coerceAtLeast(1) }
     private val photoExtensions = setOf("jpg", "png", "jpeg", "bmp", "heic", "cr2", "eps", "tif", "tiff", "svg", "nef", "gif", "psd", "raw", "webp")
     private val videoExtensions = setOf("mp4", "mkv", "avi", "mov", "qt", "rmvb", "swf", "flv", "3gp", "ts", "mpg", "mpeg", "m4v", "m2v", "f4v", "ogv", "3g2", "webm", "divx", "mts", "vob")
     private val audioExtensions = setOf("mp3", "wav", "flac", "m4a", "opus")
@@ -75,7 +79,6 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             FileScanActivity.SCREENSHOT -> ImageScanResults.screenshots
             else -> FileScanResults.largeFiles
         }
-        rebuildGroupMaps()
         allFiles = files
         adapter = FileAdapter()
         binding.fileList.layoutManager = LinearLayoutManager(this)
@@ -87,6 +90,11 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             bindFilter(binding.chipSize, sizeLabels) { sizeIndex = it; applyFilters() }
             bindFilter(binding.chipTime, timeLabels) { timeIndex = it; applyFilters() }
             applyFilters()
+        } else {
+            val (starts, parentMap) = buildGroupMaps(files)
+            groupStarts = starts
+            itemToGroupStart = parentMap
+            renderCount()
         }
         binding.ivBack.tap { finish() }
         binding.btnSelectAll.tap {
@@ -97,12 +105,11 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             renderCount()
         }
         binding.btnDelete.tap { confirmDelete() }
-        renderCount()
     }
 
-    private fun rebuildGroupMaps() {
+    private fun buildGroupMaps(targetFiles: List<StorageFile>): Pair<Map<Int, Set<String>>, Map<Int, Int>> {
         val starts = LinkedHashMap<Int, Set<String>>()
-        val parentMap = HashMap<Int, Int>(files.size)
+        val parentMap = HashMap<Int, Int>(targetFiles.size)
         if (mode == FileScanActivity.DUPLICATE) {
             var offset = 0
             FileScanResults.duplicates.forEach { group ->
@@ -112,10 +119,15 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
                     offset += group.size
                 }
             }
-        } else if (mode == FileScanActivity.LARGE && files.isNotEmpty()) {
-            starts[0] = files.map { it.path }.toSet()
-            for (i in files.indices) parentMap[i] = 0
+        } else if (mode == FileScanActivity.LARGE && targetFiles.isNotEmpty()) {
+            starts[0] = targetFiles.map { it.path }.toSet()
+            for (i in targetFiles.indices) parentMap[i] = 0
         }
+        return starts to parentMap
+    }
+
+    private fun rebuildGroupMaps() {
+        val (starts, parentMap) = buildGroupMaps(files)
         groupStarts = starts
         itemToGroupStart = parentMap
     }
@@ -125,8 +137,8 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
         binding.tvNoData.visibility = if (files.isEmpty()) View.VISIBLE else View.GONE
         binding.btnSelectAll.visibility = if (files.isEmpty()) View.GONE else View.VISIBLE
         binding.ivSelectAll.setImageResource(
-            if (files.isNotEmpty() && files.all { it.path in selected }) R.drawable.ic_check_box_checked
-            else R.drawable.ic_check_box_blank
+            if (files.isNotEmpty() && files.all { it.path in selected }) R.drawable.ic_opt_checkbox_checked
+            else R.drawable.ic_opt_checkbox_blank
         )
         binding.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
         binding.btnDelete.alpha = if (binding.btnDelete.isEnabled) 1f else .5f
@@ -149,25 +161,37 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
     }
 
     private fun applyFilters() {
-        val now = System.currentTimeMillis()
-        val minSize = listOf(0L, 10_000_000L, 50_000_000L, 100_000_000L, 1_000_000_000L)[sizeIndex]
-        val days = listOf<Long?>(null, 7, 30, 90, 180, 365)[timeIndex]
-        files = allFiles.filter { file ->
-            val ext = file.name.substringAfterLast('.', "").lowercase()
-            val kind = when (ext) {
-                in photoExtensions -> 1
-                in videoExtensions -> 2
-                in audioExtensions -> 3
-                in appExtensions -> 4
-                else -> 5
+        val snapshot = allFiles
+        val currentType = typeIndex
+        val currentSize = sizeIndex
+        val currentTime = timeIndex
+        filterJob?.cancel()
+        filterJob = lifecycleScope.launch {
+            val (filtered, maps, visiblePaths) = withContext(Dispatchers.Default) {
+                val now = System.currentTimeMillis()
+                val minSize = listOf(0L, 10_000_000L, 50_000_000L, 100_000_000L, 1_000_000_000L)[currentSize]
+                val days = listOf<Long?>(null, 7, 30, 90, 180, 365)[currentTime]
+                val result = snapshot.filter { file ->
+                    val ext = file.name.substringAfterLast('.', "").lowercase()
+                    val kind = when (ext) {
+                        in photoExtensions -> 1
+                        in videoExtensions -> 2
+                        in audioExtensions -> 3
+                        in appExtensions -> 4
+                        else -> 5
+                    }
+                    (currentType == 0 || kind == currentType) && file.sizeBytes >= minSize &&
+                        (days == null || now - file.modified <= days * 86_400_000L)
+                }
+                Triple(result, buildGroupMaps(result), result.map { it.path }.toSet())
             }
-            (typeIndex == 0 || kind == typeIndex) && file.sizeBytes >= minSize &&
-                (days == null || now - file.modified <= days * 86_400_000L)
+            files = filtered
+            groupStarts = maps.first
+            itemToGroupStart = maps.second
+            selected.retainAll(visiblePaths)
+            adapter.notifyDataSetChanged()
+            renderCount()
         }
-        selected.retainAll(files.map { it.path }.toSet())
-        rebuildGroupMaps()
-        adapter.notifyDataSetChanged()
-        renderCount()
     }
 
     private fun confirmDelete() {
@@ -245,11 +269,27 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             holder.b.ivIcon.setImageResource(icon)
             val showThumb = icon == R.drawable.ic_file_photo || icon == R.drawable.ic_file_video
             holder.b.ivThumb.visibility = if (showThumb) View.VISIBLE else View.GONE
-            if (showThumb) Glide.with(holder.b.ivThumb).load(file.file).centerCrop().into(holder.b.ivThumb)
-            else Glide.with(holder.b.ivThumb).clear(holder.b.ivThumb)
+            if (showThumb) {
+                Glide.with(holder.b.ivThumb)
+                    .load(file.file)
+                    .override(thumbPx, thumbPx)
+                    .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                    .centerCrop()
+                    .into(holder.b.ivThumb)
+            } else {
+                Glide.with(holder.b.ivThumb).clear(holder.b.ivThumb)
+            }
             holder.b.tvName.text = file.name
             holder.b.tvSize.text = Formatter.formatFileSize(this@FeatureFilesActivity, file.sizeBytes)
             bindSelection(holder, position, file)
+            holder.b.groupHeader.tap {
+                val startPos = holder.bindingAdapterPosition
+                if (startPos == RecyclerView.NO_POSITION) return@tap
+                val paths = groupStarts[startPos] ?: return@tap
+                if (selected.containsAll(paths)) selected.removeAll(paths) else selected.addAll(paths)
+                notifyItemRangeChanged(startPos, paths.size, PAYLOAD_CHECK)
+                renderCount()
+            }
             holder.b.fileCard.tap {
                 val row = holder.bindingAdapterPosition
                 if (row == RecyclerView.NO_POSITION) return@tap
@@ -266,23 +306,15 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
 
         private fun bindSelection(holder: Holder, position: Int, file: StorageFile) {
             holder.b.ivCheck.setImageResource(
-                if (file.path in selected) R.drawable.ic_check_box_checked
-                else R.drawable.ic_check_box_blank
+                if (file.path in selected) R.drawable.ic_opt_checkbox_checked
+                else R.drawable.ic_opt_checkbox_blank
             )
             val groupPaths = groupStarts[position]
             holder.b.groupHeader.visibility = if (groupPaths == null) View.GONE else View.VISIBLE
             holder.b.ivGroupCheck.setImageResource(
-                if (groupPaths != null && selected.containsAll(groupPaths)) R.drawable.ic_check_box_checked
-                else R.drawable.ic_check_box_blank
+                if (groupPaths != null && selected.containsAll(groupPaths)) R.drawable.ic_opt_checkbox_checked
+                else R.drawable.ic_opt_checkbox_blank
             )
-            holder.b.groupHeader.tap {
-                val startPos = holder.bindingAdapterPosition
-                if (startPos == RecyclerView.NO_POSITION) return@tap
-                val paths = groupStarts[startPos] ?: return@tap
-                if (selected.containsAll(paths)) selected.removeAll(paths) else selected.addAll(paths)
-                notifyItemRangeChanged(startPos, paths.size, PAYLOAD_CHECK)
-                renderCount()
-            }
         }
     }
 

@@ -4,15 +4,18 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.format.Formatter
+import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
@@ -22,6 +25,7 @@ import com.example.basekotlin.data.optimizer.OptimizerItem
 import com.example.basekotlin.data.optimizer.OptimizerKind
 import com.example.basekotlin.data.optimizer.OptimizerScanner
 import com.example.basekotlin.databinding.ActivityOptimizerSelectBinding
+import com.example.basekotlin.databinding.ItemOptimizerGroupHeaderBinding
 import com.example.basekotlin.databinding.ItemOptimizerThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import kotlinx.coroutines.Dispatchers
@@ -33,13 +37,18 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityOptimizerSelectBinding::inflate) {
+class OptimizerActivity :
+    BaseActivity<ActivityOptimizerSelectBinding>(ActivityOptimizerSelectBinding::inflate) {
+
+    private sealed class GridRow {
+        data class Header(val date: String, val paths: Set<String>) : GridRow()
+        data class Media(val item: OptimizerItem, val groupHeaderIndex: Int) : GridRow()
+    }
 
     private var kind = OptimizerKind.PHOTO
     private var items: List<OptimizerItem> = emptyList()
     private var allItems: List<OptimizerItem> = emptyList()
-    private var groupStarts: Map<Int, Pair<String, Set<String>>> = emptyMap()
-    private var itemToGroupStart: Map<Int, Int> = emptyMap()
+    private var rows: List<GridRow> = emptyList()
     private var filterIndex = 0
     private val selected = mutableSetOf<String>()
     private lateinit var adapter: ItemAdapter
@@ -48,34 +57,44 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
     private var openedPreview = false
     private var filterJob: Job? = null
 
-    private val deleteLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        if (result.resultCode == RESULT_OK) {
-            lifecycleScope.launch {
-                afterDelete()
+    private val deleteLauncher =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                lifecycleScope.launch {
+                    afterDelete()
+                    deleting = false
+                    renderSelection()
+                }
+            } else {
                 deleting = false
                 renderSelection()
             }
-        } else {
-            deleting = false
-            renderSelection()
         }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        kind = if (intent.getBooleanExtra(EXTRA_VIDEO, false)) OptimizerKind.VIDEO else OptimizerKind.PHOTO
+        kind = if (intent.getBooleanExtra(
+                EXTRA_VIDEO, false
+            )
+        ) OptimizerKind.VIDEO else OptimizerKind.PHOTO
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(if (kind == OptimizerKind.PHOTO) R.string.optimizer_photos else R.string.optimizer_videos)
         binding.ivBack.tap { finish() }
         binding.chipFilter.tap { anchor ->
-            val labels = if (kind == OptimizerKind.PHOTO)
-                listOf(R.string.ui_all_size, R.string.filter_1mb, R.string.filter_5mb, R.string.filter_10mb).map(::getString)
-            else listOf(R.string.ui_all_size, R.string.filter_5mb, R.string.filter_10mb, R.string.filter_50mb).map(::getString)
+            val labels = if (kind == OptimizerKind.PHOTO) listOf(
+                R.string.ui_all_size, R.string.filter_1mb, R.string.filter_5mb, R.string.filter_10mb
+            ).map(::getString)
+            else listOf(
+                R.string.ui_all_size,
+                R.string.filter_5mb,
+                R.string.filter_10mb,
+                R.string.filter_50mb
+            ).map(::getString)
             PopupMenu(this, anchor).apply {
                 labels.forEachIndexed { index, label -> menu.add(0, index, index, label) }
                 setOnMenuItemClickListener { item ->
                     filterIndex = item.itemId
-                    binding.chipFilter.text = labels[filterIndex]
+                    binding.tvFilter.text = labels[filterIndex]
                     applyFilter()
                     true
                 }
@@ -83,14 +102,22 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
             }
         }
         adapter = ItemAdapter()
-        binding.mediaList.layoutManager = LinearLayoutManager(this)
+        val gridLayoutManager = GridLayoutManager(this, 3).apply {
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int): Int {
+                    return if (rows.getOrNull(position) is GridRow.Header) 3 else 1
+                }
+            }
+        }
+        binding.mediaList.layoutManager = gridLayoutManager
         binding.mediaList.itemAnimator = null
         binding.mediaList.adapter = adapter
         binding.btnSelectAll.tap {
             val allPaths = items.map { it.path }.toSet()
+            if (allPaths.isEmpty()) return@tap
             if (selected.containsAll(allPaths)) selected.removeAll(allPaths)
             else selected.addAll(allPaths)
-            adapter.notifyItemRangeChanged(0, items.size, PAYLOAD_CHECK)
+            adapter.notifyItemRangeChanged(0, rows.size, PAYLOAD_CHECK)
             renderSelection()
         }
         binding.btnCompress.tap {
@@ -101,7 +128,6 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
             startActivity(Intent(this, OptimizerCompressActivity::class.java))
         }
         binding.btnDelete.tap { confirmDelete() }
-        binding.tvCount.setText(R.string.home_scanning)
         binding.btnCompress.isEnabled = false
         lifecycleScope.launch {
             allItems = if (OptimizerScanResults.kind == kind) OptimizerScanResults.items
@@ -131,7 +157,7 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
         val currentKind = kind
         filterJob?.cancel()
         filterJob = lifecycleScope.launch {
-            val (filtered, starts, itemToStart) = withContext(Dispatchers.Default) {
+            val (filtered, gridRows) = withContext(Dispatchers.Default) {
                 val edges = if (currentKind == OptimizerKind.PHOTO) {
                     listOf(1_000_000L, 5_000_000L, 10_000_000L, Long.MAX_VALUE)
                 } else {
@@ -141,33 +167,50 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
                 val max = if (currentFilter == 0) Long.MAX_VALUE else edges[currentFilter]
                 val filteredItems = snapshot.filter { it.sizeBytes >= min && it.sizeBytes < max }
                 val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                var offset = 0
-                val groupMap = LinkedHashMap<Int, Pair<String, Set<String>>>()
-                val parentMap = HashMap<Int, Int>(filteredItems.size)
-                filteredItems.groupBy { formatter.format(Date(it.added)) }.forEach { (date, group) ->
-                    groupMap[offset] = date to group.map { it.path }.toSet()
-                    for (i in offset until offset + group.size) {
-                        parentMap[i] = offset
+                val builtRows = ArrayList<GridRow>(filteredItems.size + 16)
+                filteredItems.groupBy { formatter.format(Date(it.added)) }
+                    .forEach { (date, group) ->
+                        val headerIndex = builtRows.size
+                        builtRows.add(GridRow.Header(date, group.map { it.path }.toSet()))
+                        group.forEach { media ->
+                            builtRows.add(GridRow.Media(media, headerIndex))
+                        }
                     }
-                    offset += group.size
-                }
-                Triple(filteredItems, groupMap, parentMap)
+                filteredItems to builtRows
             }
             items = filtered
+            rows = gridRows
             selected.retainAll(filtered.map { it.path }.toSet())
-            groupStarts = starts
-            itemToGroupStart = itemToStart
             adapter.notifyDataSetChanged()
             renderSelection()
         }
     }
 
     private fun renderSelection() {
-        binding.tvCount.text = getString(
-            R.string.found_selected,
-            getString(R.string.found_files, items.size),
-            selected.size
+        val countStr = items.size.toString()
+        val selectAllLabel = getString(R.string.select_all_count, items.size)
+        binding.tvSelectAll.text = SpannableString(selectAllLabel).apply {
+            val start = selectAllLabel.lastIndexOf(countStr)
+            if (start >= 0) {
+                setSpan(
+                    ForegroundColorSpan(ContextCompat.getColor(this@OptimizerActivity, R.color.orange_normal)),
+                    start,
+                    start + countStr.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
+        val allSelected = items.isNotEmpty() && items.all { it.path in selected }
+        binding.ivSelectAll.setImageResource(
+            if (allSelected) R.drawable.ic_opt_checkbox_checked else R.drawable.ic_opt_checkbox_blank
         )
+
+        val selectedBytes = items.sumOf { if (it.path in selected) it.sizeBytes else 0L }
+        binding.btnCompress.text = if (selected.isNotEmpty()) {
+            getString(R.string.compress_with_size, Formatter.formatFileSize(this, selectedBytes))
+        } else {
+            getString(R.string.compress)
+        }
         binding.btnCompress.isEnabled = selected.isNotEmpty() && !compressing
         binding.btnCompress.alpha = if (binding.btnCompress.isEnabled) 1f else .5f
         binding.btnDelete.isEnabled = selected.isNotEmpty() && !compressing && !deleting
@@ -176,8 +219,11 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
 
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(this, getString(R.string.delete_confirmation),
-            getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
+        DeleteDialog(
+            this,
+            getString(R.string.delete_confirmation),
+            getString(R.string.delete_confirmation_message)
+        ) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
@@ -213,82 +259,113 @@ class OptimizerActivity : BaseActivity<ActivityOptimizerSelectBinding>(ActivityO
         finish()
     }
 
-    private inner class ItemAdapter : RecyclerView.Adapter<ItemAdapter.Holder>() {
-        inner class Holder(val binding: ItemOptimizerThumbBinding) : RecyclerView.ViewHolder(binding.root)
+    private inner class ItemAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-            ItemOptimizerThumbBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        )
+        inner class HeaderHolder(val binding: ItemOptimizerGroupHeaderBinding) :
+            RecyclerView.ViewHolder(binding.root)
 
-        override fun getItemCount() = items.size
+        inner class MediaHolder(val binding: ItemOptimizerThumbBinding) :
+            RecyclerView.ViewHolder(binding.root)
 
-        override fun onBindViewHolder(holder: Holder, position: Int, payloads: MutableList<Any>) {
+        override fun getItemViewType(position: Int): Int {
+            return if (rows[position] is GridRow.Header) TYPE_HEADER else TYPE_MEDIA
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            val inflater = LayoutInflater.from(parent.context)
+            return if (viewType == TYPE_HEADER) {
+                HeaderHolder(ItemOptimizerGroupHeaderBinding.inflate(inflater, parent, false))
+            } else {
+                MediaHolder(ItemOptimizerThumbBinding.inflate(inflater, parent, false))
+            }
+        }
+
+        override fun getItemCount() = rows.size
+
+        override fun onBindViewHolder(
+            holder: RecyclerView.ViewHolder,
+            position: Int,
+            payloads: MutableList<Any>
+        ) {
             if (payloads.isEmpty()) {
                 onBindViewHolder(holder, position)
                 return
             }
-            val item = items[position]
-            bindCheckState(holder, position, item)
-        }
-
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            val item = items[position]
-            holder.binding.tvName.text = item.name
-            holder.binding.tvSize.text = Formatter.formatFileSize(this@OptimizerActivity, item.sizeBytes)
-            Glide.with(holder.binding.ivThumb).load(item.uri).centerCrop().into(holder.binding.ivThumb)
-            bindCheckState(holder, position, item)
-            holder.binding.ivThumb.tap {
-                startActivity(Intent(this@OptimizerActivity, OptimizerInfoActivity::class.java)
-                    .putExtra(OptimizerInfoActivity.EXTRA_PATH, item.path))
+            when (val row = rows[position]) {
+                is GridRow.Header -> bindHeaderCheck(holder as HeaderHolder, row)
+                is GridRow.Media -> bindMediaCheck(holder as MediaHolder, row)
             }
         }
 
-        private fun bindCheckState(holder: Holder, position: Int, item: OptimizerItem) {
-            holder.binding.checkBox.setOnCheckedChangeListener(null)
-            holder.binding.checkBox.isChecked = item.path in selected
-            holder.binding.checkBox.setOnCheckedChangeListener { _, checked ->
-                val row = holder.bindingAdapterPosition
-                if (row == RecyclerView.NO_POSITION) return@setOnCheckedChangeListener
-                val currentItem = items[row]
-                if (checked) selected.add(currentItem.path) else selected.remove(currentItem.path)
-                val headerPos = itemToGroupStart[row]
-                if (headerPos != null && headerPos != row) {
-                    notifyItemChanged(headerPos, PAYLOAD_CHECK)
-                } else if (headerPos == row) {
-                    val group = groupStarts[row]
-                    if (group != null) {
-                        holder.binding.ivGroupCheck.setImageResource(
-                            if (selected.containsAll(group.second)) R.drawable.ic_check_box_checked
-                            else R.drawable.ic_check_box_blank
-                        )
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            when (val row = rows[position]) {
+                is GridRow.Header -> {
+                    val h = holder as HeaderHolder
+                    h.binding.tvGroupDate.text = row.date
+                    bindHeaderCheck(h, row)
+                    h.binding.btnSelectGroup.tap {
+                        val pos = h.bindingAdapterPosition
+                        if (pos == RecyclerView.NO_POSITION) return@tap
+                        val currentHeader = rows.getOrNull(pos) as? GridRow.Header ?: return@tap
+                        if (selected.containsAll(currentHeader.paths)) {
+                            selected.removeAll(currentHeader.paths)
+                        } else {
+                            selected.addAll(currentHeader.paths)
+                        }
+                        notifyItemRangeChanged(pos, currentHeader.paths.size + 1, PAYLOAD_CHECK)
+                        renderSelection()
                     }
                 }
-                renderSelection()
-            }
 
-            val group = groupStarts[position]
-            holder.binding.groupHeader.visibility = if (group == null) View.GONE else View.VISIBLE
-            if (group != null) {
-                holder.binding.tvGroupDate.text = group.first
-                holder.binding.ivGroupCheck.setImageResource(
-                    if (selected.containsAll(group.second)) R.drawable.ic_check_box_checked
-                    else R.drawable.ic_check_box_blank
-                )
-                holder.binding.groupHeader.tap {
-                    val startPos = holder.bindingAdapterPosition
-                    if (startPos == RecyclerView.NO_POSITION) return@tap
-                    val currentGroup = groupStarts[startPos] ?: return@tap
-                    if (selected.containsAll(currentGroup.second)) selected.removeAll(currentGroup.second)
-                    else selected.addAll(currentGroup.second)
-                    notifyItemRangeChanged(startPos, currentGroup.second.size, PAYLOAD_CHECK)
-                    renderSelection()
+                is GridRow.Media -> {
+                    val m = holder as MediaHolder
+                    val item = row.item
+                    m.binding.tvSize.text =
+                        Formatter.formatFileSize(this@OptimizerActivity, item.sizeBytes)
+                    Glide.with(m.binding.ivThumb).load(item.uri).centerCrop()
+                        .into(m.binding.ivThumb)
+                    bindMediaCheck(m, row)
+                    m.binding.ivThumb.tap {
+                        startActivity(
+                            Intent(this@OptimizerActivity, OptimizerInfoActivity::class.java).putExtra(
+                                OptimizerInfoActivity.EXTRA_PATH,
+                                item.path
+                            )
+                        )
+                    }
+                    m.binding.ivCheck.tap {
+                        val pos = m.bindingAdapterPosition
+                        if (pos == RecyclerView.NO_POSITION) return@tap
+                        val currentRow = rows.getOrNull(pos) as? GridRow.Media ?: return@tap
+                        val path = currentRow.item.path
+                        if (!selected.add(path)) selected.remove(path)
+                        notifyItemChanged(pos, PAYLOAD_CHECK)
+                        notifyItemChanged(currentRow.groupHeaderIndex, PAYLOAD_CHECK)
+                        renderSelection()
+                    }
                 }
             }
+        }
+
+        private fun bindHeaderCheck(holder: HeaderHolder, header: GridRow.Header) {
+            val checked = header.paths.isNotEmpty() && selected.containsAll(header.paths)
+            holder.binding.ivGroupCheck.setImageResource(
+                if (checked) R.drawable.ic_opt_checkbox_checked else R.drawable.ic_opt_checkbox_blank
+            )
+        }
+
+        private fun bindMediaCheck(holder: MediaHolder, media: GridRow.Media) {
+            val checked = media.item.path in selected
+            holder.binding.ivCheck.setImageResource(
+                if (checked) R.drawable.ic_opt_checkbox_checked else R.drawable.ic_opt_checkbox_blank
+            )
         }
     }
 
     companion object {
         const val EXTRA_VIDEO = "EXTRA_OPTIMIZER_VIDEO"
         private const val PAYLOAD_CHECK = "check"
+        private const val TYPE_HEADER = 0
+        private const val TYPE_MEDIA = 1
     }
 }

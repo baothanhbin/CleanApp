@@ -25,17 +25,18 @@
             android:orientation="vertical">
             <com.example.basekotlin.view.AlwaysMarqueeTextView
                 android:id="@+id/tvName"
-                style="@style/body_large"
+                style="@style/tittle_medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#19382A" android:contentDescription="@null" />
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:textColor="#0A050F" android:contentDescription="@null" />
             <com.example.basekotlin.view.AlwaysMarqueeTextView
                 style="@style/body_medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/store_removed"
-                android:textColor="#64766A" android:contentDescription="@string/store_removed" />
+                android:textColor="#990A050F" android:contentDescription="@string/store_removed" />
         </LinearLayout>
     </LinearLayout>
     <LinearLayout
@@ -45,26 +46,29 @@
         android:orientation="horizontal">
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnIgnore"
-            style="@style/body_large"
+            style="@style/tittle_medium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_button_outline"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="10dp"
+            android:paddingVertical="12dp"
+            android:textColor="#0A050F"
             android:text="@string/ignore" android:contentDescription="@string/ignore" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnDetails"
-            style="@style/body_large"
+            style="@style/tittle_medium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:background="@drawable/bg_button_primary"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="10dp"
+            android:paddingVertical="12dp"
             android:text="@string/app_details"
             android:textColor="#FFFFFF" android:contentDescription="@string/app_details" />
     </LinearLayout>

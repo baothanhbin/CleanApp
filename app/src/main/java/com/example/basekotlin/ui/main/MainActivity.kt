@@ -7,6 +7,7 @@ import android.content.res.ColorStateList
 import android.widget.LinearLayout
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import com.b9ads.admob.bannerAds.collapsible.BannerGravity
 import com.b9default.a1_common_utils.ad.AdCommon
@@ -96,10 +97,16 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         val manager = supportFragmentManager
         val transaction = manager.beginTransaction()
         tags.filterNot { it == tag }.forEach { other ->
-            manager.findFragmentByTag(other)?.let(transaction::hide)
+            manager.findFragmentByTag(other)?.let {
+                transaction.hide(it)
+                transaction.setMaxLifecycle(it, Lifecycle.State.STARTED)
+            }
         }
         val existing = manager.findFragmentByTag(tag)
-        if (existing != null) transaction.show(existing) else {
+        if (existing != null) {
+            transaction.show(existing)
+            transaction.setMaxLifecycle(existing, Lifecycle.State.RESUMED)
+        } else {
             val fragment: Fragment = when (position) {
                 1 -> CleanupFragment()
                 2 -> ToolsFragment()
@@ -107,6 +114,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
                 else -> HomeFragment()
             }
             transaction.add(R.id.fragmentContainer, fragment, tag)
+            transaction.setMaxLifecycle(fragment, Lifecycle.State.RESUMED)
         }
         transaction.commit()
     }

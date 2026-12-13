@@ -55,7 +55,7 @@
                 android:ellipsize="end"
                 android:singleLine="true"
                 android:text="@string/privacy_policy"
-                android:textColor="@color/black" style="@style/Text_anton_regular_22sp" android:contentDescription="@string/privacy_policy" />
+                android:textColor="#0A050F" style="@style/header_small" android:contentDescription="@string/privacy_policy" />
 
         </LinearLayout>
 

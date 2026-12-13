@@ -1,10 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-    android:layout_height="wrap_content" android:orientation="vertical" android:padding="7.20dp">
-    <ImageView android:id="@+id/ivIcon" android:layout_width="27.60dp"
-        android:layout_height="27.60dp" android:contentDescription="@null" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:textColor="#000E00" android:contentDescription="@null" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvDesc" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:textColor="#99000E00" android:contentDescription="@null" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="4dp">
+    <ImageView
+        android:id="@+id/ivIcon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@null" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/tvTitle"
+            style="@style/tittle_small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textColor="#0A050F" />
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/tvDesc"
+            style="@style/label_small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:contentDescription="@null"
+            android:textColor="#990A050F" />
+    </LinearLayout>
 </LinearLayout>

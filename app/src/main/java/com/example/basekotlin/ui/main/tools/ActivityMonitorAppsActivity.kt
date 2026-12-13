@@ -17,12 +17,18 @@ import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemAppRowBinding
 import com.example.basekotlin.util.AppIconLoader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Date
 import java.util.Locale
 
 class ActivityMonitorAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
     private val b get() = binding
     private val dateFormatter by lazy { DateFormat.getMediumDateFormat(this) }
+    private var openedAppDetails = false
+    private var refreshJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,8 +70,28 @@ class ActivityMonitorAppsActivity : BaseActivity<ActivityFileListBinding>(Activi
                 holder.b.tvLastUsed.visibility = View.GONE
                 AppIconLoader.load(lifecycleScope, holder.b.ivIcon, app.packageName)
                 holder.b.root.tap {
+                    openedAppDetails = true
                     startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}")))
                 }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!openedAppDetails) return
+        openedAppDetails = false
+        refreshJob?.cancel()
+        refreshJob = lifecycleScope.launch {
+            val filtered = withContext(Dispatchers.IO) {
+                ActivityMonitorResults.apps.filter {
+                    runCatching { packageManager.getPackageInfo(it.packageName, 0) }.isSuccess
+                }
+            }
+            if (filtered.size != ActivityMonitorResults.apps.size) {
+                ActivityMonitorResults.apps = filtered
+                b.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, filtered.size)
+                b.fileList.adapter?.notifyDataSetChanged()
             }
         }
     }

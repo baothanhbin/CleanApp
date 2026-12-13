@@ -2,10 +2,19 @@ package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.format.Formatter
+import android.text.style.ForegroundColorSpan
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.SeekBar
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.bumptech.glide.Glide
@@ -19,6 +28,7 @@ import com.example.basekotlin.data.optimizer.OptimizerQuality
 import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerPreviewBinding
+import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
 import com.example.basekotlin.worker.BaseMediaCompressWorker
 import com.example.basekotlin.worker.ImageCompressWorker
 import com.example.basekotlin.worker.VideoCompressWorker
@@ -38,7 +48,8 @@ internal object OptimizerSelection {
     var saveMode = OptimizerSaveMode.COPY
 }
 
-class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(ActivityOptimizerPreviewBinding::inflate) {
+class OptimizerPreviewActivity :
+    BaseActivity<ActivityOptimizerPreviewBinding>(ActivityOptimizerPreviewBinding::inflate) {
     private val b get() = binding
     private var index = 0
     private var compressing = false
@@ -61,15 +72,73 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
         })
         if (OptimizerSelection.items.isEmpty()) return finish()
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.tvTitle.setText(if (OptimizerSelection.kind == OptimizerKind.VIDEO)
-            R.string.optimizer_videos else R.string.optimizer_photos)
-        b.tvSelected.text = getString(R.string.selected_count, OptimizerSelection.items.size)
+        val isVideo = OptimizerSelection.kind == OptimizerKind.VIDEO
+        b.tvTitle.setText(if (isVideo) R.string.optimizer_videos else R.string.optimizer_photos)
+
+        val countStr = OptimizerSelection.items.size.toString()
+        val selectedLabel = getString(
+            if (isVideo) R.string.selected_videos_count else R.string.selected_photos_count,
+            OptimizerSelection.items.size
+        )
+        b.tvSelected.text = SpannableString(selectedLabel).apply {
+            val start = selectedLabel.lastIndexOf(countStr)
+            if (start >= 0) {
+                setSpan(
+                    ForegroundColorSpan(
+                        ContextCompat.getColor(this@OptimizerPreviewActivity, R.color.orange_normal)
+                    ),
+                    start,
+                    start + countStr.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
+
+        b.rcvThumbs.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
+        b.rcvThumbs.itemAnimator = null
+        b.rcvThumbs.adapter = object : RecyclerView.Adapter<ThumbHolder>() {
+            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ThumbHolder(
+                ItemOptimizerPreviewThumbBinding.inflate(
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false
+                )
+            )
+
+            override fun getItemCount() = OptimizerSelection.items.size
+
+            override fun onBindViewHolder(holder: ThumbHolder, position: Int, payloads: MutableList<Any>) {
+                if (payloads.isEmpty()) {
+                    onBindViewHolder(holder, position)
+                    return
+                }
+                holder.b.root.alpha = if (position == index) 1f else 0.72f
+            }
+
+            override fun onBindViewHolder(holder: ThumbHolder, position: Int) {
+                val item = OptimizerSelection.items[position]
+                Glide.with(holder.b.ivThumb).load(item.uri).centerCrop().into(holder.b.ivThumb)
+                holder.b.ivCheck.visibility = View.GONE
+                holder.b.root.alpha = if (position == index) 1f else 0.72f
+                holder.b.ivThumb.tap {
+                    val pos = holder.bindingAdapterPosition
+                    if (!compressing && pos != RecyclerView.NO_POSITION && index != pos) {
+                        val old = index
+                        index = pos
+                        notifyItemChanged(old, PAYLOAD_SELECTED)
+                        notifyItemChanged(index, PAYLOAD_SELECTED)
+                        render()
+                    }
+                }
+            }
+        }
+
         b.ivBack.tap { if (!compressing) finish() }
-        b.btnPrev.tap { if (!compressing) { index = (index - 1 + OptimizerSelection.items.size) % OptimizerSelection.items.size; render() } }
-        b.btnNextItem.tap { if (!compressing) { index = (index + 1) % OptimizerSelection.items.size; render() } }
         b.ivPreview.tap {
-            if (!compressing) startActivity(Intent(this, OptimizerInfoActivity::class.java)
-                .putExtra(OptimizerInfoActivity.EXTRA_PATH, OptimizerSelection.items[index].path))
+            if (!compressing) startActivity(
+                Intent(this, OptimizerInfoActivity::class.java)
+                    .putExtra(OptimizerInfoActivity.EXTRA_PATH, OptimizerSelection.items[index].path)
+            )
         }
         b.seekQuality.progress = (OptimizerSelection.qualityPercent - 10).coerceIn(0, 89)
         b.seekQuality.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -77,6 +146,7 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
                 OptimizerSelection.qualityPercent = progress + 10
                 renderEstimate(debounceMs = if (fromUser) 180L else 0L)
             }
+
             override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
             override fun onStopTrackingTouch(seekBar: SeekBar) = Unit
         })
@@ -87,10 +157,8 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
 
     private fun render() {
         val item = OptimizerSelection.items[index]
-        Glide.with(this).load(item.uri).fitCenter().into(b.ivPreview)
+        Glide.with(this).load(item.uri).centerCrop().into(b.ivPreview)
         b.tvName.text = item.name
-        b.tvOriginal.text = getString(R.string.original_size, Formatter.formatFileSize(this, item.sizeBytes))
-        b.tvPage.text = getString(R.string.page_count, index + 1, OptimizerSelection.items.size)
         renderEstimate(debounceMs = 0L)
     }
 
@@ -98,7 +166,22 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
         if (OptimizerSelection.items.isEmpty()) return
         val item = OptimizerSelection.items[index]
         val percent = OptimizerSelection.qualityPercent
-        b.tvQuality.text = getString(R.string.quality_percent, percent)
+        val percentToken = "$percent%"
+        val qualityLabel = getString(R.string.ui_select_quality_percent, percent)
+        b.tvQuality.text = SpannableString(qualityLabel).apply {
+            val start = qualityLabel.lastIndexOf(percentToken)
+            if (start >= 0) {
+                setSpan(
+                    ForegroundColorSpan(
+                        ContextCompat.getColor(this@OptimizerPreviewActivity, R.color.orange_normal)
+                    ),
+                    start,
+                    start + percentToken.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
+        val origText = Formatter.formatFileSize(this, item.sizeBytes)
         estimateJob?.cancel()
         estimateJob = lifecycleScope.launch {
             if (debounceMs > 0L) delay(debounceMs)
@@ -108,10 +191,24 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
                 OptimizerSelection.resolution,
                 percent
             )
-            b.tvCompressed.text = getString(
-                R.string.estimated_size,
-                Formatter.formatFileSize(this@OptimizerPreviewActivity, bytes)
-            )
+            val estText = Formatter.formatFileSize(this@OptimizerPreviewActivity, bytes)
+            val arrowText = getString(R.string.ui_size_arrow, origText, estText)
+            b.tvSizeArrow.text = SpannableString(arrowText).apply {
+                val start = arrowText.lastIndexOf(estText)
+                if (start >= 0) {
+                    setSpan(
+                        ForegroundColorSpan(
+                            ContextCompat.getColor(
+                                this@OptimizerPreviewActivity,
+                                R.color.orange_normal
+                            )
+                        ),
+                        start,
+                        start + estText.length,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+            }
         }
     }
 
@@ -146,17 +243,24 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
                 activeWorkId = null
                 compressing = false
                 val completed = info.outputData.getInt(BaseMediaCompressWorker.KEY_COMPLETED, 0)
-                val original = info.outputData.getLong(BaseMediaCompressWorker.KEY_ORIGINAL_BYTES, 0L)
-                val compressed = info.outputData.getLong(BaseMediaCompressWorker.KEY_COMPRESSED_BYTES, 0L)
+                val original =
+                    info.outputData.getLong(BaseMediaCompressWorker.KEY_ORIGINAL_BYTES, 0L)
+                val compressed =
+                    info.outputData.getLong(BaseMediaCompressWorker.KEY_COMPRESSED_BYTES, 0L)
                 val source = info.outputData.getString(BaseMediaCompressWorker.KEY_SOURCE)
                     ?: if (OptimizerSelection.kind == OptimizerKind.PHOTO) "photo" else "video"
                 if (completed > 0) {
-                    startActivity(Intent(this, FeatureResultActivity::class.java)
-                        .putExtra(FeatureResultActivity.EXTRA_SOURCE, source)
-                        .putExtra(FeatureResultActivity.EXTRA_COMPRESS, true)
-                        .putExtra(FeatureResultActivity.EXTRA_FREED_BYTES, (original - compressed).coerceAtLeast(0L))
-                        .putExtra(FeatureResultActivity.EXTRA_ORIGINAL_BYTES, original)
-                        .putExtra(FeatureResultActivity.EXTRA_COMPRESSED_BYTES, compressed))
+                    startActivity(
+                        Intent(this, FeatureResultActivity::class.java)
+                            .putExtra(FeatureResultActivity.EXTRA_SOURCE, source)
+                            .putExtra(FeatureResultActivity.EXTRA_COMPRESS, true)
+                            .putExtra(
+                                FeatureResultActivity.EXTRA_FREED_BYTES,
+                                (original - compressed).coerceAtLeast(0L)
+                            )
+                            .putExtra(FeatureResultActivity.EXTRA_ORIGINAL_BYTES, original)
+                            .putExtra(FeatureResultActivity.EXTRA_COMPRESSED_BYTES, compressed)
+                    )
                     finish()
                 } else {
                     b.btnCompress.isEnabled = true
@@ -212,5 +316,18 @@ class OptimizerPreviewActivity : BaseActivity<ActivityOptimizerPreviewBinding>(A
             }
             activeWorkId = request.id
         }
+    }
+
+    override fun onDestroy() {
+        estimateJob?.cancel()
+        MediaCompressor.clearEstimateCache()
+        super.onDestroy()
+    }
+
+    private class ThumbHolder(val b: ItemOptimizerPreviewThumbBinding) :
+        RecyclerView.ViewHolder(b.root)
+
+    companion object {
+        private const val PAYLOAD_SELECTED = "selected"
     }
 }

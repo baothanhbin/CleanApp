@@ -83,7 +83,7 @@
             android:gravity="center"
             android:text="@string/channel_preview_message"
             android:textAlignment="center"
-            android:textColor="#CC000E00" style="@style/body_large" android:contentDescription="@string/channel_preview_message" />
+            android:textColor="#CC0A050F" style="@style/body_large" android:contentDescription="@string/channel_preview_message" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

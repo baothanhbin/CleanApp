@@ -1,11 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.example.basekotlin.widget.GlassCard xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
-    android:layout_height="110dp" app:glassPreset="light_frost" app:cornerRadius="24dp"
-    android:orientation="vertical" android:gravity="center" android:padding="12dp">
-    <ImageView android:id="@+id/ivIcon" android:layout_width="32dp" android:layout_height="32dp" android:contentDescription="@null" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:gravity="center" android:textColor="#000E00" android:contentDescription="@null" />
-    <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvCount" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:textColor="#99000E00" android:contentDescription="@null" />
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    app:cornerRadius="24dp"
+    app:glassPreset="light_frost">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/tvTitle"
+            style="@style/tittle_small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:contentDescription="@null"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:gravity="center"
+            android:textColor="#0A050F" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/tvCount"
+            style="@style/label_small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:contentDescription="@null"
+            android:gravity="center"
+            android:textColor="#990A050F" />
+    </LinearLayout>
 </com.example.basekotlin.widget.GlassCard>

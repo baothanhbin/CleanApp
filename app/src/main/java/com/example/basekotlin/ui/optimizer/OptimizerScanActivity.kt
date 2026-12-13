@@ -46,7 +46,6 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
             duration = 1800; repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                b.AroundScan.sweep = angle
                 b.ivArt.updateScanMotion(angle)
             }; start()
         }
@@ -55,7 +54,7 @@ class OptimizerScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityF
             OptimizerScanResults.items = OptimizerScanner.scan(this@OptimizerScanActivity,
                 if (video) OptimizerKind.VIDEO else OptimizerKind.PHOTO)
             OptimizerScanResults.kind = if (video) OptimizerKind.VIDEO else OptimizerKind.PHOTO
-            delay((2000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
+            delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             b.AroundScan.finishScan()
             b.AroundScan.sweep = 360f

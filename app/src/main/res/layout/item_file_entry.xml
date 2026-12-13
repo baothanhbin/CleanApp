@@ -16,14 +16,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/select_all"
-            android:textColor="#19382A" android:contentDescription="@string/select_all" />
+            android:textColor="#0A050F" android:contentDescription="@string/select_all" />
         <ImageView
             android:id="@+id/ivGroupCheck"
             android:layout_width="26dp"
             android:layout_height="26dp"
             android:layout_marginStart="8dp"
             android:contentDescription="@string/select_all"
-            android:src="@drawable/ic_check_box_blank" />
+            android:src="@drawable/ic_opt_checkbox_blank" />
     </LinearLayout>
 
     <com.example.basekotlin.widget.GlassCard
@@ -69,14 +69,14 @@
             style="@style/body_large"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#19382A" android:contentDescription="@null" />
+            android:textColor="#0A050F" android:contentDescription="@null" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvSize"
             style="@style/body_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="#64766A" android:contentDescription="@null" />
+            android:textColor="#990A050F" android:contentDescription="@null" />
     </LinearLayout>
 
     <ImageView
@@ -84,7 +84,7 @@
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:contentDescription="@string/select_file"
-        android:src="@drawable/ic_check_box_blank" />
+        android:src="@drawable/ic_opt_checkbox_blank" />
     </LinearLayout>
 </com.example.basekotlin.widget.GlassCard>
 </LinearLayout>

@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
@@ -31,14 +30,20 @@ import java.util.Date
 import java.util.Locale
 
 class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(ActivitySimilarPhotosBinding::inflate) {
+
+    private sealed class GridRow {
+        data class Header(val label: String, val paths: Set<String>) : GridRow()
+        data class Photo(val file: StorageFile, val isBest: Boolean, val headerIndex: Int) : GridRow()
+    }
+
     private val b get() = binding
-    private var groups: List<List<StorageFile>> = emptyList()
-    private var labels: List<String> = emptyList()
+    private var rows: List<GridRow> = emptyList()
+    private var allPaths: Set<String> = emptySet()
+    private var totalPhotos = 0
     private var screenshotMode = false
     private val selected = mutableSetOf<String>()
     private var deleting = false
-    private lateinit var adapter: GroupAdapter
-    private val sharedPhotoPool = RecyclerView.RecycledViewPool()
+    private lateinit var adapter: FlatGridAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,53 +51,89 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         screenshotMode = intent.getStringExtra(FileScanActivity.EXTRA_MODE) == FileScanActivity.SCREENSHOT
         b.tvTitle.setText(if (screenshotMode) R.string.screenshots else R.string.similar_photos)
         b.ivBack.tap { finish() }
-        adapter = GroupAdapter()
-        b.rcvGroups.layoutManager = LinearLayoutManager(this)
+
+        adapter = FlatGridAdapter()
+        val gridLayoutManager = GridLayoutManager(this, 3).apply {
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int): Int {
+                    return if (rows.getOrNull(position) is GridRow.Header) 3 else 1
+                }
+            }
+        }
+        b.rcvGroups.layoutManager = gridLayoutManager
+        b.rcvGroups.itemAnimator = null
         b.rcvGroups.adapter = adapter
+
         b.btnSelectAll.tap {
-            val all = groups.flatten().map { it.path }.toSet()
-            if (selected.containsAll(all)) selected.clear() else selected.addAll(all)
-            adapter.notifyItemRangeChanged(0, groups.size, PAYLOAD_SELECTION)
+            if (allPaths.isEmpty()) return@tap
+            if (selected.containsAll(allPaths)) selected.clear() else selected.addAll(allPaths)
+            adapter.notifyItemRangeChanged(0, rows.size, PAYLOAD_SELECTION)
             renderSelection()
         }
         b.btnDelete.tap { confirmDelete() }
 
         lifecycleScope.launch {
-            val (loadedGroups, loadedLabels) = withContext(Dispatchers.Default) {
+            val (builtRows, paths, count) = withContext(Dispatchers.Default) {
+                val built = ArrayList<GridRow>()
+                val pathSet = HashSet<String>()
+                var photoCount = 0
                 if (screenshotMode) {
                     val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                     val byDate = ImageScanResults.screenshots.groupBy { formatter.format(Date(it.modified)) }
-                    byDate.values.toList() to byDate.keys.toList()
+                    byDate.forEach { (date, group) ->
+                        if (group.isEmpty()) return@forEach
+                        val headerIndex = built.size
+                        val groupPaths = group.map { it.path }.toSet()
+                        pathSet.addAll(groupPaths)
+                        built.add(GridRow.Header(getString(R.string.select_all_group, date), groupPaths))
+                        group.forEach { file ->
+                            built.add(GridRow.Photo(file, isBest = false, headerIndex = headerIndex))
+                        }
+                        photoCount += group.size
+                    }
                 } else {
-                    val sim = ImageScanResults.similarGroups
-                    sim to sim.indices.map { getString(R.string.select_all_photos, sim[it].size) }
+                    ImageScanResults.similarGroups.forEach { group ->
+                        if (group.isEmpty()) return@forEach
+                        val headerIndex = built.size
+                        val groupPaths = group.map { it.path }.toSet()
+                        pathSet.addAll(groupPaths)
+                        built.add(GridRow.Header(getString(R.string.select_all_photos, group.size), groupPaths))
+                        group.forEachIndexed { idx, file ->
+                            built.add(GridRow.Photo(file, isBest = idx == 0, headerIndex = headerIndex))
+                        }
+                        photoCount += group.size
+                    }
                 }
+                Triple(built, pathSet, photoCount)
             }
-            groups = loadedGroups
-            labels = loadedLabels
+            rows = builtRows
+            allPaths = paths
+            totalPhotos = count
             adapter.notifyDataSetChanged()
             renderSelection()
         }
     }
 
     private fun renderSelection() {
-        val count = groups.sumOf { it.size }
-        b.tvSelectAll.text = getString(R.string.select_all_count, count)
-        b.tvFound.text = getString(R.string.found_photos, count)
+        b.tvSelectAll.text = getString(R.string.select_all_count, totalPhotos)
+        b.tvFound.text = getString(R.string.found_photos, totalPhotos)
         b.ivSelectAll.setImageResource(
-            if (count > 0 && selected.size == count) R.drawable.ic_check_box_checked
-            else R.drawable.ic_check_box_blank
+            if (totalPhotos > 0 && selected.size == totalPhotos) R.drawable.ic_opt_checkbox_checked
+            else R.drawable.ic_opt_checkbox_blank
         )
         b.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
         b.btnDelete.alpha = if (b.btnDelete.isEnabled) 1f else .5f
         b.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
-            else getString(R.string.delete_count, selected.size)
+        else getString(R.string.delete_count, selected.size)
     }
 
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(this, getString(R.string.delete_confirmation),
-            getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
+        DeleteDialog(
+            this,
+            getString(R.string.delete_confirmation),
+            getString(R.string.delete_confirmation_message)
+        ) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
@@ -127,125 +168,110 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
                 ImageScanResults.similar = emptyList()
                 ImageScanResults.similarGroups = emptyList()
             }
-            startActivity(Intent(this@SimilarPhotosActivity, FeatureDeletedActivity::class.java)
-                .putExtra(FeatureResultActivity.EXTRA_SOURCE, if (screenshotMode) FileScanActivity.SCREENSHOT else FileScanActivity.SIMILAR)
-                .putExtra(FeatureResultActivity.EXTRA_FREED_BYTES, deleted.sumOf { it.second }))
+            startActivity(
+                Intent(this@SimilarPhotosActivity, FeatureDeletedActivity::class.java)
+                    .putExtra(
+                        FeatureResultActivity.EXTRA_SOURCE,
+                        if (screenshotMode) FileScanActivity.SCREENSHOT else FileScanActivity.SIMILAR
+                    )
+                    .putExtra(FeatureResultActivity.EXTRA_FREED_BYTES, deleted.sumOf { it.second })
+            )
             finish()
         }
     }
 
-    private inner class GroupAdapter : RecyclerView.Adapter<GroupAdapter.Holder>() {
-        inner class Holder(val b: ItemSimilarGroupBinding) : RecyclerView.ViewHolder(b.root) {
-            val photoAdapter = PhotoAdapter()
+    private inner class FlatGridAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-            init {
-                b.rcvPhotos.layoutManager = GridLayoutManager(this@SimilarPhotosActivity, 3)
-                b.rcvPhotos.setRecycledViewPool(sharedPhotoPool)
-                b.rcvPhotos.itemAnimator = null
-                b.rcvPhotos.adapter = photoAdapter
-            }
+        inner class HeaderHolder(val b: ItemSimilarGroupBinding) : RecyclerView.ViewHolder(b.root)
+        inner class PhotoHolder(val b: ItemSimilarPhotoBinding) : RecyclerView.ViewHolder(b.root)
+
+        override fun getItemViewType(position: Int): Int {
+            return if (rows[position] is GridRow.Header) TYPE_HEADER else TYPE_PHOTO
         }
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-            ItemSimilarGroupBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        )
-
-        override fun getItemCount() = groups.size
-
-        override fun onBindViewHolder(holder: Holder, position: Int, payloads: MutableList<Any>) {
-            if (payloads.isEmpty()) {
-                onBindViewHolder(holder, position)
-                return
-            }
-            val group = groups[position]
-            holder.b.ivSelectGroup.setImageResource(
-                if (group.all { it.path in selected }) R.drawable.ic_check_box_checked
-                else R.drawable.ic_check_box_blank
-            )
-            if (PAYLOAD_SELECTION in payloads) {
-                holder.photoAdapter.notifyItemRangeChanged(0, group.size, PAYLOAD_SELECTION)
-            }
-        }
-
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            val group = groups[position]
-            holder.b.tvGroup.text = if (screenshotMode) {
-                getString(R.string.select_all_group, labels[position])
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            val inflater = LayoutInflater.from(parent.context)
+            return if (viewType == TYPE_HEADER) {
+                HeaderHolder(ItemSimilarGroupBinding.inflate(inflater, parent, false))
             } else {
-                labels[position]
+                PhotoHolder(ItemSimilarPhotoBinding.inflate(inflater, parent, false))
             }
-            holder.b.ivSelectGroup.setImageResource(
-                if (group.all { it.path in selected }) R.drawable.ic_check_box_checked
-                else R.drawable.ic_check_box_blank
-            )
-            holder.b.btnSelectGroup.tap {
-                val pos = holder.bindingAdapterPosition
-                if (pos == RecyclerView.NO_POSITION) return@tap
-                val currentGroup = groups[pos]
-                if (currentGroup.all { it.path in selected }) {
-                    selected.removeAll(currentGroup.map { it.path }.toSet())
-                } else {
-                    selected.addAll(currentGroup.map { it.path })
-                }
-                notifyItemChanged(pos, PAYLOAD_SELECTION)
-                renderSelection()
-            }
-            holder.photoAdapter.bindGroup(group, position)
-        }
-    }
-
-    private inner class PhotoAdapter : RecyclerView.Adapter<PhotoAdapter.Holder>() {
-        private var group: List<StorageFile> = emptyList()
-        private var groupIndex: Int = 0
-
-        fun bindGroup(newGroup: List<StorageFile>, newGroupIndex: Int) {
-            group = newGroup
-            groupIndex = newGroupIndex
-            notifyDataSetChanged()
         }
 
-        inner class Holder(val b: ItemSimilarPhotoBinding) : RecyclerView.ViewHolder(b.root)
+        override fun getItemCount() = rows.size
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-            ItemSimilarPhotoBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        )
-
-        override fun getItemCount() = group.size
-
-        override fun onBindViewHolder(holder: Holder, position: Int, payloads: MutableList<Any>) {
+        override fun onBindViewHolder(
+            holder: RecyclerView.ViewHolder,
+            position: Int,
+            payloads: MutableList<Any>
+        ) {
             if (payloads.isEmpty()) {
                 onBindViewHolder(holder, position)
                 return
             }
-            val file = group[position]
-            holder.b.ivCheck.setImageResource(
-                if (file.path in selected) R.drawable.ic_check_box_checked
-                else R.drawable.ic_check_box_blank
+            when (val row = rows[position]) {
+                is GridRow.Header -> bindHeaderCheck(holder as HeaderHolder, row)
+                is GridRow.Photo -> bindPhotoCheck(holder as PhotoHolder, row)
+            }
+        }
+
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            when (val row = rows[position]) {
+                is GridRow.Header -> {
+                    val h = holder as HeaderHolder
+                    h.b.tvGroup.text = row.label
+                    bindHeaderCheck(h, row)
+                    h.b.btnSelectGroup.tap {
+                        val pos = h.bindingAdapterPosition
+                        if (pos == RecyclerView.NO_POSITION) return@tap
+                        val currentHeader = rows.getOrNull(pos) as? GridRow.Header ?: return@tap
+                        if (selected.containsAll(currentHeader.paths)) {
+                            selected.removeAll(currentHeader.paths)
+                        } else {
+                            selected.addAll(currentHeader.paths)
+                        }
+                        notifyItemRangeChanged(pos, currentHeader.paths.size + 1, PAYLOAD_SELECTION)
+                        renderSelection()
+                    }
+                }
+
+                is GridRow.Photo -> {
+                    val p = holder as PhotoHolder
+                    Glide.with(p.b.ivPhoto).load(row.file.file).centerCrop().into(p.b.ivPhoto)
+                    p.b.tvBadge.visibility = if (row.isBest) View.VISIBLE else View.GONE
+                    bindPhotoCheck(p, row)
+                    p.b.root.tap {
+                        val pos = p.bindingAdapterPosition
+                        if (pos == RecyclerView.NO_POSITION) return@tap
+                        val currentRow = rows.getOrNull(pos) as? GridRow.Photo ?: return@tap
+                        val path = currentRow.file.path
+                        if (!selected.add(path)) selected.remove(path)
+                        notifyItemChanged(pos, PAYLOAD_SELECTION)
+                        notifyItemChanged(currentRow.headerIndex, PAYLOAD_SELECTION)
+                        renderSelection()
+                    }
+                }
+            }
+        }
+
+        private fun bindHeaderCheck(holder: HeaderHolder, header: GridRow.Header) {
+            holder.b.ivSelectGroup.setImageResource(
+                if (header.paths.isNotEmpty() && selected.containsAll(header.paths)) R.drawable.ic_opt_checkbox_checked
+                else R.drawable.ic_opt_checkbox_blank
             )
         }
 
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            val file = group[position]
-            Glide.with(holder.b.ivPhoto).load(file.file).centerCrop().into(holder.b.ivPhoto)
-            holder.b.tvBadge.visibility = if (!screenshotMode && position == 0) View.VISIBLE else View.GONE
+        private fun bindPhotoCheck(holder: PhotoHolder, photo: GridRow.Photo) {
             holder.b.ivCheck.setImageResource(
-                if (file.path in selected) R.drawable.ic_check_box_checked
-                else R.drawable.ic_check_box_blank
+                if (photo.file.path in selected) R.drawable.ic_opt_checkbox_checked
+                else R.drawable.ic_opt_checkbox_blank
             )
-            holder.b.root.tap {
-                val pos = holder.bindingAdapterPosition
-                if (pos == RecyclerView.NO_POSITION) return@tap
-                val clicked = group[pos]
-                if (!selected.add(clicked.path)) selected.remove(clicked.path)
-                notifyItemChanged(pos, PAYLOAD_SELECTION)
-                adapter.notifyItemChanged(groupIndex, PAYLOAD_HEADER_ONLY)
-                renderSelection()
-            }
         }
     }
 
     companion object {
         private const val PAYLOAD_SELECTION = "selection"
-        private const val PAYLOAD_HEADER_ONLY = "header_only"
+        private const val TYPE_HEADER = 0
+        private const val TYPE_PHOTO = 1
     }
 }

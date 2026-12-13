@@ -2,11 +2,11 @@
 <com.example.basekotlin.widget.GlassCard xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
     android:layout_height="wrap_content" android:layout_marginTop="7.20dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="horizontal" android:gravity="center_vertical" android:padding="10.80dp">
-    <ImageView android:id="@+id/ivIcon" android:layout_width="20.40dp"
-        android:layout_height="20.40dp" android:contentDescription="@null" />
+    android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp" android:paddingVertical="8dp">
+    <ImageView android:id="@+id/ivIcon" android:layout_width="24dp"
+        android:layout_height="24dp" android:contentDescription="@null" />
     <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_small" android:id="@+id/tvTitle" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginStart="7.20dp"
-        android:textColor="#000E00" android:contentDescription="@null" />
+        android:layout_height="wrap_content" android:layout_marginStart="12dp"
+        android:textColor="#0A050F" android:contentDescription="@null" />
 </LinearLayout>
 </com.example.basekotlin.widget.GlassCard>

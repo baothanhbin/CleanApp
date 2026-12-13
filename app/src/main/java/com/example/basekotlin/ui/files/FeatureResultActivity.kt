@@ -33,7 +33,7 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
         val source = intent.getStringExtra(EXTRA_SOURCE).orEmpty()
         val suggestions = when (source) {
             FileScanActivity.SIMILAR -> listOf(Suggestion.LARGE, Suggestion.SCREENSHOTS, Suggestion.DUPLICATE)
-            FileScanActivity.DUPLICATE -> listOf(Suggestion.SIMILAR, Suggestion.DUPLICATE, Suggestion.SCREENSHOTS)
+            FileScanActivity.DUPLICATE -> listOf(Suggestion.SIMILAR, Suggestion.LARGE, Suggestion.SCREENSHOTS)
             FileScanActivity.SCREENSHOT -> listOf(Suggestion.DUPLICATE, Suggestion.PHOTO, Suggestion.LARGE)
             "photo" -> listOf(Suggestion.LARGE, Suggestion.VIDEO, Suggestion.DUPLICATE)
             "video" -> listOf(Suggestion.LARGE, Suggestion.PHOTO, Suggestion.DUPLICATE)
@@ -73,6 +73,7 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
                     else -> FileScanActivity.LARGE
                 }))
         }
+        finish()
     }
     override fun onResume() {
         super.onResume()

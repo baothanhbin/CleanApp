@@ -8,12 +8,11 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.RandomAccessFile
 import java.security.MessageDigest
+import java.util.concurrent.atomic.AtomicInteger
 
 data class StorageFile(val path: String, val sizeBytes: Long, val modified: Long) {
     val file: File get() = File(path)
@@ -45,12 +44,22 @@ object StorageFiles {
             .values
             .filter { it.size > 1 }
 
-        val semaphore = Semaphore(DevicePerformance.fileHashConcurrency())
+        if (sameSizeGroups.isEmpty()) {
+            FileScanResults.duplicates = emptyList()
+            return@withContext emptyList()
+        }
+
+        val workerCount = minOf(DevicePerformance.fileHashConcurrency(), sameSizeGroups.size)
+        val nextIndex = AtomicInteger(0)
         val result = coroutineScope {
-            sameSizeGroups.map { sameSize ->
+            List(workerCount) {
                 async(Dispatchers.IO) {
-                    semaphore.withPermit {
+                    val matched = mutableListOf<List<StorageFile>>()
+                    while (true) {
                         currentCoroutineContext().ensureActive()
+                        val idx = nextIndex.getAndIncrement()
+                        if (idx >= sameSizeGroups.size) break
+                        val sameSize = sameSizeGroups[idx]
                         // Stage 1: fast partial hash (head 4KB + tail 4KB) to eliminate non-duplicates immediately
                         val byPartial = sameSize
                             .groupBy { partialHash(it.file, it.sizeBytes) }
@@ -59,7 +68,6 @@ object StorageFiles {
                             .filter { it.size > 1 }
 
                         // Stage 2: full SHA-256 only for files matching both size and partial hash
-                        val matched = mutableListOf<List<StorageFile>>()
                         for (candidates in byPartial) {
                             currentCoroutineContext().ensureActive()
                             val firstSize = candidates.first().sizeBytes
@@ -75,8 +83,8 @@ object StorageFiles {
                                     .forEach(matched::add)
                             }
                         }
-                        matched
                     }
+                    matched
                 }
             }.awaitAll().flatten()
         }

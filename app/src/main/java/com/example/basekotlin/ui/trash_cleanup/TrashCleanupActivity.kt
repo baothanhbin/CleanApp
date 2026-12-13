@@ -1,26 +1,26 @@
 package com.example.basekotlin.ui.trash_cleanup
 
-import android.os.Bundle
 import android.content.Intent
 import android.graphics.Color
+import android.os.Bundle
 import android.text.format.Formatter
 import android.util.TypedValue
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import com.example.basekotlin.base.BaseActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
+import com.example.basekotlin.base.BaseActivity
+import com.example.basekotlin.base.tap
 import com.example.basekotlin.data.junk.JunkRepository
 import com.example.basekotlin.data.junk.JunkResult
 import com.example.basekotlin.data.junk.JunkScanner
 import com.example.basekotlin.data.junk.JunkType
 import com.example.basekotlin.databinding.ActivityTrashCleanupBinding
-import kotlinx.coroutines.launch
-import com.example.basekotlin.base.tap
 import com.example.basekotlin.ui.main.cleanup.CleanupFinishedActivity
+import kotlinx.coroutines.launch
 
 class TrashCleanupActivity :
     BaseActivity<ActivityTrashCleanupBinding>(ActivityTrashCleanupBinding::inflate) {
@@ -41,9 +41,13 @@ class TrashCleanupActivity :
         binding.btnCleanUp.tap { clean() }
         binding.AroundScan.rotatingBorder = true
         binding.AroundScan.sweep = 0f
-        binding.AroundScan.startScan()
         val cached = JunkRepository.lastResult
-        if (cached != null) showResult(cached) else scan()
+        if (cached != null && JunkRepository.isFresh()) {
+            showResult(cached)
+        } else {
+            binding.AroundScan.startScan()
+            scan()
+        }
     }
 
     private fun scan() {
@@ -140,4 +144,8 @@ class TrashCleanupActivity :
         }
     }
 
+    override fun onDestroy() {
+        binding.AroundScan.stopScan()
+        super.onDestroy()
+    }
 }

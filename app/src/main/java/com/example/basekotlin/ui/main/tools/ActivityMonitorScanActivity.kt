@@ -14,8 +14,10 @@ import com.example.basekotlin.ui.scan.updateScanMotion
 import com.example.basekotlin.ui.scan.installScanBack
 import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.example.basekotlin.base.tap
 
@@ -37,7 +39,7 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(b.ivArt)
+        Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone_orange.png").into(b.ivArt)
         b.tvTitle.text = getString(com.example.basekotlin.R.string.code_activity_monitor)
         b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning_activity)
         installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
@@ -53,13 +55,12 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
             duration = 1800; repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                b.AroundScan.sweep = angle
                 b.ivArt.updateScanMotion(angle)
             }; start()
         }
         lifecycleScope.launch {
             val startedAt = SystemClock.elapsedRealtime()
-            ActivityMonitorResults.apps = withContext(Dispatchers.Default) {
+            ActivityMonitorResults.apps = withContext(Dispatchers.IO) {
                 val manager = getSystemService(UsageStatsManager::class.java)
                 val now = System.currentTimeMillis()
                 val events = manager.queryEvents(now - 86_400_000L, now)
@@ -70,7 +71,9 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
                 val launcher = packageManager.queryIntentActivities(
                     Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0
                 ).map { it.activityInfo.packageName }.toSet()
+                var eventIndex = 0
                 while (events.hasNextEvent()) {
+                    if (eventIndex++ and 0xFF == 0) currentCoroutineContext().ensureActive()
                     events.getNextEvent(event)
                     if (event.packageName != packageName && event.packageName in launcher) {
                         val tally = tallies.getOrPut(event.packageName) { Tally() }
@@ -99,7 +102,7 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
                     }.getOrNull()
                 }
             }
-            delay((4200L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
+            delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             b.AroundScan.finishScan()
             b.layoutScanning.visibility = View.GONE

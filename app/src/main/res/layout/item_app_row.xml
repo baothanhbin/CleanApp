@@ -23,23 +23,24 @@
         android:orientation="vertical">
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvName"
-            style="@style/body_large"
+            style="@style/tittle_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#19382A" android:contentDescription="@null" />
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textColor="#0A050F" android:contentDescription="@null" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvDetails"
             style="@style/body_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="#64766A" android:contentDescription="@null" />
+            android:textColor="#990A050F" android:contentDescription="@null" />
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvLastUsed"
             style="@style/body_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#64766A"
+            android:textColor="#990A050F"
             android:visibility="gone" android:contentDescription="@null" />
     </LinearLayout>
     <ImageView

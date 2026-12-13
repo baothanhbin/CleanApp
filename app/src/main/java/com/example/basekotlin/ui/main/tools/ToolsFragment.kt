@@ -2,12 +2,17 @@ package com.example.basekotlin.ui.main.tools
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.databinding.FragmentToolsBinding
@@ -27,10 +32,31 @@ class ToolsFragment : BaseFragment<FragmentToolsBinding>() {
         FragmentToolsBinding.inflate(requireNotNull(inflater), container, false)
 
     override fun initView() {
-        Glide.with(this).load("file:///android_asset/ui/tools/img_tower.webp").into(binding.ivTower)
-        Glide.with(this).load("file:///android_asset/ui/tools/img_tower.webp").into(binding.ivBackdropTower)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBackdropBg)
-        Glide.with(this).load("file:///android_asset/ui/tools/img_phone.webp").into(binding.ivPhone)
+        val refreshTilesListener = object : RequestListener<Drawable> {
+            override fun onLoadFailed(
+                e: GlideException?, model: Any?, target: Target<Drawable>, isFirstResource: Boolean
+            ) = false
+
+            override fun onResourceReady(
+                resource: Drawable, model: Any, target: Target<Drawable>?, dataSource: DataSource, isFirstResource: Boolean
+            ): Boolean {
+                binding.tileSpeed.root.post {
+                    if (view != null) {
+                        binding.tileSpeed.root.refreshBackdrop()
+                        binding.tileWifiSecurity.root.refreshBackdrop()
+                    }
+                }
+                return false
+            }
+        }
+        binding.tileSpeed.root.setBackdropSource(binding.layoutTileBackdrop)
+        binding.tileWifiSecurity.root.setBackdropSource(binding.layoutTileBackdrop)
+        Glide.with(this).load("file:///android_asset/ui/tools/img_tower_orange.png").into(binding.ivTower)
+        Glide.with(this).load("file:///android_asset/ui/tools/img_tower_orange.png")
+            .listener(refreshTilesListener).into(binding.ivBackdropTower)
+        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp")
+            .listener(refreshTilesListener).into(binding.ivBackdropBg)
+        Glide.with(this).load("file:///android_asset/ui/tools/img_phone_orange.png").into(binding.ivPhone)
         setTile(binding.tileSpeed, R.drawable.ic_tools_speed, R.string.network_speed, R.string.network_speed_desc)
         setTile(binding.tileWifiSecurity, R.drawable.ic_tools_wifi_lock, R.string.wifi_security, R.string.wifi_security_desc)
         setRow(binding.rowWifi, R.drawable.ic_tools_area_chart, R.string.home_wifi, R.string.wifi_settings_desc)

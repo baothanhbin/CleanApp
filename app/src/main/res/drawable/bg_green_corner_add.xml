@@ -3,7 +3,7 @@
     android:shape="rectangle">
 
     <!-- Màu nền xanh lục -->
-    <solid android:color="@color/chill_green_40" />
+    <solid android:color="@color/orange_normal" />
 
     <!-- Bo tròn hoàn toàn (dạng viên thuốc) -->
     <corners android:radius="18dp" />

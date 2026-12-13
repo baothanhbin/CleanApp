@@ -28,7 +28,7 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(R.string.home_rarely_used)
-        Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone.webp").into(binding.ivArt)
+        Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone_orange.png").into(binding.ivArt)
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.setText(R.string.view_apps)
         binding.btnViewFiles.isEnabled = false
@@ -43,7 +43,6 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                binding.AroundScan.sweep = angle
                 binding.ivArt.updateScanMotion(angle)
             }
             start()
@@ -51,7 +50,7 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         lifecycleScope.launch {
             val startedAt = SystemClock.elapsedRealtime()
             RarelyUsedResults.apps = RarelyUsedAppScanner.scan(this@RarelyUsedScanActivity)
-            delay((4500L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
+            delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             binding.AroundScan.finishScan()
             binding.AroundScan.sweep = 360f

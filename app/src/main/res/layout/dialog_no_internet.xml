@@ -8,10 +8,13 @@
     android:padding="16dp">
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
-        style="@style/tittle_large"
+        style="@style/header_small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/clash_display_semibold"
         android:gravity="center"
+        android:textColor="#0A050F"
+        android:textSize="24sp"
         android:text="@string/no_internet_connection" android:contentDescription="@string/no_internet_connection" />
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -21,6 +24,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
+        android:textColor="#CC0A050F"
         android:text="@string/please_check_your_internet_connection_and_try_again" android:contentDescription="@string/please_check_your_internet_connection_and_try_again" />
 
     <LinearLayout
@@ -36,9 +40,11 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_button_outline"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:paddingHorizontal="10dp"
-            android:paddingVertical="10dp"
+            android:paddingVertical="12dp"
+            android:textColor="#0A050F"
             android:text="@string/cancel" android:contentDescription="@string/cancel" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -49,9 +55,11 @@
             android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:background="@drawable/bg_button_primary"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:paddingHorizontal="10dp"
-            android:paddingVertical="10dp"
+            android:paddingVertical="12dp"
+            android:textColor="#FFFFFF"
             android:text="@string/settings" android:contentDescription="@string/settings" />
     </LinearLayout>
 </LinearLayout>

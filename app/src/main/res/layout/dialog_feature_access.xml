@@ -7,11 +7,15 @@
     android:padding="16dp">
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
-        style="@style/tittle_large"
+        style="@style/header_small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/clash_display_semibold"
         android:gravity="center"
-        android:text="@string/permission" android:contentDescription="@string/permission" />
+        android:text="@string/permission"
+        android:textColor="#0A050F"
+        android:textSize="24sp"
+        android:contentDescription="@string/permission" />
 
     <com.example.basekotlin.widget.GlassCard
         android:id="@+id/permissionRow"
@@ -51,5 +55,7 @@
         android:gravity="center"
         android:paddingHorizontal="10dp"
         android:paddingVertical="10dp"
+        android:textColor="#0A050F"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
         android:text="@string/cancel" android:contentDescription="@string/cancel" />
 </LinearLayout>

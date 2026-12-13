@@ -23,6 +23,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -42,7 +43,7 @@
             android:layout_marginStart="16dp"
             android:contentDescription="@string/trash_cleanup"
             android:text="@string/trash_cleanup"
-            android:textColor="#000E00"
+            android:textColor="#0A050F"
             android:textSize="22sp" />
     </LinearLayout>
 
@@ -93,8 +94,8 @@
                             android:fontFamily="@font/plus_jakarta_sans_bold"
                             android:includeFontPadding="false"
                             android:text="0"
-                            android:textColor="#000E00"
-                            android:textSize="50sp" />
+                            android:textColor="#0A050F"
+                            android:textSize="57sp" />
 
                         <com.example.basekotlin.view.AlwaysMarqueeTextView
                             android:id="@+id/tvJunkUnit"
@@ -104,7 +105,7 @@
                             android:fontFamily="@font/plus_jakarta_sans_semibold"
                             android:includeFontPadding="false"
                             android:text="B"
-                            android:textColor="#000E00"
+                            android:textColor="#0A050F"
                             android:textSize="20sp" />
                     </LinearLayout>
 
@@ -122,9 +123,11 @@
             <LinearLayout
                 android:id="@+id/categoryList"
                 android:layout_width="match_parent"
-                android:layout_height="230dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="wrap_content"
+                android:minHeight="240dp"
+                android:layout_marginTop="24dp"
                 android:background="@drawable/iv_trash_cleanup_center"
+                android:gravity="center_vertical"
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="8dp">
@@ -143,7 +146,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/junk_temp_files"
-                        android:textColor="#19382A"
+                        android:textColor="#0A050F"
                         android:textSize="16sp" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -154,7 +157,7 @@
                         android:layout_marginStart="12dp"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
                         android:text="0 B"
-                        android:textColor="@color/black" />
+                        android:textColor="#0A050F" />
 
                     <ImageView
                         android:id="@+id/checkTemp"
@@ -179,7 +182,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/junk_ad_files"
-                        android:textColor="#19382A"
+                        android:textColor="#0A050F"
                         android:textSize="16sp" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -190,7 +193,7 @@
                         android:layout_marginStart="12dp"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
                         android:text="0 B"
-                        android:textColor="@color/black" />
+                        android:textColor="#0A050F" />
 
                     <ImageView
                         android:id="@+id/checkAd"
@@ -215,7 +218,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/junk_packages"
-                        android:textColor="#19382A"
+                        android:textColor="#0A050F"
                         android:textSize="16sp" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -226,7 +229,7 @@
                         android:layout_marginStart="12dp"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
                         android:text="0 B"
-                        android:textColor="@color/black" />
+                        android:textColor="#0A050F" />
 
                     <ImageView
                         android:id="@+id/checkPackages"
@@ -251,7 +254,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/junk_empty_folders"
-                        android:textColor="#19382A"
+                        android:textColor="#0A050F"
                         android:textSize="16sp" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -262,7 +265,7 @@
                         android:layout_marginStart="12dp"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
                         android:text="0 B"
-                        android:textColor="@color/black" />
+                        android:textColor="#0A050F" />
 
                     <ImageView
                         android:id="@+id/checkEmptyFolders"
@@ -287,7 +290,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/junk_other_files"
-                        android:textColor="#19382A"
+                        android:textColor="#0A050F"
                         android:textSize="16sp" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -298,7 +301,7 @@
                         android:layout_marginStart="12dp"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
                         android:text="0 B"
-                        android:textColor="@color/black" />
+                        android:textColor="#0A050F" />
 
                     <ImageView
                         android:id="@+id/checkOther"

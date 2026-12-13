@@ -80,7 +80,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun onResume() {
         super.onResume()
-        if (view != null) {
+        if (view != null && !isHidden) {
             renderStorage()
             permissionGate.refresh()
             if (StorageAccess.hasAccess(requireContext())) scanJunk() else {

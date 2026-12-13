@@ -9,8 +9,8 @@
 
     <ImageView
         android:id="@+id/ivIcon"
-        android:layout_width="20.40dp"
-        android:layout_height="20.40dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:contentDescription="@null" />
 
     <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -20,7 +20,7 @@
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:textColor="#0A050F" />
 
     <TextView
@@ -28,9 +28,9 @@
         style="@style/label_small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3.60dp"
+        android:layout_marginTop="4dp"
         android:text="@string/home_find_large"
-        android:textColor="#99000E00" android:contentDescription="@string/home_find_large" />
+        android:textColor="#990A050F" android:contentDescription="@string/home_find_large" />
 </LinearLayout>
     </com.example.basekotlin.widget.GlassCard>
 </FrameLayout>

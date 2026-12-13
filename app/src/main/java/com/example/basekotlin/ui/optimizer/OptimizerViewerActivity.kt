@@ -15,8 +15,10 @@ import com.example.basekotlin.base.tap
 class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(ActivityOptimizerViewerBinding::inflate) {
 
     private val handler = Handler(Looper.getMainLooper())
+    private var isVideo = false
     private val updateProgress = object : Runnable {
         override fun run() {
+            if (!binding.videoView.isPlaying) return
             if (binding.videoView.duration > 0) {
                 binding.seekVideo.progress = binding.videoView.currentPosition * 1000 / binding.videoView.duration
             }
@@ -30,7 +32,8 @@ class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(Act
             it.path == intent.getStringExtra(OptimizerInfoActivity.EXTRA_PATH)
         } ?: return finish()
         binding.btnBack.tap { finish() }
-        if (OptimizerScanResults.kind == OptimizerKind.VIDEO) {
+        isVideo = OptimizerScanResults.kind == OptimizerKind.VIDEO
+        if (isVideo) {
             binding.ivPhoto.visibility = View.GONE
             binding.videoView.visibility = View.VISIBLE
             binding.layoutControls.visibility = View.VISIBLE
@@ -38,11 +41,28 @@ class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(Act
             binding.videoView.setOnPreparedListener {
                 binding.videoView.start()
                 renderPlayIcon()
+                handler.removeCallbacks(updateProgress)
                 handler.post(updateProgress)
             }
-            binding.videoView.setOnCompletionListener { renderPlayIcon() }
+            binding.videoView.setOnCompletionListener {
+                handler.removeCallbacks(updateProgress)
+                binding.seekVideo.progress = 1000
+                renderPlayIcon()
+            }
+            binding.videoView.setOnErrorListener { _, _, _ ->
+                handler.removeCallbacks(updateProgress)
+                renderPlayIcon()
+                true
+            }
             binding.btnPlay.tap {
-                if (binding.videoView.isPlaying) binding.videoView.pause() else binding.videoView.start()
+                if (binding.videoView.isPlaying) {
+                    binding.videoView.pause()
+                    handler.removeCallbacks(updateProgress)
+                } else {
+                    binding.videoView.start()
+                    handler.removeCallbacks(updateProgress)
+                    handler.post(updateProgress)
+                }
                 renderPlayIcon()
             }
             binding.seekVideo.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -59,6 +79,15 @@ class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(Act
 
     private fun renderPlayIcon() {
         binding.ivPlay.setImageResource(if (binding.videoView.isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow)
+    }
+
+    override fun onPause() {
+        handler.removeCallbacks(updateProgress)
+        if (isVideo && binding.videoView.isPlaying) {
+            binding.videoView.pause()
+            renderPlayIcon()
+        }
+        super.onPause()
     }
 
     override fun onDestroy() {

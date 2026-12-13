@@ -1,21 +1,263 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F7F8EF">
-    <ImageView android:id="@+id/ivBg" android:layout_width="0dp" android:layout_height="0dp" android:scaleType="centerCrop" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
-    <LinearLayout android:id="@+id/header" android:layout_width="0dp" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingHorizontal="16dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><ImageView android:id="@+id/iv_back" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="@string/ui_back"  android:src="@drawable/iv_back" android:scaleType="centerInside" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_network_speed" android:textColor="#19382A" android:contentDescription="@string/ui_network_speed" /></LinearLayout>
-    <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp" android:scrollbars="none" app:layout_constraintTop_toBottomOf="@id/header" app:layout_constraintBottom_toTopOf="@id/layoutBottom" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-        <FrameLayout android:id="@+id/gauge" android:layout_width="280dp" android:layout_height="280dp" android:layout_gravity="center"><ImageView android:layout_width="match_parent" android:layout_height="240dp" android:src="@drawable/ic_gauge_arc_track"/><ImageView android:id="@+id/ivNeedle" android:layout_width="14dp" android:layout_height="140dp" android:layout_gravity="top|center_horizontal" android:layout_marginTop="10dp" android:src="@drawable/ic_gauge_needle"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:gravity="center" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/header_small" android:id="@+id/tvSpeed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_0_0" android:textColor="#19382A" android:contentDescription="@string/ui_0_0" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_large" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_mbps" android:textColor="#65756A" android:contentDescription="@string/ui_mbps" /></LinearLayout></FrameLayout>
-        <com.example.basekotlin.widget.GlassCard android:id="@+id/cardSteps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp"><include android:id="@+id/rowPreparing" layout="@layout/item_wifi_check_row"/><include android:id="@+id/rowDownload" layout="@layout/item_wifi_check_row"/><include android:id="@+id/rowResult" layout="@layout/item_wifi_check_row"/></LinearLayout>
-</com.example.basekotlin.widget.GlassCard>
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvStep" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:textColor="#19382A" android:contentDescription="@null" />
-        <LinearLayout android:id="@+id/layoutResults" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal" android:visibility="gone"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical"><com.example.basekotlin.widget.GlassCard android:layout_width="match_parent" android:layout_height="wrap_content" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"><include android:id="@+id/valueDownload" layout="@layout/view_speed_value"/></LinearLayout>
-</com.example.basekotlin.widget.GlassCard><com.example.basekotlin.widget.GlassCard android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"><include android:id="@+id/valuePing" layout="@layout/view_speed_value"/></LinearLayout>
-</com.example.basekotlin.widget.GlassCard></LinearLayout><com.example.basekotlin.widget.GlassCard android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="10dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center"><include android:id="@+id/valueUpload" layout="@layout/view_speed_value"/></LinearLayout>
-</com.example.basekotlin.widget.GlassCard></LinearLayout>
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvDownload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:contentDescription="@null" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvPing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:contentDescription="@null" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvUpload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:contentDescription="@null" />
-    </LinearLayout></androidx.core.widget.NestedScrollView>
-    <FrameLayout android:id="@+id/layoutBottom" android:layout_width="0dp" android:layout_height="wrap_content" android:padding="16dp" android:background="@drawable/bg_nav_fade" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="10dp" style="@style/tittle_medium" android:id="@+id/btnRetry" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="14dp" android:text="@string/ui_retry" android:textColor="#FFFFFF" android:background="@drawable/bg_button_primary" android:contentDescription="@string/ui_retry" /></FrameLayout>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <ImageView
+        android:id="@+id/ivBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ui_back"
+            android:scaleType="centerInside"
+            android:src="@drawable/iv_back" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            style="@style/header_small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:contentDescription="@string/ui_network_speed"
+            android:text="@string/ui_network_speed"
+            android:textColor="#0A050F"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:id="@+id/gauge"
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                android:layout_gravity="center">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp"
+                    android:src="@drawable/ic_gauge_arc_track" />
+
+                <ImageView
+                    android:id="@+id/ivNeedle"
+                    android:layout_width="14dp"
+                    android:layout_height="140dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:src="@drawable/ic_gauge_needle" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/tvSpeed"
+                        style="@style/header_small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/ui_0_0"
+                        android:text="@string/ui_0_0"
+                        android:textColor="#0A050F" />
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_large"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/ui_mbps"
+                        android:text="@string/ui_mbps"
+                        android:textColor="#990A050F" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/cardSteps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <include
+                        android:id="@+id/rowPreparing"
+                        layout="@layout/item_wifi_check_row" />
+
+                    <include
+                        android:id="@+id/rowDownload"
+                        layout="@layout/item_wifi_check_row" />
+
+                    <include
+                        android:id="@+id/rowResult"
+                        layout="@layout/item_wifi_check_row" />
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvStep"
+                style="@style/body_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:contentDescription="@null"
+                android:gravity="center"
+                android:textColor="#0A050F" />
+
+            <LinearLayout
+                android:id="@+id/layoutResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.example.basekotlin.widget.GlassCard
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_weight="1"
+                    app:cornerRadius="16dp"
+                    app:glassPreset="light_frost">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <include
+                            android:id="@+id/valueDownload"
+                            layout="@layout/view_speed_value" />
+                    </LinearLayout>
+                </com.example.basekotlin.widget.GlassCard>
+
+                <com.example.basekotlin.widget.GlassCard
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_weight="1"
+                    app:cornerRadius="16dp"
+                    app:glassPreset="light_frost">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <include
+                            android:id="@+id/valuePing"
+                            layout="@layout/view_speed_value" />
+                    </LinearLayout>
+                </com.example.basekotlin.widget.GlassCard>
+
+                <com.example.basekotlin.widget.GlassCard
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_weight="1"
+                    app:cornerRadius="16dp"
+                    app:glassPreset="light_frost">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <include
+                            android:id="@+id/valueUpload"
+                            layout="@layout/view_speed_value" />
+                    </LinearLayout>
+                </com.example.basekotlin.widget.GlassCard>
+            </LinearLayout>
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvDownload"
+                style="@style/body_medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:visibility="gone" />
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvPing"
+                style="@style/body_medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:visibility="gone" />
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvUpload"
+                style="@style/body_medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <FrameLayout
+        android:id="@+id/layoutBottom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_nav_fade"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/btnRetry"
+            style="@style/tittle_medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_button_primary"
+            android:contentDescription="@string/ui_retry"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:text="@string/ui_retry"
+            android:textColor="#FFFFFF" />
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

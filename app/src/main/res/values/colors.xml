@@ -42,7 +42,7 @@
     <color name="background_grey_light_3">#e6e8f0</color>
     <color name="background_panel">#f5f8f1</color>
     <color name="background_utility_white">#fafafa</color>
-    <color name="badge_best">#a3355c00</color>
+    <color name="badge_best">#F46B15</color>
     <color name="button_border_light">#afff69</color>
     <color name="button_gradient_mid">#61a700</color>
     <color name="delete_border">#e57373</color>
@@ -57,7 +57,7 @@
     <color name="file_icon_photo_start">#0eb40e</color>
     <color name="file_icon_video_end">#db0000</color>
     <color name="file_icon_video_start">#bd5800</color>
-    <color name="filter_chip">#faffef</color>
+    <color name="filter_chip">#FDFBFF</color>
     <color name="filter_popup">#f9fbf9</color>
     <color name="filter_popup_green">#f2ffe2</color>
     <color name="glass_card">#b3ffffff</color>

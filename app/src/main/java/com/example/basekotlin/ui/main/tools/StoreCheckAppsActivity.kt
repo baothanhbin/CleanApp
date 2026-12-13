@@ -36,7 +36,6 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
         adapter = Adapter()
         b.fileList.layoutManager = LinearLayoutManager(this)
         b.fileList.adapter = adapter
-        render()
     }
 
     override fun onResume() {

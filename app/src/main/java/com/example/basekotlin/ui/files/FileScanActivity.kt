@@ -36,8 +36,8 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
             else -> R.string.large_files
         })
         Glide.with(this).load(when (mode) {
-            DUPLICATE -> "file:///android_asset/ui/cleanup/scan_files.webp"
-            LARGE -> "file:///android_asset/ui/cleanup/scan_folder.webp"
+            DUPLICATE -> "file:///android_asset/ui/cleanup/scan_files_orange.png"
+            LARGE -> "file:///android_asset/ui/cleanup/scan_folder_orange.png"
             else -> "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg"
         }).into(binding.ivArt)
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
@@ -54,7 +54,6 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
             repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                binding.AroundScan.sweep = angle
                 binding.ivArt.updateScanMotion(angle)
             }
             start()
@@ -67,12 +66,7 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
                 SCREENSHOT -> ImageCleanupScanner.screenshots(this@FileScanActivity).size
                 else -> StorageFiles.largeFiles().size
             }
-            val minimumMs = when (mode) {
-                DUPLICATE -> 4200L
-                LARGE -> 3000L
-                else -> 2000L
-            }
-            delay((minimumMs - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
+            delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
             binding.AroundScan.finishScan()
             binding.AroundScan.sweep = 360f

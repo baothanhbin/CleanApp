@@ -15,6 +15,9 @@ import com.example.basekotlin.databinding.ItemWifiCheckRowBinding
 import com.example.basekotlin.ui.main.home.SystemShortcut
 import com.example.basekotlin.ui.main.home.openSystemShortcut
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
@@ -25,11 +28,17 @@ import com.example.basekotlin.base.tap
 class WifiSecurityActivity :
     BaseActivity<ActivityWifiSecurityBinding>(ActivityWifiSecurityBinding::inflate) {
     private val b get() = binding
+    private var checkJob: Job? = null
+    private var openedWifiSettings = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         b.ivBack.tap { finish() }
-        b.btnReplace.tap { openSystemShortcut(SystemShortcut.WIFI) }
+        b.btnReplace.tap {
+            openedWifiSettings = true
+            openSystemShortcut(SystemShortcut.WIFI)
+        }
         b.rowInternet.tvLabel.text = getString(com.example.basekotlin.R.string.code_internet_access)
         b.rowEncryption.tvLabel.text =
             getString(com.example.basekotlin.R.string.code_encryption_and_authentication)
@@ -40,11 +49,20 @@ class WifiSecurityActivity :
         runChecks()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (openedWifiSettings) {
+            openedWifiSettings = false
+            runChecks()
+        }
+    }
+
     private fun runChecks() {
+        checkJob?.cancel()
         b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning)
         b.ivArt.visibility = View.INVISIBLE
         b.layoutBottom.visibility = View.GONE
-        lifecycleScope.launch {
+        checkJob = lifecycleScope.launch {
             val internet = withContext(Dispatchers.IO) {
                 val cm = getSystemService(ConnectivityManager::class.java)
                 val caps = cm.getNetworkCapabilities(cm.activeNetwork)
@@ -61,9 +79,16 @@ class WifiSecurityActivity :
                 }
             }
             setRow(b.rowEncryption, encrypted)
-            val sslFree = withContext(Dispatchers.IO) { internet && sslRedirects() }
+            val (sslFree, dnsTrusted) = if (!internet) {
+                false to false
+            } else {
+                coroutineScope {
+                    val sslDeferred = async(Dispatchers.IO) { sslRedirects() }
+                    val dnsDeferred = async(Dispatchers.IO) { dnsTrusted() }
+                    sslDeferred.await() to dnsDeferred.await()
+                }
+            }
             setRow(b.rowSsl, sslFree)
-            val dnsTrusted = withContext(Dispatchers.IO) { internet && dnsTrusted() }
             setRow(b.rowDns, dnsTrusted)
             val level = when {
                 !internet || !encrypted -> "DANGER"
@@ -115,4 +140,9 @@ class WifiSecurityActivity :
             "one.one.one.one" to setOf("1.1.1.1", "1.0.0.1")
         ).all { (host, known) -> InetAddress.getAllByName(host).any { it.hostAddress in known } }
     }.getOrDefault(false)
+
+    override fun onDestroy() {
+        checkJob?.cancel()
+        super.onDestroy()
+    }
 }

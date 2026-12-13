@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8EF">
+    android:background="@drawable/bg_main">
 
     <ImageView
         android:id="@+id/ivBg"
@@ -22,6 +22,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -41,7 +42,7 @@
             android:layout_marginStart="16dp"
             android:contentDescription="@string/ui_cleanup_finished"
             android:text="@string/ui_cleanup_finished"
-            android:textColor="#19382A"
+            android:textColor="#0A050F"
             android:textSize="22sp" />
     </LinearLayout>
 
@@ -97,7 +98,7 @@
                     android:contentDescription="@string/ui_cleanup_done"
                     android:fontFamily="@font/clash_display_semibold"
                     android:text="@string/ui_cleanup_done"
-                    android:textColor="#19382A" />
+                    android:textColor="#0A050F" />
 
             </LinearLayout>
 
@@ -109,7 +110,7 @@
                 android:layout_marginTop="22dp"
                 android:contentDescription="@string/ui_you_may_need"
                 android:text="@string/ui_you_may_need"
-                android:textColor="@color/black"
+                android:textColor="#0A050F"
                 android:textSize="16sp" />
 
             <com.example.basekotlin.widget.GlassCard
@@ -118,7 +119,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="14dp"
-                app:cornerRadius="28dp"
+                app:cornerRadius="24dp"
                 app:glassPreset="light_frost">
 
                 <LinearLayout
@@ -160,7 +161,7 @@
                             android:layout_marginTop="5dp"
                             android:contentDescription="@string/ui_find_and_remove_repeated_photos"
                             android:text="@string/ui_find_and_remove_repeated_photos"
-                            android:textColor="#667669" />
+                            android:textColor="#CC0A050F" />
 
                         <com.example.basekotlin.view.AlwaysMarqueeTextView
                             android:id="@+id/btnSimilarClean"
@@ -184,7 +185,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="14dp"
-                app:cornerRadius="28dp"
+                app:cornerRadius="24dp"
                 app:glassPreset="light_frost">
 
                 <LinearLayout
@@ -194,8 +195,8 @@
                     android:padding="16dp">
 
                     <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:src="@drawable/ic_home_screenshot" />
 
                     <LinearLayout
@@ -211,7 +212,7 @@
                             android:layout_height="wrap_content"
                             android:contentDescription="@string/ui_screenshots_cleaner"
                             android:text="@string/ui_screenshots_cleaner"
-                            android:textColor="#19382A"
+                            android:textColor="#0A050F"
                             android:textSize="16sp" />
 
                         <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -237,7 +238,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="14dp"
-                app:cornerRadius="28dp"
+                app:cornerRadius="24dp"
                 app:glassPreset="light_frost">
 
                 <LinearLayout
@@ -247,8 +248,8 @@
                     android:padding="16dp">
 
                     <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:src="@drawable/ic_home_large_files" />
 
                     <LinearLayout
@@ -264,7 +265,7 @@
                             android:layout_height="wrap_content"
                             android:contentDescription="@string/ui_large_files"
                             android:text="@string/ui_large_files"
-                            android:textColor="#19382A"
+                            android:textColor="#0A050F"
                             android:textSize="16sp" />
 
                         <com.example.basekotlin.view.AlwaysMarqueeTextView

@@ -26,10 +26,12 @@
             android:scrollHorizontally="true"
             android:singleLine="true"
             android:text="@string/permission"
-            android:textColor="@android:color/black"
+            android:textColor="#0A050F"
+            android:fontFamily="@font/clash_display_semibold"
+            android:textSize="24sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" style="@style/Text_anton_regular_20sp_bold" android:contentDescription="@string/permission" />
+            app:layout_constraintTop_toTopOf="parent" style="@style/header_small" android:contentDescription="@string/permission" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutVideo"
@@ -61,11 +63,11 @@
                 android:scrollHorizontally="true"
                 android:singleLine="true"
                 android:text="@string/storage_permission"
-                android:textColor="@android:color/black"
+                android:textColor="#CC0A050F"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/switchVideo"
                 app:layout_constraintStart_toEndOf="@id/ivVideo"
-                app:layout_constraintTop_toTopOf="parent" style="@style/Text_outfit_regular_18sp" android:contentDescription="@string/storage_permission" />
+                app:layout_constraintTop_toTopOf="parent" style="@style/body_large" android:contentDescription="@string/storage_permission" />
 
             <ImageView
                 android:id="@+id/switchVideo"
@@ -92,13 +94,16 @@
             android:marqueeRepeatLimit="marquee_forever"
             android:scrollHorizontally="true"
             android:singleLine="true"
+            android:background="@drawable/bg_button_outline"
+            android:paddingHorizontal="10dp"
             android:text="@string/cancel"
-            android:textColor="@android:color/black"
+            android:textColor="#0A050F"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutVideo"
-            app:layout_constraintWidth_max="500dp" style="@style/Text_outfit_medium_17sp" android:contentDescription="@string/cancel" />
+            app:layout_constraintWidth_max="500dp" style="@style/tittle_medium" android:contentDescription="@string/cancel" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

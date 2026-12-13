@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:contentDescription="@null"
-            android:textColor="#99000E00" />
+            android:textColor="#990A050F" />
     </LinearLayout>
 </LinearLayout>
 </com.example.basekotlin.widget.GlassCard>

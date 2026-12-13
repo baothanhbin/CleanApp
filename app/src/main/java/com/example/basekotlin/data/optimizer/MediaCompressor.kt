@@ -47,7 +47,21 @@ object MediaCompressor {
     private const val TARGET_SIZE_TOLERANCE = 0.05
     private const val MIN_BITRATE_ADJUST_RATIO = 0.03
     private const val MAX_VIDEO_PASSES = 3
+    private const val ESTIMATE_MAX_SHORT_SIDE = 720
     private val audioBytesCache = LruCache<String, Long>(64)
+    private val estimateCacheLock = Any()
+    private var cachedEstimateKey: String? = null
+    private var cachedEstimateBitmap: Bitmap? = null
+    private var cachedEstimateAreaScale: Double = 1.0
+
+    fun clearEstimateCache() {
+        synchronized(estimateCacheLock) {
+            cachedEstimateBitmap?.recycle()
+            cachedEstimateBitmap = null
+            cachedEstimateKey = null
+            cachedEstimateAreaScale = 1.0
+        }
+    }
 
     suspend fun estimateBytes(
         item: OptimizerItem,
@@ -82,15 +96,36 @@ object MediaCompressor {
             }
         }
 
-        val bitmap = decodeAndTransformPhoto(item.path, resolution.shortSide)
-            ?: return@withContext item.sizeBytes
-        try {
+        val targetShortSide = resolution.shortSide
+        val sampleShortSide = min(targetShortSide, ESTIMATE_MAX_SHORT_SIDE)
+        val cacheKey = "${item.path}|$targetShortSide"
+        synchronized(estimateCacheLock) {
+            val bitmap = if (cachedEstimateKey == cacheKey && cachedEstimateBitmap?.isRecycled == false) {
+                cachedEstimateBitmap
+            } else {
+                cachedEstimateBitmap?.recycle()
+                cachedEstimateBitmap = null
+                cachedEstimateKey = null
+                val decoded = decodeAndTransformPhoto(item.path, sampleShortSide)
+                    ?: return@withContext item.sizeBytes
+                val srcShort = min(item.width, item.height)
+                val targetRatio = if (srcShort > targetShortSide && srcShort > 0) {
+                    targetShortSide.toDouble() / srcShort
+                } else 1.0
+                val targetArea = (item.width * targetRatio) * (item.height * targetRatio)
+                val sampleArea = decoded.width.toDouble() * decoded.height.toDouble()
+                cachedEstimateAreaScale = if (targetArea > 0.0 && sampleArea > 0.0 && targetShortSide > sampleShortSide) {
+                    (targetArea / sampleArea).coerceIn(1.0, 16.0)
+                } else 1.0
+                cachedEstimateBitmap = decoded
+                cachedEstimateKey = cacheKey
+                decoded
+            } ?: return@withContext item.sizeBytes
+
             ByteArrayOutputStream().use { stream ->
                 bitmap.compress(Bitmap.CompressFormat.JPEG, clampedQuality, stream)
-                stream.size().toLong()
+                (stream.size() * cachedEstimateAreaScale).roundToInt().toLong().coerceAtLeast(1L)
             }
-        } finally {
-            bitmap.recycle()
         }
     }
 
