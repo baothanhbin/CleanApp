@@ -139,8 +139,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun scanJunk() {
+        val cached = JunkRepository.lastResult
+        if (cached != null && JunkRepository.isFresh()) {
+            showSize(cached.totalBytes)
+            binding.AroundScan.stopScan()
+            binding.AroundScan.sweep = if (cached.totalBytes > 0) 360f else 0f
+            setCleanNowScanning(false)
+            return
+        }
         if (scanJob?.isActive == true) return
-        JunkRepository.lastResult?.also { showJunk(it.totalBytes) } ?: run {
+        cached?.also { showSize(it.totalBytes) } ?: run {
             binding.tvUsedPercent.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
             binding.tvUsedPercent.setText(R.string.home_scanning)
             binding.tvUsedUnit.visibility = View.GONE

@@ -22,13 +22,28 @@ import com.b9default.a8_app_utils.SystemUtil as B9SystemUtil
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import androidx.hilt.work.HiltWorkerFactory
+import androidx.work.Configuration
 import com.example.basekotlin.util.SharedPreUtils
 import com.example.basekotlin.util.SystemUtil
 import com.facebook.FacebookSdk
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltAndroidApp
-class MyApplication : B9AdApplication() {
+class MyApplication : B9AdApplication(), Configuration.Provider {
+
+    @Inject
+    lateinit var workerFactory: HiltWorkerFactory
+
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
 
     private val tag = "MyApplicationTag"
 
@@ -37,16 +52,21 @@ class MyApplication : B9AdApplication() {
 
         SharePrefUtils.init(this)
         Firebase.initialize(this)
-        MobileAds.initialize(this)
-        AudienceNetworkAds.initialize(this)
-        AdSettings.setTestMode(BuildConfig.DEBUG)
-        AdSettings.setIntegrationErrorMode(AdSettings.IntegrationErrorMode.INTEGRATION_ERROR_CALLBACK_MODE)
         InterFanManager.setNativeFullActivity(NativeFullActivity::class.java.name)
         InterManager.setNativeFullActivity(NativeFullActivity::class.java.name)
         AdsHelper.setOriginalSignature(BuildConfig.KEYSTORE_SHA256)
         B9SystemUtil.setLocale(this)
         SharedPreUtils.init(this)
         FacebookSdk.sdkInitialize(applicationContext)
+
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { MobileAds.initialize(this@MyApplication) }
+            runCatching {
+                AudienceNetworkAds.initialize(this@MyApplication)
+                AdSettings.setTestMode(BuildConfig.DEBUG)
+                AdSettings.setIntegrationErrorMode(AdSettings.IntegrationErrorMode.INTEGRATION_ERROR_CALLBACK_MODE)
+            }
+        }
 
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit

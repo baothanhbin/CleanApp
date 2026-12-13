@@ -5,29 +5,29 @@ import android.media.MediaScannerConnection
 import android.os.Bundle
 import android.os.Environment
 import android.text.format.Formatter
-import android.view.ViewGroup
 import android.view.LayoutInflater
-import android.widget.PopupMenu
 import android.view.View
+import android.view.ViewGroup
+import android.widget.PopupMenu
 import android.widget.TextView
-import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
+import com.example.basekotlin.base.BaseActivity
+import com.example.basekotlin.base.tap
 import com.example.basekotlin.data.files.FileScanResults
 import com.example.basekotlin.data.files.StorageFile
 import com.example.basekotlin.data.similar.ImageScanResults
 import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemFileEntryBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
+import com.example.basekotlin.ui.files.FileScanActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import com.example.basekotlin.base.tap
-import com.example.basekotlin.ui.files.FileScanActivity
 
 class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
 
@@ -35,6 +35,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
     private var files: List<StorageFile> = emptyList()
     private var allFiles: List<StorageFile> = emptyList()
     private var groupStarts: Map<Int, Set<String>> = emptyMap()
+    private var itemToGroupStart: Map<Int, Int> = emptyMap()
     private var typeIndex = 0
     private var sizeIndex = 0
     private var timeIndex = 0
@@ -74,20 +75,11 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             FileScanActivity.SCREENSHOT -> ImageScanResults.screenshots
             else -> FileScanResults.largeFiles
         }
-        if (mode == FileScanActivity.DUPLICATE) {
-            var offset = 0
-            groupStarts = buildMap {
-                FileScanResults.duplicates.forEach { group ->
-                    if (group.isNotEmpty()) put(offset, group.map { it.path }.toSet())
-                    offset += group.size
-                }
-            }
-        } else if (mode == FileScanActivity.LARGE && files.isNotEmpty()) {
-            groupStarts = mapOf(0 to files.map { it.path }.toSet())
-        }
+        rebuildGroupMaps()
         allFiles = files
         adapter = FileAdapter()
         binding.fileList.layoutManager = LinearLayoutManager(this)
+        binding.fileList.itemAnimator = null
         binding.fileList.adapter = adapter
         if (mode == FileScanActivity.LARGE) {
             binding.layoutFilters.visibility = View.VISIBLE
@@ -101,19 +93,41 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             val visiblePaths = files.map { it.path }.toSet()
             if (selected.containsAll(visiblePaths)) selected.removeAll(visiblePaths)
             else selected.addAll(visiblePaths)
-            adapter.notifyDataSetChanged()
+            adapter.notifyItemRangeChanged(0, files.size, PAYLOAD_CHECK)
             renderCount()
         }
         binding.btnDelete.tap { confirmDelete() }
         renderCount()
     }
 
+    private fun rebuildGroupMaps() {
+        val starts = LinkedHashMap<Int, Set<String>>()
+        val parentMap = HashMap<Int, Int>(files.size)
+        if (mode == FileScanActivity.DUPLICATE) {
+            var offset = 0
+            FileScanResults.duplicates.forEach { group ->
+                if (group.isNotEmpty()) {
+                    starts[offset] = group.map { it.path }.toSet()
+                    for (i in offset until offset + group.size) parentMap[i] = offset
+                    offset += group.size
+                }
+            }
+        } else if (mode == FileScanActivity.LARGE && files.isNotEmpty()) {
+            starts[0] = files.map { it.path }.toSet()
+            for (i in files.indices) parentMap[i] = 0
+        }
+        groupStarts = starts
+        itemToGroupStart = parentMap
+    }
+
     private fun renderCount() {
         binding.tvCount.text = getString(R.string.found_files, files.size)
         binding.tvNoData.visibility = if (files.isEmpty()) View.VISIBLE else View.GONE
         binding.btnSelectAll.visibility = if (files.isEmpty()) View.GONE else View.VISIBLE
-        binding.ivSelectAll.setImageResource(if (files.isNotEmpty() && files.all { it.path in selected })
-            R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
+        binding.ivSelectAll.setImageResource(
+            if (files.isNotEmpty() && files.all { it.path in selected }) R.drawable.ic_check_box_checked
+            else R.drawable.ic_check_box_blank
+        )
         binding.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
         binding.btnDelete.alpha = if (binding.btnDelete.isEnabled) 1f else .5f
         binding.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
@@ -151,7 +165,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
                 (days == null || now - file.modified <= days * 86_400_000L)
         }
         selected.retainAll(files.map { it.path }.toSet())
-        groupStarts = if (files.isEmpty()) emptyMap() else mapOf(0 to files.map { it.path }.toSet())
+        rebuildGroupMaps()
         adapter.notifyDataSetChanged()
         renderCount()
     }
@@ -179,11 +193,15 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
                 }
             }
             val deletedPaths = deleted.map { it.first }
-            if (deletedPaths.isNotEmpty()) MediaScannerConnection.scanFile(this@FeatureFilesActivity, deletedPaths.toTypedArray(), null, null)
-            allFiles = allFiles.filterNot { it.path in deletedPaths }
-            files = files.filterNot { it.path in deletedPaths }
-            selected.removeAll(deletedPaths.toSet())
+            if (deletedPaths.isNotEmpty()) {
+                MediaScannerConnection.scanFile(this@FeatureFilesActivity, deletedPaths.toTypedArray(), null, null)
+            }
+            val deletedSet = deletedPaths.toSet()
+            allFiles = allFiles.filterNot { it.path in deletedSet }
+            files = files.filterNot { it.path in deletedSet }
+            selected.removeAll(deletedSet)
             deleting = false
+            rebuildGroupMaps()
             adapter.notifyDataSetChanged()
             renderCount()
             if (deleted.isNotEmpty()) {
@@ -199,9 +217,21 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
 
     private inner class FileAdapter : RecyclerView.Adapter<FileAdapter.Holder>() {
         inner class Holder(val b: ItemFileEntryBinding) : RecyclerView.ViewHolder(b.root)
+
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder = Holder(
-            ItemFileEntryBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ItemFileEntryBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        )
+
         override fun getItemCount() = files.size
+
+        override fun onBindViewHolder(holder: Holder, position: Int, payloads: MutableList<Any>) {
+            if (payloads.isEmpty()) {
+                onBindViewHolder(holder, position)
+                return
+            }
+            bindSelection(holder, position, files[position])
+        }
+
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val file = files[position]
             val extension = file.name.substringAfterLast('.', "").lowercase()
@@ -219,24 +249,44 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             else Glide.with(holder.b.ivThumb).clear(holder.b.ivThumb)
             holder.b.tvName.text = file.name
             holder.b.tvSize.text = Formatter.formatFileSize(this@FeatureFilesActivity, file.sizeBytes)
-            holder.b.ivCheck.setImageResource(if (file.path in selected)
-                R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
-            val groupPaths = groupStarts[position]
-            holder.b.groupHeader.visibility = if (groupPaths == null) View.GONE else View.VISIBLE
-            holder.b.ivGroupCheck.setImageResource(if (groupPaths != null && selected.containsAll(groupPaths))
-                R.drawable.ic_check_box_checked else R.drawable.ic_check_box_blank)
-            holder.b.groupHeader.tap {
-                if (groupPaths == null) return@tap
-                if (selected.containsAll(groupPaths)) selected.removeAll(groupPaths) else selected.addAll(groupPaths)
-                notifyDataSetChanged()
-                renderCount()
-            }
+            bindSelection(holder, position, file)
             holder.b.fileCard.tap {
-                if (!selected.add(file.path)) selected.remove(file.path)
                 val row = holder.bindingAdapterPosition
-                if (row != RecyclerView.NO_POSITION) notifyDataSetChanged()
+                if (row == RecyclerView.NO_POSITION) return@tap
+                val clicked = files[row]
+                if (!selected.add(clicked.path)) selected.remove(clicked.path)
+                notifyItemChanged(row, PAYLOAD_CHECK)
+                val headerPos = itemToGroupStart[row]
+                if (headerPos != null && headerPos != row) {
+                    notifyItemChanged(headerPos, PAYLOAD_CHECK)
+                }
                 renderCount()
             }
         }
+
+        private fun bindSelection(holder: Holder, position: Int, file: StorageFile) {
+            holder.b.ivCheck.setImageResource(
+                if (file.path in selected) R.drawable.ic_check_box_checked
+                else R.drawable.ic_check_box_blank
+            )
+            val groupPaths = groupStarts[position]
+            holder.b.groupHeader.visibility = if (groupPaths == null) View.GONE else View.VISIBLE
+            holder.b.ivGroupCheck.setImageResource(
+                if (groupPaths != null && selected.containsAll(groupPaths)) R.drawable.ic_check_box_checked
+                else R.drawable.ic_check_box_blank
+            )
+            holder.b.groupHeader.tap {
+                val startPos = holder.bindingAdapterPosition
+                if (startPos == RecyclerView.NO_POSITION) return@tap
+                val paths = groupStarts[startPos] ?: return@tap
+                if (selected.containsAll(paths)) selected.removeAll(paths) else selected.addAll(paths)
+                notifyItemRangeChanged(startPos, paths.size, PAYLOAD_CHECK)
+                renderCount()
+            }
+        }
+    }
+
+    companion object {
+        private const val PAYLOAD_CHECK = "check"
     }
 }
