@@ -75,39 +75,23 @@
                     android:layout_height="match_parent" />
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingHorizontal="32dp">
 
-                    <LinearLayout
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        android:id="@+id/tvJunkSize"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="horizontal">
-
-                        <com.example.basekotlin.view.AlwaysMarqueeTextView
-                            android:id="@+id/tvJunkSize"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/plus_jakarta_sans_bold"
-                            android:includeFontPadding="false"
-                            android:text="0"
-                            android:textColor="#0A050F"
-                            android:textSize="57sp" />
-
-                        <com.example.basekotlin.view.AlwaysMarqueeTextView
-                            android:id="@+id/tvJunkUnit"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="6dp"
-                            android:fontFamily="@font/plus_jakarta_sans_semibold"
-                            android:includeFontPadding="false"
-                            android:text="B"
-                            android:textColor="#0A050F"
-                            android:textSize="20sp" />
-                    </LinearLayout>
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="0B"
+                        android:textColor="#0A050F"
+                        android:textSize="57sp" />
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
                         style="@style/label_small"
@@ -123,8 +107,7 @@
             <LinearLayout
                 android:id="@+id/categoryList"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="240dp"
+                android:layout_height="240dp"
                 android:layout_marginTop="24dp"
                 android:background="@drawable/iv_trash_cleanup_center"
                 android:gravity="center_vertical"

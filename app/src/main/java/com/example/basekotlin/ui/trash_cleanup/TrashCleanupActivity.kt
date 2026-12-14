@@ -2,13 +2,20 @@ package com.example.basekotlin.ui.trash_cleanup
 
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
 import android.text.format.Formatter
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.MetricAffectingSpan
 import android.util.TypedValue
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
@@ -53,7 +60,6 @@ class TrashCleanupActivity :
     private fun scan() {
         binding.tvJunkSize.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
         binding.tvJunkSize.setText(R.string.home_scanning)
-        binding.tvJunkUnit.visibility = View.GONE
         binding.btnCleanUp.isEnabled = false
         lifecycleScope.launch { showResult(JunkScanner.scan()) }
     }
@@ -108,10 +114,20 @@ class TrashCleanupActivity :
         val total = value.totalBytes
         val formatted = Formatter.formatFileSize(this, bytes)
         val split = formatted.lastIndexOfAny(charArrayOf(' ', '\u00A0', '\u202F'))
+        val sizeValue = if (split >= 0) formatted.substring(0, split) else formatted
+        val unit = if (split >= 0) formatted.substring(split + 1) else ""
         binding.tvJunkSize.setTextSize(TypedValue.COMPLEX_UNIT_SP, 57f)
-        binding.tvJunkSize.text = if (split >= 0) formatted.substring(0, split) else formatted
-        binding.tvJunkUnit.text = if (split >= 0) formatted.substring(split + 1) else ""
-        binding.tvJunkUnit.visibility = View.VISIBLE
+        binding.tvJunkSize.text = SpannableStringBuilder(sizeValue).apply {
+            if (unit.isNotEmpty()) {
+                val start = length
+                append(unit)
+                val end = length
+                setSpan(AbsoluteSizeSpan(20, true), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                ResourcesCompat.getFont(this@TrashCleanupActivity, R.font.plus_jakarta_sans_semibold)?.let {
+                    setSpan(CustomTypefaceSpan(it), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+            }
+        }
         binding.AroundScan.animateSweepTo(if (total > 0L) bytes * 360f / total else 0f)
         binding.btnCleanUp.text =
             getString(R.string.trash_clean_up_button, Formatter.formatFileSize(this, bytes))
@@ -147,5 +163,15 @@ class TrashCleanupActivity :
     override fun onDestroy() {
         binding.AroundScan.stopScan()
         super.onDestroy()
+    }
+
+    private class CustomTypefaceSpan(private val typeface: Typeface) : MetricAffectingSpan() {
+        override fun updateDrawState(tp: TextPaint) {
+            tp.typeface = typeface
+        }
+
+        override fun updateMeasureState(tp: TextPaint) {
+            tp.typeface = typeface
+        }
     }
 }

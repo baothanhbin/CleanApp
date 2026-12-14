@@ -66,7 +66,7 @@
                         android:layout_height="match_parent"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:paddingHorizontal="24dp"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="12dp">
 
                         <FrameLayout
@@ -79,38 +79,23 @@
                                 android:layout_height="match_parent" />
 
                             <LinearLayout
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:gravity="center"
-                                android:orientation="vertical">
+                                android:orientation="vertical"
+                                android:paddingHorizontal="20dp">
 
-                                <LinearLayout
+                                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                    android:id="@+id/tvUsedPercent"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:gravity="bottom|center_horizontal"
-                                    android:orientation="horizontal">
-
-                                    <com.example.basekotlin.view.AlwaysMarqueeTextView
-                                        android:id="@+id/tvUsedPercent"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="@font/plus_jakarta_sans_bold"
-                                        android:includeFontPadding="false"
-                                        android:text="0"
-                                        android:textColor="#0A050F"
-                                        android:textSize="57sp" />
-
-                                    <com.example.basekotlin.view.AlwaysMarqueeTextView
-                                        android:id="@+id/tvUsedUnit"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="@font/plus_jakarta_sans_semibold"
-                                        android:includeFontPadding="false"
-                                        android:text="MB"
-                                        android:textColor="#0A050F"
-                                        android:textSize="20sp" />
-                                </LinearLayout>
+                                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:text="0MB"
+                                    android:textColor="#0A050F"
+                                    android:textSize="57sp" />
 
                                 <com.example.basekotlin.view.AlwaysMarqueeTextView
                                     style="@style/label_small"
@@ -164,7 +149,7 @@
                                 android:background="@drawable/bg_button_primary"
                                 android:contentDescription="@string/clean_now"
                                 android:gravity="center"
-                                android:paddingHorizontal="24dp"
+                                android:paddingHorizontal="14dp"
                                 android:paddingVertical="12dp"
                                 android:text="@string/clean_now"
                                 android:textColor="#FFFFFF" />

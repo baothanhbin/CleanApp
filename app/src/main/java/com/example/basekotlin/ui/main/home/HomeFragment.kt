@@ -2,18 +2,23 @@ package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Environment
 import android.os.StatFs
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.AbsoluteSizeSpan
 import android.text.style.ForegroundColorSpan
+import android.text.style.MetricAffectingSpan
 import android.util.TypedValue
 import android.view.LayoutInflater
-import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseFragment
@@ -151,7 +156,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         cached?.also { showSize(it.totalBytes) } ?: run {
             binding.tvUsedPercent.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
             binding.tvUsedPercent.setText(R.string.home_scanning)
-            binding.tvUsedUnit.visibility = View.GONE
         }
         binding.AroundScan.startScan()
         setCleanNowScanning(true)
@@ -171,10 +175,31 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private fun showSize(bytes: Long) {
         val formatted = android.text.format.Formatter.formatFileSize(requireContext(), bytes)
         val split = formatted.lastIndexOfAny(charArrayOf(' ', '\u00A0', '\u202F'))
+        val value = if (split >= 0) formatted.substring(0, split) else formatted
+        val unit = if (split >= 0) formatted.substring(split + 1) else ""
+
         binding.tvUsedPercent.setTextSize(TypedValue.COMPLEX_UNIT_SP, 57f)
-        binding.tvUsedPercent.text = if (split >= 0) formatted.substring(0, split) else formatted
-        binding.tvUsedUnit.text = if (split >= 0) formatted.substring(split + 1) else ""
-        binding.tvUsedUnit.visibility = View.VISIBLE
+        binding.tvUsedPercent.text = SpannableStringBuilder(value).apply {
+            if (unit.isNotEmpty()) {
+                val start = length
+                append(unit)
+                val end = length
+                setSpan(AbsoluteSizeSpan(20, true), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                ResourcesCompat.getFont(requireContext(), R.font.plus_jakarta_sans_semibold)?.let {
+                    setSpan(CustomTypefaceSpan(it), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+            }
+        }
+    }
+
+    private class CustomTypefaceSpan(private val typeface: Typeface) : MetricAffectingSpan() {
+        override fun updateDrawState(tp: TextPaint) {
+            tp.typeface = typeface
+        }
+
+        override fun updateMeasureState(tp: TextPaint) {
+            tp.typeface = typeface
+        }
     }
 
     private fun setCleanNowScanning(scanning: Boolean) {
