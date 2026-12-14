@@ -1,13 +1,9 @@
 package com.example.basekotlin.worker
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
 import android.net.Uri
 import android.os.SystemClock
-import android.text.format.Formatter
 import android.util.Log
-import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.ListenableWorker
@@ -16,7 +12,6 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.example.basekotlin.R
 import com.example.basekotlin.data.optimizer.OptimizerItem
 import com.example.basekotlin.data.optimizer.OptimizerQuality
 import com.example.basekotlin.data.optimizer.OptimizerResolution
@@ -44,12 +39,9 @@ abstract class BaseMediaCompressWorker(
 ) : CoroutineWorker(appContext, workerParams) {
 
     protected abstract val sourceType: String
-    protected abstract val notificationId: Int
-    protected abstract val notificationTitleRes: Int
     protected open val maxConcurrency: Int = 1
 
     private val stateMutex = Mutex()
-    private var lastNotificationUpdateMs = 0L
 
     protected abstract suspend fun compressItem(
         item: OptimizerItem,
@@ -111,20 +103,16 @@ abstract class BaseMediaCompressWorker(
         )
 
         try {
-            showProgressNotification(processedPaths.size, total)
-            lastNotificationUpdateMs = SystemClock.elapsedRealtime()
-
             if (maxConcurrency <= 1) {
                 for (item in remainingItems) {
                     currentCoroutineContext().ensureActive()
                     if (isStopped) break
 
                     val displayIndex = (processedPaths.size + 1).coerceAtMost(total)
-                    updateProgressAndNotification(
+                    updateProgress(
                         current = displayIndex,
                         total = total,
-                        completed = completedCount,
-                        forceNotification = true
+                        completed = completedCount
                     )
 
                     val output = compressSafely(item, resolution, quality, saveMode, qualityPercent)
@@ -172,11 +160,10 @@ abstract class BaseMediaCompressWorker(
                                     )
                                     processedPaths.size to completedCount
                                 }
-                                updateProgressAndNotification(
+                                updateProgress(
                                     current = doneCount,
                                     total = total,
-                                    completed = currentCompleted,
-                                    forceNotification = (doneCount == 1 || doneCount == total)
+                                    completed = currentCompleted
                                 )
                             }
                         }
@@ -202,9 +189,6 @@ abstract class BaseMediaCompressWorker(
                     "orig=${originalBytes / 1024}KB -> out=${compressedBytes / 1024}KB, " +
                     "freed=${freed / 1024}KB, elapsed=${totalMs}ms"
             )
-            if (completedCount > 0) {
-                showCompletionNotification(completedCount, freed)
-            }
 
             return Result.success(
                 workDataOf(
@@ -215,7 +199,6 @@ abstract class BaseMediaCompressWorker(
                 )
             )
         } finally {
-            cancelProgressNotification()
             val cancelledByApp = stopReason == WorkInfo.STOP_REASON_CANCELLED_BY_APP
             if (finishedAll || cancelledByApp) {
                 withContext(Dispatchers.IO) {
@@ -259,11 +242,10 @@ abstract class BaseMediaCompressWorker(
         }
     }
 
-    private suspend fun updateProgressAndNotification(
+    private suspend fun updateProgress(
         current: Int,
         total: Int,
-        completed: Int,
-        forceNotification: Boolean
+        completed: Int
     ) {
         runCatching {
             setProgress(
@@ -274,77 +256,6 @@ abstract class BaseMediaCompressWorker(
                 )
             )
         }
-        val now = SystemClock.elapsedRealtime()
-        if (forceNotification || now - lastNotificationUpdateMs >= NOTIFICATION_UPDATE_INTERVAL_MS) {
-            lastNotificationUpdateMs = now
-            showProgressNotification(current, total)
-        }
-    }
-
-    private fun showProgressNotification(current: Int, total: Int) {
-        runCatching {
-            ensureNotificationChannel()
-            val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-                ?: return
-            val contentText = if (total > 0 && current > 0) {
-                applicationContext.getString(R.string.compressing_count, current, total)
-            } else {
-                applicationContext.getString(R.string.compress)
-            }
-            val cancelIntent = WorkManager.getInstance(applicationContext).createCancelPendingIntent(id)
-
-            val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-                .setSmallIcon(R.drawable.logo_app)
-                .setContentTitle(applicationContext.getString(notificationTitleRes))
-                .setContentText(contentText)
-                .setOngoing(true)
-                .setOnlyAlertOnce(true)
-                .setSilent(true)
-                .setProgress(total, current, total <= 0)
-                .addAction(0, applicationContext.getString(R.string.cancel), cancelIntent)
-                .build()
-
-            manager.notify(notificationId, notification)
-        }
-    }
-
-    private fun cancelProgressNotification() {
-        runCatching {
-            val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-                ?: return
-            manager.cancel(notificationId)
-        }
-    }
-
-    private fun showCompletionNotification(completed: Int, freedBytes: Long) {
-        runCatching {
-            ensureNotificationChannel()
-            val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-                ?: return
-            val freedText = applicationContext.getString(
-                R.string.freed_size,
-                Formatter.formatFileSize(applicationContext, freedBytes)
-            )
-            val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-                .setSmallIcon(R.drawable.logo_app)
-                .setContentTitle(applicationContext.getString(R.string.compression_complete))
-                .setContentText("$completed • $freedText")
-                .setAutoCancel(true)
-                .build()
-            manager.notify(notificationId + COMPLETION_NOTIFICATION_OFFSET, notification)
-        }
-    }
-
-    private fun ensureNotificationChannel() {
-        val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-            ?: return
-        if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            applicationContext.getString(R.string.compress),
-            NotificationManager.IMPORTANCE_LOW
-        )
-        manager.createNotificationChannel(channel)
     }
 
     protected data class CompressRequestPayload(
@@ -403,10 +314,6 @@ abstract class BaseMediaCompressWorker(
         const val KEY_ORIGINAL_BYTES = "original_bytes"
         const val KEY_COMPRESSED_BYTES = "compressed_bytes"
         const val KEY_SOURCE = "source"
-
-        private const val CHANNEL_ID = "media_compress_channel"
-        private const val NOTIFICATION_UPDATE_INTERVAL_MS = 400L
-        private const val COMPLETION_NOTIFICATION_OFFSET = 100
 
         internal fun <W : ListenableWorker> enqueueWork(
             context: Context,

@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.hilt.work.HiltWorker
 import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkerParameters
-import com.example.basekotlin.R
 import com.example.basekotlin.data.optimizer.MediaCompressor
 import com.example.basekotlin.data.optimizer.OptimizerItem
 import com.example.basekotlin.data.optimizer.OptimizerQuality
@@ -24,8 +23,6 @@ class VideoCompressWorker @AssistedInject constructor(
 ) : BaseMediaCompressWorker(appContext, workerParams, gson) {
 
     override val sourceType: String = SOURCE_VIDEO
-    override val notificationId: Int = NOTIFICATION_ID
-    override val notificationTitleRes: Int = R.string.optimizer_videos
 
     override suspend fun compressItem(
         item: OptimizerItem,
@@ -46,7 +43,6 @@ class VideoCompressWorker @AssistedInject constructor(
         const val UNIQUE_WORK_NAME = "video_compress_unique_work"
         const val WORK_TAG = "video_compress_work"
         const val SOURCE_VIDEO = "video"
-        private const val NOTIFICATION_ID = 4093
 
         fun enqueue(
             context: Context,
