@@ -9,7 +9,7 @@ import android.os.SystemClock
 import android.view.View
 import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
+import com.example.basekotlin.R
 import com.example.basekotlin.ui.scan.updateScanMotion
 import com.example.basekotlin.ui.scan.installScanBack
 import com.example.basekotlin.databinding.ActivityScanBinding
@@ -34,27 +34,25 @@ internal data class MonitoredApp(
 )
 
 class ActivityMonitorScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
-    private val b get() = binding
     private var animator: ValueAnimator? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone_orange.png").into(b.ivArt)
-        b.tvTitle.text = getString(com.example.basekotlin.R.string.code_activity_monitor)
-        b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning_activity)
-        installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
-        b.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
-        b.btnViewFiles.isEnabled = false
-        b.btnViewFiles.tap {
+        binding.ivArt.setImageResource(R.drawable.scan_phone_orange)
+        binding.tvTitle.text = getString(com.example.basekotlin.R.string.code_activity_monitor)
+        binding.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning_activity)
+        installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
+        binding.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
+        binding.btnViewFiles.isEnabled = false
+        binding.btnViewFiles.tap {
             startActivity(Intent(this, ActivityMonitorAppsActivity::class.java))
             finish()
         }
-        b.AroundScan.startScan()
+        binding.AroundScan.startScan()
         animator = ValueAnimator.ofFloat(0f, 360f).apply {
             duration = 1800; repeatCount = ValueAnimator.INFINITE
             addUpdateListener {
                 val angle = it.animatedValue as Float
-                b.ivArt.updateScanMotion(angle)
+                binding.ivArt.updateScanMotion(angle)
             }; start()
         }
         lifecycleScope.launch {
@@ -103,13 +101,13 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityScanBinding>(ActivitySc
             }
             delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
             animator?.cancel()
-            b.AroundScan.finishScan()
-            b.layoutScanning.visibility = View.GONE
-            b.layoutComplete.visibility = View.VISIBLE
-            b.layoutFound.visibility = View.VISIBLE
-            b.ringDone.sweep = 360f
-            b.tvFound.text = getString(com.example.basekotlin.R.string.apps_found, ActivityMonitorResults.apps.size)
-            b.btnViewFiles.isEnabled = ActivityMonitorResults.apps.isNotEmpty()
+            binding.AroundScan.finishScan()
+            binding.layoutScanning.visibility = View.GONE
+            binding.layoutComplete.visibility = View.VISIBLE
+            binding.layoutFound.visibility = View.VISIBLE
+            binding.ringDone.sweep = 360f
+            binding.tvFound.text = getString(com.example.basekotlin.R.string.apps_found, ActivityMonitorResults.apps.size)
+            binding.btnViewFiles.isEnabled = ActivityMonitorResults.apps.isNotEmpty()
         }
     }
     override fun onDestroy() { animator?.cancel(); super.onDestroy() }

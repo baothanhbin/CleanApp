@@ -30,7 +30,6 @@ class RarelyUsedAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(R.string.home_rarely_used)
         binding.ivBack.tap { finish() }
         binding.btnDelete.visibility = View.GONE

@@ -3,7 +3,6 @@ package com.example.basekotlin.ui.deleted_activity
 import android.content.Intent
 import android.os.Bundle
 import com.example.basekotlin.base.BaseActivity
-import com.bumptech.glide.Glide
 import com.example.basekotlin.databinding.ActivityDeletedBinding
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.base.tap
@@ -13,7 +12,6 @@ class DeletedActivity : BaseActivity<ActivityDeletedBinding>(ActivityDeletedBind
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.ringTrash.sweep = 360f
         binding.ivBack.tap { backToMain() }
         binding.btnDone.tap {

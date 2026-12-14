@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|start"
                 android:layout_margin="8dp"
-                android:background="@drawable/bg_optimizer_size_pill"
+                android:background="@drawable/bg_optimizer_thumb"
                 android:contentDescription="@null"
                 android:ellipsize="end"
                 android:fontFamily="@font/plus_jakarta_sans_semibold"

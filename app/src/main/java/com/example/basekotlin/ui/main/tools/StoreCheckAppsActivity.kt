@@ -22,20 +22,18 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
-    private val b get() = binding
     private lateinit var adapter: Adapter
     private var renderJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
-        b.btnDelete.visibility = View.GONE
-        b.btnSelectAll.visibility = View.GONE
-        b.ivBack.tap { finish() }
+        binding.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
+        binding.btnDelete.visibility = View.GONE
+        binding.btnSelectAll.visibility = View.GONE
+        binding.ivBack.tap { finish() }
         adapter = Adapter()
-        b.fileList.layoutManager = LinearLayoutManager(this)
-        b.fileList.adapter = adapter
+        binding.fileList.layoutManager = LinearLayoutManager(this)
+        binding.fileList.adapter = adapter
     }
 
     override fun onResume() {
@@ -54,7 +52,7 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
                 }
             }
             StoreCheckResults.apps = filtered
-            b.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, filtered.size)
+            binding.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, filtered.size)
             adapter.notifyDataSetChanged()
         }
     }

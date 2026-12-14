@@ -66,7 +66,6 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         mode = intent.getStringExtra(FileScanActivity.EXTRA_MODE) ?: FileScanActivity.LARGE
         binding.tvTitle.setText(when (mode) {
             FileScanActivity.DUPLICATE -> R.string.duplicate_files

@@ -28,18 +28,17 @@ class FileScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         mode = intent.getStringExtra(EXTRA_MODE) ?: LARGE
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(when (mode) {
             DUPLICATE -> R.string.duplicate_files
             SIMILAR -> R.string.similar_photos
             SCREENSHOT -> R.string.screenshots
             else -> R.string.large_files
         })
-        Glide.with(this).load(when (mode) {
-            DUPLICATE -> "file:///android_asset/ui/cleanup/scan_files_orange.png"
-            LARGE -> "file:///android_asset/ui/cleanup/scan_folder_orange.png"
-            else -> "file:///android_asset/ui/home_clean_finish/sample_photo_mid.jpg"
-        }).into(binding.ivArt)
+        binding.ivArt.setImageResource(when (mode) {
+            DUPLICATE -> R.drawable.scan_files_orange
+            LARGE -> R.drawable.scan_folder_orange
+            else -> R.drawable.sample_photo_mid
+        })
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.isEnabled = false
         binding.btnViewFiles.tap {

@@ -37,7 +37,6 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
         data class Photo(val file: StorageFile, val isBest: Boolean, val headerIndex: Int) : GridRow()
     }
 
-    private val b get() = binding
     private var rows: List<GridRow> = emptyList()
     private var allPaths: Set<String> = emptySet()
     private var totalPhotos = 0
@@ -48,10 +47,9 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         screenshotMode = intent.getStringExtra(FileScanActivity.EXTRA_MODE) == FileScanActivity.SCREENSHOT
-        b.tvTitle.setText(if (screenshotMode) R.string.screenshots else R.string.similar_photos)
-        b.ivBack.tap { finish() }
+        binding.tvTitle.setText(if (screenshotMode) R.string.screenshots else R.string.similar_photos)
+        binding.ivBack.tap { finish() }
 
         adapter = FlatGridAdapter()
         val gridLayoutManager = GridLayoutManager(this, 3).apply {
@@ -61,17 +59,17 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
                 }
             }
         }
-        b.rcvGroups.layoutManager = gridLayoutManager
-        b.rcvGroups.itemAnimator = null
-        b.rcvGroups.adapter = adapter
+        binding.rcvGroups.layoutManager = gridLayoutManager
+        binding.rcvGroups.itemAnimator = null
+        binding.rcvGroups.adapter = adapter
 
-        b.btnSelectAll.tap {
+        binding.btnSelectAll.tap {
             if (allPaths.isEmpty()) return@tap
             if (selected.containsAll(allPaths)) selected.clear() else selected.addAll(allPaths)
             adapter.notifyItemRangeChanged(0, rows.size, PAYLOAD_SELECTION)
             renderSelection()
         }
-        b.btnDelete.tap { confirmDelete() }
+        binding.btnDelete.tap { confirmDelete() }
 
         lifecycleScope.launch {
             val (builtRows, paths, count) = withContext(Dispatchers.Default) {
@@ -116,14 +114,14 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
     }
 
     private fun renderSelection() {
-        b.tvSelectAll.text = getString(R.string.select_all_count, totalPhotos)
-        b.tvFound.text = getString(R.string.found_photos, totalPhotos)
-        b.ivSelectAll.setImageResource(
+        binding.tvSelectAll.text = getString(R.string.select_all_count, totalPhotos)
+        binding.tvFound.text = getString(R.string.found_photos, totalPhotos)
+        binding.ivSelectAll.setImageResource(
             if (totalPhotos > 0 && selected.size == totalPhotos) R.drawable.ic_opt_checkbox_checked
             else R.drawable.ic_opt_checkbox_blank
         )
-        b.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
-        b.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
+        binding.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
+        binding.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
         else getString(R.string.delete_count, selected.size)
     }
 

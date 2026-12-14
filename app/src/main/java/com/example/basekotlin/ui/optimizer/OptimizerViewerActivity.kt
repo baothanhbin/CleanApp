@@ -11,7 +11,6 @@ import com.example.basekotlin.R
 import com.example.basekotlin.data.optimizer.OptimizerKind
 import com.example.basekotlin.databinding.ActivityOptimizerViewerBinding
 import com.example.basekotlin.base.tap
-import com.example.basekotlin.ui.main.home.OptimizerInfoActivity
 
 class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(ActivityOptimizerViewerBinding::inflate) {
 
@@ -29,11 +28,16 @@ class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(Act
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val item = OptimizerScanResults.items.firstOrNull {
-            it.path == intent.getStringExtra(OptimizerInfoActivity.EXTRA_PATH)
-        } ?: return finish()
+        val path = intent.getStringExtra(OptimizerInfoActivity.EXTRA_PATH)
+        val fromScan = OptimizerScanResults.items.firstOrNull { it.path == path }
+        val item = fromScan ?: OptimizerSelection.items.firstOrNull { it.path == path }
+            ?: return finish()
         binding.btnBack.tap { finish() }
-        isVideo = OptimizerScanResults.kind == OptimizerKind.VIDEO
+        isVideo = if (fromScan != null) {
+            OptimizerScanResults.kind == OptimizerKind.VIDEO
+        } else {
+            OptimizerSelection.kind == OptimizerKind.VIDEO
+        }
         if (isVideo) {
             binding.ivPhoto.visibility = View.GONE
             binding.videoView.visibility = View.VISIBLE
@@ -79,7 +83,7 @@ class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(Act
     }
 
     private fun renderPlayIcon() {
-        binding.ivPlay.setImageResource(if (binding.videoView.isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow)
+        binding.ivPlay.setImageResource(if (binding.videoView.isPlaying) R.drawable.iv_pause_viewer else R.drawable.iv_play_viewer)
     }
 
     override fun onPause() {

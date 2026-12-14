@@ -5,13 +5,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_main">
 
-    <ImageView
-        android:id="@+id/ivBg"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -45,137 +38,207 @@
                 android:textColor="#0A050F" />
         </LinearLayout>
 
-        <LinearLayout
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:layout_weight="1">
 
-            <com.example.basekotlin.view.AlwaysMarqueeTextView
-                android:id="@+id/tvSelected"
-                style="@style/tittle_medium"
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:contentDescription="@null"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:textColor="#0A050F" />
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingBottom="92dp"
+                android:scrollbars="none">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rcvThumbs"
-                android:layout_width="match_parent"
-                android:layout_height="76dp"
-                android:layout_marginTop="12dp"
-                android:scrollbars="none" />
-
-            <com.example.basekotlin.view.AlwaysMarqueeTextView
-                style="@style/tittle_medium"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:contentDescription="@string/ui_preview"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:text="@string/ui_preview"
-                android:textColor="#0A050F" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="12dp"
-                android:layout_weight="1"
-                app:cardBackgroundColor="#E6E8F0"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp"
-                app:strokeColor="#330D0D0D"
-                app:strokeWidth="1dp">
-
-                <FrameLayout
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <ImageView
-                        android:id="@+id/ivPreview"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:contentDescription="@null"
-                        android:scaleType="centerCrop" />
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingTop="16dp">
 
                     <com.example.basekotlin.view.AlwaysMarqueeTextView
-                        android:id="@+id/tvName"
-                        style="@style/label_small"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvSelected"
+                        style="@style/tittle_medium"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="top|end"
-                        android:layout_margin="12dp"
-                        android:background="@drawable/bg_optimizer_size_pill"
                         android:contentDescription="@null"
-                        android:maxWidth="220dp"
-                        android:paddingHorizontal="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
+                        android:paddingHorizontal="16dp"
                         android:paddingVertical="4dp"
-                        android:textColor="#0A050F" />
-                </FrameLayout>
-            </com.google.android.material.card.MaterialCardView>
+                        android:textColor="#0A050F"
+                        android:textSize="16sp" />
 
-            <LinearLayout
+                    <FrameLayout
+                        android:id="@+id/layoutThumbs"
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:layout_marginTop="12dp">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rcvThumbs"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clipToPadding="false"
+                            android:overScrollMode="never"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="4dp"
+                            android:scrollbars="none" />
+
+                        <View
+                            android:layout_width="24dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="start"
+                            android:background="@drawable/bg_edge_fade_left"
+                            android:clickable="false"
+                            android:focusable="false" />
+
+                        <View
+                            android:layout_width="24dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="end"
+                            android:background="@drawable/bg_edge_fade_right"
+                            android:clickable="false"
+                            android:focusable="false" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:contentDescription="@string/ui_preview"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:paddingVertical="4dp"
+                            android:text="@string/ui_preview"
+                            android:textColor="#0A050F"
+                            android:textSize="16sp" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                app:cardBackgroundColor="#E6E8F0"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="0dp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintDimensionRatio="1:1"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:strokeColor="#330D0D0D"
+                                app:strokeWidth="1dp">
+
+                                <FrameLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent">
+
+                                    <ImageView
+                                        android:id="@+id/ivPreview"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:contentDescription="@null"
+                                        android:scaleType="centerCrop" />
+
+                                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                        android:id="@+id/tvName"
+                                        style="@style/label_medium"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="top|end"
+                                        android:layout_margin="8dp"
+                                        android:background="@drawable/bg_optimizer_name_pill"
+                                        android:contentDescription="@null"
+                                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                                        android:maxWidth="240dp"
+                                        android:paddingHorizontal="8dp"
+                                        android:paddingVertical="4dp"
+                                        android:textColor="#CC0A050F" />
+                                </FrameLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:minHeight="32dp"
+                            android:orientation="horizontal">
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                android:id="@+id/tvQuality"
+                                style="@style/tittle_medium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:contentDescription="@null"
+                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:textColor="#0A050F"
+                                android:textSize="16sp" />
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                android:id="@+id/tvSizeArrow"
+                                style="@style/body_large"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:contentDescription="@null"
+                                android:textColor="#CC0A050F" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekQuality"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:max="89"
+                            android:minHeight="24dp"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="6dp"
+                            android:progressDrawable="@drawable/bg_optimizer_seekbar_progress"
+                            android:splitTrack="false"
+                            android:thumb="@drawable/bg_optimizer_seekbar_thumb"
+                            android:thumbOffset="5dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <FrameLayout
+                android:id="@+id/bottomPanel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_nav_fade"
+                android:padding="16dp">
 
                 <com.example.basekotlin.view.AlwaysMarqueeTextView
-                    android:id="@+id/tvQuality"
+                    android:id="@+id/btnCompress"
                     style="@style/tittle_medium"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:contentDescription="@null"
+                    android:background="@drawable/bg_button_primary"
+                    android:contentDescription="@string/ui_compress"
                     android:fontFamily="@font/plus_jakarta_sans_bold"
-                    android:textColor="#0A050F" />
-
-                <com.example.basekotlin.view.AlwaysMarqueeTextView
-                    android:id="@+id/tvSizeArrow"
-                    style="@style/body_medium"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:contentDescription="@null"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:textColor="#CC0A050F" />
-            </LinearLayout>
-
-            <SeekBar
-                android:id="@+id/seekQuality"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:max="89"
-                android:progressTint="@color/orange_normal"
-                android:thumbTint="@color/orange_normal" />
-        </LinearLayout>
-
-        <FrameLayout
-            android:id="@+id/bottomPanel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_nav_fade"
-            android:padding="16dp">
-
-            <com.example.basekotlin.view.AlwaysMarqueeTextView
-                android:id="@+id/btnCompress"
-                style="@style/tittle_medium"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_button_primary"
-                android:contentDescription="@string/ui_compress"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:gravity="center"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="14dp"
-                android:text="@string/ui_compress"
-                android:textColor="#FFFFFF" />
+                    android:gravity="center"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="12dp"
+                    android:text="@string/ui_compress"
+                    android:textColor="@color/selector_button_primary_text"
+                    android:textSize="16sp" />
+            </FrameLayout>
         </FrameLayout>
     </LinearLayout>
 </FrameLayout>

@@ -3,7 +3,6 @@ package com.example.basekotlin.ui.about
 import android.annotation.SuppressLint
 import android.graphics.Paint
 import android.view.View
-import com.bumptech.glide.Glide
 import com.example.basekotlin.BuildConfig
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
@@ -24,7 +23,5 @@ class AboutActivity : BaseActivity<ActivityAboutBinding>(ActivityAboutBinding::i
         binding.ivBack.tap { onBack() }
         binding.tvPolicy.tap { startNextActivity(PolicyActivity::class.java, null) }
     }
-    override fun initView() {
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-    }
+    override fun initView() = Unit
 }

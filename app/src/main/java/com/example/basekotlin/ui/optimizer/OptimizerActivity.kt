@@ -38,9 +38,6 @@ import com.example.basekotlin.databinding.ItemOptimizerGroupHeaderBinding
 import com.example.basekotlin.databinding.ItemOptimizerThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import com.example.basekotlin.ui.deleted_activity.DeletedActivity
-import com.example.basekotlin.ui.main.home.OptimizerCompressActivity
-import com.example.basekotlin.ui.main.home.OptimizerInfoActivity
-import com.example.basekotlin.ui.main.home.OptimizerSelection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -165,7 +162,10 @@ class OptimizerActivity :
         binding.btnCompress.isEnabled = false
         lifecycleScope.launch {
             allItems = if (OptimizerScanResults.kind == kind) OptimizerScanResults.items
-            else OptimizerScanner.scan(this@OptimizerActivity, kind)
+            else OptimizerScanner.scan(this@OptimizerActivity, kind).also {
+                OptimizerScanResults.kind = kind
+                OptimizerScanResults.items = it
+            }
             applyFilter()
         }
     }
@@ -180,6 +180,8 @@ class OptimizerActivity :
                     selected.clear()
                 }
                 allItems = refreshed
+                OptimizerScanResults.kind = kind
+                OptimizerScanResults.items = refreshed
                 applyFilter()
             }
         }
@@ -382,7 +384,7 @@ class OptimizerActivity :
         inner class MediaHolder(val binding: ItemOptimizerThumbBinding) :
             RecyclerView.ViewHolder(binding.root) {
             init {
-                binding.ivThumb.tap {
+                binding.root.tap {
                     val pos = bindingAdapterPosition
                     if (pos == RecyclerView.NO_POSITION) return@tap
                     val currentRow = rows.getOrNull(pos) as? GridRow.Media ?: return@tap

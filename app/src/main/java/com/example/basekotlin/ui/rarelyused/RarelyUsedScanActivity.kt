@@ -26,9 +26,8 @@ class RarelyUsedScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBin
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.tvTitle.setText(R.string.home_rarely_used)
-        Glide.with(this).load("file:///android_asset/ui/cleanup/scan_phone_orange.png").into(binding.ivArt)
+        binding.ivArt.setImageResource(R.drawable.scan_phone_orange)
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.setText(R.string.view_apps)
         binding.btnViewFiles.isEnabled = false

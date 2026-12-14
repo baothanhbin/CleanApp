@@ -14,7 +14,6 @@ import com.b9ads.admob.bannerAds.collapsible.BannerGravity
 import com.b9default.a1_common_utils.ad.AdCommon
 import com.b9default.a1_common_utils.model_remote_config.ads.RemoteConfigAdNativeCollap
 import com.b9utils.util.remoteconfig.RemoteConfigOrigin
-import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.databinding.ActivityMainBinding
@@ -57,7 +56,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
     }
 
     override fun initView() {
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.navBar.background = navDrawable
         tabs.forEach { (_, content, res) ->
             content.ivIcon.setImageResource(res.first)

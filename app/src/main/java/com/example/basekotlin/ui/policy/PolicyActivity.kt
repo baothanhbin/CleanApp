@@ -21,7 +21,6 @@ class PolicyActivity : BaseActivity<ActivityPolicyBinding>(ActivityPolicyBinding
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun initView() {
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         /*        binding.viewTop.tvToolBar.text = getString(R.string.privacy_policy)
                 binding.viewTop.btnBack.inVisible()*/
         binding.webView.webViewClient = object : WebViewClient() {

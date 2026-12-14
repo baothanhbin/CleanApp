@@ -144,15 +144,17 @@
     </style>
 
 
-    <style name="PortOptionTab" parent="body_medium">
+    <style name="PortOptionTab" parent="label_small">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_height">36dp</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_marginEnd">7dp</item>
         <item name="android:gravity">center</item>
         <item name="android:background">@drawable/bg_opt_tab_selector</item>
         <item name="android:textColor">@color/opt_tab_text_selector</item>
-        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:paddingHorizontal">12dp</item>
     </style>
 
     <style name="PortOptionCard" parent="body_large">

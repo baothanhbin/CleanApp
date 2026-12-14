@@ -27,24 +27,22 @@ import com.example.basekotlin.base.tap
 
 class WifiSecurityActivity :
     BaseActivity<ActivityWifiSecurityBinding>(ActivityWifiSecurityBinding::inflate) {
-    private val b get() = binding
     private var checkJob: Job? = null
     private var openedWifiSettings = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.ivBack.tap { finish() }
-        b.btnReplace.tap {
+        binding.ivBack.tap { finish() }
+        binding.btnReplace.tap {
             openedWifiSettings = true
             openSystemShortcut(SystemShortcut.WIFI)
         }
-        b.rowInternet.tvLabel.text = getString(com.example.basekotlin.R.string.code_internet_access)
-        b.rowEncryption.tvLabel.text =
+        binding.rowInternet.tvLabel.text = getString(com.example.basekotlin.R.string.code_internet_access)
+        binding.rowEncryption.tvLabel.text =
             getString(com.example.basekotlin.R.string.code_encryption_and_authentication)
-        b.rowSsl.tvLabel.text =
+        binding.rowSsl.tvLabel.text =
             getString(com.example.basekotlin.R.string.code_check_wifi_for_sslstrip_risk)
-        b.rowDns.tvLabel.text =
+        binding.rowDns.tvLabel.text =
             getString(com.example.basekotlin.R.string.code_check_wifi_for_dns_risk)
         runChecks()
     }
@@ -59,9 +57,9 @@ class WifiSecurityActivity :
 
     private fun runChecks() {
         checkJob?.cancel()
-        b.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning)
-        b.ivArt.visibility = View.INVISIBLE
-        b.layoutBottom.visibility = View.GONE
+        binding.tvStatus.text = getString(com.example.basekotlin.R.string.code_scanning)
+        binding.ivArt.visibility = View.INVISIBLE
+        binding.layoutBottom.visibility = View.GONE
         checkJob = lifecycleScope.launch {
             val internet = withContext(Dispatchers.IO) {
                 val cm = getSystemService(ConnectivityManager::class.java)
@@ -70,7 +68,7 @@ class WifiSecurityActivity :
                     NetworkCapabilities.NET_CAPABILITY_VALIDATED
                 )
             }
-            setRow(b.rowInternet, internet)
+            setRow(binding.rowInternet, internet)
             val encrypted = withContext(Dispatchers.IO) {
                 if (!internet) false else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) true else {
                     @Suppress("DEPRECATION") val type =
@@ -78,7 +76,7 @@ class WifiSecurityActivity :
                     type != 0 && type != 1
                 }
             }
-            setRow(b.rowEncryption, encrypted)
+            setRow(binding.rowEncryption, encrypted)
             val (sslFree, dnsTrusted) = if (!internet) {
                 false to false
             } else {
@@ -88,24 +86,29 @@ class WifiSecurityActivity :
                     sslDeferred.await() to dnsDeferred.await()
                 }
             }
-            setRow(b.rowSsl, sslFree)
-            setRow(b.rowDns, dnsTrusted)
+            setRow(binding.rowSsl, sslFree)
+            setRow(binding.rowDns, dnsTrusted)
             val level = when {
                 !internet || !encrypted -> "DANGER"
                 !sslFree || !dnsTrusted -> "RISK"
                 else -> "SAFE"
             }
-            b.tvStatus.setText(
+            binding.tvStatus.setText(
                 when (level) {
                     "DANGER" -> R.string.wifi_danger
                     "RISK" -> R.string.wifi_risk
                     else -> R.string.wifi_safe
                 }
             )
-            Glide.with(this@WifiSecurityActivity)
-                .load("file:///android_asset/ui/tools/wifi_${level.lowercase()}.webp").into(b.ivArt)
-            b.ivArt.visibility = View.VISIBLE
-            b.layoutBottom.visibility = if (level == "SAFE") View.GONE else View.VISIBLE
+            binding.ivArt.setImageResource(
+                when (level) {
+                    "DANGER" -> R.drawable.wifi_danger
+                    "RISK" -> R.drawable.wifi_risk
+                    else -> R.drawable.wifi_safe
+                }
+            )
+            binding.ivArt.visibility = View.VISIBLE
+            binding.layoutBottom.visibility = if (level == "SAFE") View.GONE else View.VISIBLE
         }
     }
 

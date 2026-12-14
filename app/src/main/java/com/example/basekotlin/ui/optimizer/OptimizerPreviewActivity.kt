@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.optimizer
 
 import android.content.Intent
 import android.os.Bundle
@@ -29,6 +29,7 @@ import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerPreviewBinding
 import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
+import com.example.basekotlin.ui.main.home.FeatureResultActivity
 import com.example.basekotlin.worker.BaseMediaCompressWorker
 import com.example.basekotlin.worker.ImageCompressWorker
 import com.example.basekotlin.worker.VideoCompressWorker
@@ -39,22 +40,21 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
-internal object OptimizerSelection {
-    var kind = OptimizerKind.PHOTO
-    var items: List<OptimizerItem> = emptyList()
-    var resolution = OptimizerResolution.FHD
-    var quality = OptimizerQuality.BALANCED
-    var qualityPercent = 60
-    var saveMode = OptimizerSaveMode.COPY
-}
-
 class OptimizerPreviewActivity :
     BaseActivity<ActivityOptimizerPreviewBinding>(ActivityOptimizerPreviewBinding::inflate) {
-    private val b get() = binding
     private var index = 0
     private var compressing = false
     private var activeWorkId: UUID? = null
     private var estimateJob: Job? = null
+
+    private val activeStrokeColor by lazy { ContextCompat.getColor(this, R.color.orange_normal) }
+    private val inactiveStrokeColor = 0x330D0D0D
+    private val activeStrokeWidthPx by lazy {
+        (1.5f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+    }
+    private val inactiveStrokeWidthPx by lazy {
+        (1f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+    }
 
     private val uniqueWorkName: String
         get() = if (OptimizerSelection.kind == OptimizerKind.PHOTO) {
@@ -71,77 +71,90 @@ class OptimizerPreviewActivity :
             }
         })
         if (OptimizerSelection.items.isEmpty()) return finish()
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
         val isVideo = OptimizerSelection.kind == OptimizerKind.VIDEO
-        b.tvTitle.setText(if (isVideo) R.string.optimizer_videos else R.string.optimizer_photos)
+        binding.tvTitle.setText(if (isVideo) R.string.optimizer_videos else R.string.optimizer_photos)
 
-        val countStr = OptimizerSelection.items.size.toString()
-        val selectedLabel = getString(
-            if (isVideo) R.string.selected_videos_count else R.string.selected_photos_count,
-            OptimizerSelection.items.size
-        )
-        b.tvSelected.text = SpannableString(selectedLabel).apply {
-            val start = selectedLabel.lastIndexOf(countStr)
-            if (start >= 0) {
-                setSpan(
-                    ForegroundColorSpan(
-                        ContextCompat.getColor(this@OptimizerPreviewActivity, R.color.orange_normal)
-                    ),
-                    start,
-                    start + countStr.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-        }
-
-        b.rcvThumbs.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
-        b.rcvThumbs.itemAnimator = null
-        b.rcvThumbs.adapter = object : RecyclerView.Adapter<ThumbHolder>() {
-            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ThumbHolder(
-                ItemOptimizerPreviewThumbBinding.inflate(
-                    LayoutInflater.from(parent.context),
-                    parent,
-                    false
-                )
+        if (OptimizerSelection.items.size <= 1) {
+            binding.tvSelected.setText(
+                if (isVideo) R.string.selected_video else R.string.selected_photo
             )
-
-            override fun getItemCount() = OptimizerSelection.items.size
-
-            override fun onBindViewHolder(holder: ThumbHolder, position: Int, payloads: MutableList<Any>) {
-                if (payloads.isEmpty()) {
-                    onBindViewHolder(holder, position)
-                    return
+            binding.layoutThumbs.visibility = View.GONE
+        } else {
+            val countStr = OptimizerSelection.items.size.toString()
+            val selectedLabel = getString(
+                if (isVideo) R.string.selected_videos_count else R.string.selected_photos_count,
+                OptimizerSelection.items.size
+            )
+            binding.tvSelected.text = SpannableString(selectedLabel).apply {
+                val start = selectedLabel.lastIndexOf(countStr)
+                if (start >= 0) {
+                    setSpan(
+                        ForegroundColorSpan(
+                            ContextCompat.getColor(this@OptimizerPreviewActivity, R.color.orange_normal)
+                        ), start, start + countStr.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
                 }
-                holder.b.root.alpha = if (position == index) 1f else 0.72f
             }
+            binding.layoutThumbs.visibility = View.VISIBLE
+            binding.rcvThumbs.layoutManager =
+                LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
+            binding.rcvThumbs.itemAnimator = null
+            binding.rcvThumbs.adapter = object : RecyclerView.Adapter<ThumbHolder>() {
+                override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ThumbHolder(
+                    ItemOptimizerPreviewThumbBinding.inflate(
+                        LayoutInflater.from(parent.context), parent, false
+                    )
+                )
 
-            override fun onBindViewHolder(holder: ThumbHolder, position: Int) {
-                val item = OptimizerSelection.items[position]
-                Glide.with(holder.b.ivThumb).load(item.uri).centerCrop().into(holder.b.ivThumb)
-                holder.b.ivCheck.visibility = View.GONE
-                holder.b.root.alpha = if (position == index) 1f else 0.72f
-                holder.b.ivThumb.tap {
-                    val pos = holder.bindingAdapterPosition
-                    if (!compressing && pos != RecyclerView.NO_POSITION && index != pos) {
-                        val old = index
-                        index = pos
-                        notifyItemChanged(old, PAYLOAD_SELECTED)
-                        notifyItemChanged(index, PAYLOAD_SELECTED)
-                        render()
+                override fun getItemCount() = OptimizerSelection.items.size
+
+                override fun onBindViewHolder(
+                    holder: ThumbHolder, position: Int, payloads: MutableList<Any>
+                ) {
+                    if (payloads.isEmpty()) {
+                        onBindViewHolder(holder, position)
+                        return
+                    }
+                    bindThumbState(holder, position)
+                }
+
+                override fun onBindViewHolder(holder: ThumbHolder, position: Int) {
+                    val item = OptimizerSelection.items[position]
+                    Glide.with(holder.b.ivThumb).load(item.uri).centerCrop().into(holder.b.ivThumb)
+                    bindThumbState(holder, position)
+                    holder.b.cardThumb.tap {
+                        val pos = holder.bindingAdapterPosition
+                        if (!compressing && pos != RecyclerView.NO_POSITION && index != pos) {
+                            val old = index
+                            index = pos
+                            notifyItemChanged(old, PAYLOAD_SELECTED)
+                            notifyItemChanged(index, PAYLOAD_SELECTED)
+                            scrollThumbToCenter(pos)
+                            render()
+                        }
                     }
                 }
+
+                private fun bindThumbState(holder: ThumbHolder, position: Int) {
+                    val isSelected = position == index
+                    holder.b.cardThumb.strokeColor =
+                        if (isSelected) activeStrokeColor else inactiveStrokeColor
+                    holder.b.cardThumb.strokeWidth =
+                        if (isSelected) activeStrokeWidthPx else inactiveStrokeWidthPx
+                }
             }
         }
 
-        b.ivBack.tap { if (!compressing) finish() }
-        b.ivPreview.tap {
+        binding.ivBack.tap { if (!compressing) finish() }
+        binding.ivPreview.tap {
             if (!compressing) startActivity(
-                Intent(this, OptimizerInfoActivity::class.java)
-                    .putExtra(OptimizerInfoActivity.EXTRA_PATH, OptimizerSelection.items[index].path)
+                Intent(this, OptimizerInfoActivity::class.java).putExtra(
+                        OptimizerInfoActivity.EXTRA_PATH, OptimizerSelection.items[index].path
+                    )
             )
         }
-        b.seekQuality.progress = (OptimizerSelection.qualityPercent - 10).coerceIn(0, 89)
-        b.seekQuality.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+        binding.seekQuality.progress = (OptimizerSelection.qualityPercent - 10).coerceIn(0, 89)
+        binding.seekQuality.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 OptimizerSelection.qualityPercent = progress + 10
                 renderEstimate(debounceMs = if (fromUser) 180L else 0L)
@@ -150,15 +163,24 @@ class OptimizerPreviewActivity :
             override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
             override fun onStopTrackingTouch(seekBar: SeekBar) = Unit
         })
-        b.btnCompress.tap { compress() }
+        binding.btnCompress.tap { compress() }
         render()
         observeUniqueWork()
     }
 
+    private fun scrollThumbToCenter(position: Int) {
+        binding.rcvThumbs.post {
+            val lm = binding.rcvThumbs.layoutManager as? LinearLayoutManager ?: return@post
+            val thumbWidthPx = (80 * resources.displayMetrics.density).toInt()
+            val offset = (binding.rcvThumbs.width - thumbWidthPx) / 2
+            lm.scrollToPositionWithOffset(position, offset.coerceAtLeast(0))
+        }
+    }
+
     private fun render() {
         val item = OptimizerSelection.items[index]
-        Glide.with(this).load(item.uri).centerCrop().into(b.ivPreview)
-        b.tvName.text = item.name
+        Glide.with(this).load(item.uri).centerCrop().into(binding.ivPreview)
+        binding.tvName.text = item.name
         renderEstimate(debounceMs = 0L)
     }
 
@@ -168,16 +190,13 @@ class OptimizerPreviewActivity :
         val percent = OptimizerSelection.qualityPercent
         val percentToken = "$percent%"
         val qualityLabel = getString(R.string.ui_select_quality_percent, percent)
-        b.tvQuality.text = SpannableString(qualityLabel).apply {
+        binding.tvQuality.text = SpannableString(qualityLabel).apply {
             val start = qualityLabel.lastIndexOf(percentToken)
             if (start >= 0) {
                 setSpan(
                     ForegroundColorSpan(
                         ContextCompat.getColor(this@OptimizerPreviewActivity, R.color.orange_normal)
-                    ),
-                    start,
-                    start + percentToken.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    ), start, start + percentToken.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
             }
         }
@@ -186,26 +205,19 @@ class OptimizerPreviewActivity :
         estimateJob = lifecycleScope.launch {
             if (debounceMs > 0L) delay(debounceMs)
             val bytes = MediaCompressor.estimateBytes(
-                item,
-                OptimizerSelection.kind,
-                OptimizerSelection.resolution,
-                percent
+                item, OptimizerSelection.kind, OptimizerSelection.resolution, percent
             )
             val estText = Formatter.formatFileSize(this@OptimizerPreviewActivity, bytes)
             val arrowText = getString(R.string.ui_size_arrow, origText, estText)
-            b.tvSizeArrow.text = SpannableString(arrowText).apply {
+            binding.tvSizeArrow.text = SpannableString(arrowText).apply {
                 val start = arrowText.lastIndexOf(estText)
                 if (start >= 0) {
                     setSpan(
                         ForegroundColorSpan(
                             ContextCompat.getColor(
-                                this@OptimizerPreviewActivity,
-                                R.color.orange_normal
+                                this@OptimizerPreviewActivity, R.color.orange_normal
                             )
-                        ),
-                        start,
-                        start + estText.length,
-                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        ), start, start + estText.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                     )
                 }
             }
@@ -213,8 +225,7 @@ class OptimizerPreviewActivity :
     }
 
     private fun observeUniqueWork() {
-        WorkManager.getInstance(this)
-            .getWorkInfosForUniqueWorkLiveData(uniqueWorkName)
+        WorkManager.getInstance(this).getWorkInfosForUniqueWorkLiveData(uniqueWorkName)
             .observe(this) { infos ->
                 val info = infos?.firstOrNull() ?: return@observe
                 handleWorkInfo(info)
@@ -227,14 +238,14 @@ class OptimizerPreviewActivity :
             WorkInfo.State.ENQUEUED, WorkInfo.State.RUNNING -> {
                 activeWorkId = info.id
                 compressing = true
-                b.btnCompress.isEnabled = false
-                b.seekQuality.isEnabled = false
+                binding.btnCompress.isEnabled = false
+                binding.seekQuality.isEnabled = false
                 val current = info.progress.getInt(BaseMediaCompressWorker.KEY_CURRENT, 0)
                 val total = info.progress.getInt(BaseMediaCompressWorker.KEY_TOTAL, totalFallback)
                 if (current > 0 && total > 0) {
-                    b.btnCompress.text = getString(R.string.compressing_count, current, total)
+                    binding.btnCompress.text = getString(R.string.compressing_count, current, total)
                 } else if (total > 0) {
-                    b.btnCompress.text = getString(R.string.compressing_count, 1, total)
+                    binding.btnCompress.text = getString(R.string.compressing_count, 1, total)
                 }
             }
 
@@ -251,21 +262,20 @@ class OptimizerPreviewActivity :
                     ?: if (OptimizerSelection.kind == OptimizerKind.PHOTO) "photo" else "video"
                 if (completed > 0) {
                     startActivity(
-                        Intent(this, FeatureResultActivity::class.java)
-                            .putExtra(FeatureResultActivity.EXTRA_SOURCE, source)
-                            .putExtra(FeatureResultActivity.EXTRA_COMPRESS, true)
-                            .putExtra(
+                        Intent(this, FeatureResultActivity::class.java).putExtra(
+                                FeatureResultActivity.EXTRA_SOURCE,
+                                source
+                            ).putExtra(FeatureResultActivity.EXTRA_COMPRESS, true).putExtra(
                                 FeatureResultActivity.EXTRA_FREED_BYTES,
                                 (original - compressed).coerceAtLeast(0L)
-                            )
-                            .putExtra(FeatureResultActivity.EXTRA_ORIGINAL_BYTES, original)
+                            ).putExtra(FeatureResultActivity.EXTRA_ORIGINAL_BYTES, original)
                             .putExtra(FeatureResultActivity.EXTRA_COMPRESSED_BYTES, compressed)
                     )
                     finish()
                 } else {
-                    b.btnCompress.isEnabled = true
-                    b.seekQuality.isEnabled = true
-                    b.btnCompress.text = getString(R.string.code_nothing_saved_retry)
+                    binding.btnCompress.isEnabled = true
+                    binding.seekQuality.isEnabled = true
+                    binding.btnCompress.text = getString(R.string.code_nothing_saved_retry)
                 }
             }
 
@@ -273,9 +283,9 @@ class OptimizerPreviewActivity :
                 if (activeWorkId != info.id) return
                 activeWorkId = null
                 compressing = false
-                b.btnCompress.isEnabled = true
-                b.seekQuality.isEnabled = true
-                b.btnCompress.text = getString(R.string.code_nothing_saved_retry)
+                binding.btnCompress.isEnabled = true
+                binding.seekQuality.isEnabled = true
+                binding.btnCompress.text = getString(R.string.code_nothing_saved_retry)
             }
 
             else -> Unit
@@ -288,9 +298,9 @@ class OptimizerPreviewActivity :
         if (items.isEmpty()) return
         estimateJob?.cancel()
         compressing = true
-        b.btnCompress.isEnabled = false
-        b.seekQuality.isEnabled = false
-        b.btnCompress.text = getString(R.string.compressing_count, 1, items.size)
+        binding.btnCompress.isEnabled = false
+        binding.seekQuality.isEnabled = false
+        binding.btnCompress.text = getString(R.string.compressing_count, 1, items.size)
 
         lifecycleScope.launch {
             val request = withContext(Dispatchers.IO) {
@@ -330,4 +340,13 @@ class OptimizerPreviewActivity :
     companion object {
         private const val PAYLOAD_SELECTED = "selected"
     }
+}
+
+internal object OptimizerSelection {
+    var kind = OptimizerKind.PHOTO
+    var items: List<OptimizerItem> = emptyList()
+    var resolution = OptimizerResolution.FHD
+    var quality = OptimizerQuality.BALANCED
+    var qualityPercent = 60
+    var saveMode = OptimizerSaveMode.COPY
 }

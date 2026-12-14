@@ -25,21 +25,19 @@ import java.util.Date
 import java.util.Locale
 
 class ActivityMonitorAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
-    private val b get() = binding
     private val dateFormatter by lazy { DateFormat.getMediumDateFormat(this) }
     private var openedAppDetails = false
     private var refreshJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(b.ivBg)
-        b.tvTitle.text = getString(com.example.basekotlin.R.string.code_activity_monitor)
-        b.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, ActivityMonitorResults.apps.size)
-        b.btnDelete.visibility = View.GONE
-        b.btnSelectAll.visibility = View.GONE
-        b.ivBack.tap { finish() }
-        b.fileList.layoutManager = LinearLayoutManager(this)
-        b.fileList.adapter = object : RecyclerView.Adapter<Holder>() {
+        binding.tvTitle.text = getString(com.example.basekotlin.R.string.code_activity_monitor)
+        binding.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, ActivityMonitorResults.apps.size)
+        binding.btnDelete.visibility = View.GONE
+        binding.btnSelectAll.visibility = View.GONE
+        binding.ivBack.tap { finish() }
+        binding.fileList.layoutManager = LinearLayoutManager(this)
+        binding.fileList.adapter = object : RecyclerView.Adapter<Holder>() {
             override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
                 ItemAppRowBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             )
@@ -90,8 +88,8 @@ class ActivityMonitorAppsActivity : BaseActivity<ActivityFileListBinding>(Activi
             }
             if (filtered.size != ActivityMonitorResults.apps.size) {
                 ActivityMonitorResults.apps = filtered
-                b.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, filtered.size)
-                b.fileList.adapter?.notifyDataSetChanged()
+                binding.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, filtered.size)
+                binding.fileList.adapter?.notifyDataSetChanged()
             }
         }
     }

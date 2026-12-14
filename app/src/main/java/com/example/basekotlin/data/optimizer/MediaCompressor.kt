@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.media.ExifInterface
-import android.media.MediaCodecInfo
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaScannerConnection
@@ -461,12 +460,50 @@ object MediaCompressor {
     ): Boolean {
         val encoderSettings = VideoEncoderSettings.Builder()
             .setBitrate(targetBitrate)
-            .setBitrateMode(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR)
             .build()
-        val encoder = DefaultEncoderFactory.Builder(context.applicationContext)
-            .setRequestedVideoEncoderSettings(encoderSettings)
+        val firstErrorCode = executeVideoTransform(
+            context = context,
+            item = item,
+            shortSide = shortSide,
+            targetHeight = targetHeight,
+            resolution = resolution,
+            encoderSettings = encoderSettings,
+            outputFile = outputFile
+        )
+        if (firstErrorCode == null) return true
+
+        if (firstErrorCode == ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED) {
+            Log.w(TAG, "[Video] Retrying ${item.name} with default encoder settings")
+            withContext(Dispatchers.IO) { runCatching { outputFile.delete() } }
+            return executeVideoTransform(
+                context = context,
+                item = item,
+                shortSide = shortSide,
+                targetHeight = targetHeight,
+                resolution = resolution,
+                encoderSettings = null,
+                outputFile = outputFile
+            ) == null
+        }
+        return false
+    }
+
+    @androidx.annotation.OptIn(UnstableApi::class)
+    private suspend fun executeVideoTransform(
+        context: Context,
+        item: OptimizerItem,
+        shortSide: Int,
+        targetHeight: Int,
+        resolution: OptimizerResolution,
+        encoderSettings: VideoEncoderSettings?,
+        outputFile: File
+    ): Int? {
+        val encoderBuilder = DefaultEncoderFactory.Builder(context.applicationContext)
             .setEnableFallback(true)
-            .build()
+        if (encoderSettings != null) {
+            encoderBuilder.setRequestedVideoEncoderSettings(encoderSettings)
+        }
+        val encoder = encoderBuilder.build()
 
         return withContext(Dispatchers.Main) {
             suspendCancellableCoroutine { continuation ->
@@ -474,7 +511,7 @@ object MediaCompressor {
                     .setEncoderFactory(encoder)
                     .addListener(object : Transformer.Listener {
                         override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                            if (continuation.isActive) continuation.resume(true)
+                            if (continuation.isActive) continuation.resume(null)
                         }
 
                         override fun onError(
@@ -487,7 +524,7 @@ object MediaCompressor {
                                 "[Video] Transformer error for ${item.name}: code=${exportException.errorCodeName}",
                                 exportException
                             )
-                            if (continuation.isActive) continuation.resume(false)
+                            if (continuation.isActive) continuation.resume(exportException.errorCode)
                         }
                     })
                     .build()
@@ -502,7 +539,10 @@ object MediaCompressor {
                     )
                 }
                 runCatching { transformer.start(builder.build(), outputFile.path) }
-                    .onFailure { if (continuation.isActive) continuation.resume(false) }
+                    .onFailure {
+                        Log.e(TAG, "[Video] Failed to start Transformer for ${item.name}", it)
+                        if (continuation.isActive) continuation.resume(ExportException.ERROR_CODE_UNSPECIFIED)
+                    }
                 continuation.invokeOnCancellation { transformer.cancel() }
             }
         }

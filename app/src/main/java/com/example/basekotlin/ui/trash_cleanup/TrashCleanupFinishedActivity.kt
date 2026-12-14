@@ -16,7 +16,6 @@ class TrashCleanupFinishedActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         val freed = intent.getLongExtra(EXTRA_FREED_BYTES, 0L)
         binding.ringDone.sweep = 360f
         binding.ivBack.tap { finish() }

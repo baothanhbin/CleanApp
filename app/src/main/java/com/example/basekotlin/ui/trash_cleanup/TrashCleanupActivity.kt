@@ -43,7 +43,6 @@ class TrashCleanupActivity :
                 if (!cleaning) finish()
             }
         })
-        Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
         binding.ivBack.tap { if (!cleaning) finish() }
         binding.btnCleanUp.tap { clean() }
         binding.AroundScan.rotatingBorder = true
