@@ -51,8 +51,9 @@
     <string name="play_video">Play or pause video</string>
     <string name="permission_illustration">Permission illustration</string>
     <string name="previous">Previous</string>
+    <string name="delete_confirmation">Delete Confirmation</string>
     <string name="delete">Delete</string>
-    <string name="delete_confirm_channel_message">Do you want to delete this channel</string>
+    <string name="delete_confirm_channel_message">Are you sure you want to deleted selected files? You won’t be able to recover them.</string>
     <string name="ok" translatable="false">OK</string>
     <string name="intro_page_one">Intro page 1</string>
     <string name="intro_page_two">Intro page 2</string>
@@ -125,9 +126,11 @@
     <string name="duplicate_files">Duplicate Files</string>
     <string name="found_files">Found %1$d files</string>
     <string name="found_photos">Found %1$d photos</string>
+    <string name="found_photo_files">We have found %1$d photo files</string>
+    <string name="found_video_files">We have found %1$d video files</string>
+    <string name="select_size">Select Size</string>
     <string name="compress_size">Compress %1$s</string>
     <string name="delete_files_confirm">Delete selected files? This cannot be undone.</string>
-    <string name="delete_confirmation">Delete Confirmation</string>
     <string name="delete_confirmation_message">Are you sure you want to delete the selected files? You won’t be able to recover them.</string>
     <string name="view_apps">View Apps</string>
     <string name="found_apps">Found %1$d apps</string>
@@ -294,7 +297,7 @@
     <string name="ui_save_copy">Save copy</string>
     <string name="ui_save_mode">Save mode</string>
     <string name="ui_scan_again">Scan again</string>
-    <string name="ui_scan_complete">Scan complete</string>
+    <string name="ui_scan_success">Scan Success</string>
     <string name="ui_scanning">Scanning…</string>
     <string name="ui_screenshots_cleaner">Screenshots cleaner</string>
     <string name="ui_select_all">Select all</string>

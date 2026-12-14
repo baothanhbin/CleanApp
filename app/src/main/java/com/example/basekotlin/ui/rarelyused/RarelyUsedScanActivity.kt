@@ -11,7 +11,7 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.data.apps.RarelyUsedApp
 import com.example.basekotlin.data.apps.RarelyUsedAppScanner
-import com.example.basekotlin.databinding.ActivityFeatureScanBinding
+import com.example.basekotlin.databinding.ActivityScanBinding
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import com.example.basekotlin.base.tap
@@ -20,7 +20,7 @@ import com.example.basekotlin.ui.scan.updateScanMotion
 
 object RarelyUsedResults { var apps: List<RarelyUsedApp> = emptyList() }
 
-class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatureScanBinding::inflate) {
+class RarelyUsedScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
 
     private var animator: ValueAnimator? = null
 
@@ -32,7 +32,6 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.setText(R.string.view_apps)
         binding.btnViewFiles.isEnabled = false
-        binding.btnViewFiles.alpha = .5f
         binding.btnViewFiles.tap {
             startActivity(Intent(this, RarelyUsedAppsActivity::class.java))
             finish()
@@ -60,7 +59,6 @@ class RarelyUsedScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             binding.ringDone.sweep = 360f
             binding.tvFound.text = getString(R.string.found_apps, RarelyUsedResults.apps.size)
             binding.btnViewFiles.isEnabled = RarelyUsedResults.apps.isNotEmpty()
-            binding.btnViewFiles.alpha = if (binding.btnViewFiles.isEnabled) 1f else .5f
         }
     }
 

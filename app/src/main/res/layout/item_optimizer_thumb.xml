@@ -30,7 +30,7 @@
                 android:contentDescription="@null"
                 android:scaleType="centerCrop" />
 
-            <com.example.basekotlin.view.AlwaysMarqueeTextView
+            <TextView
                 android:id="@+id/tvSize"
                 style="@style/label_small"
                 android:layout_width="wrap_content"
@@ -39,7 +39,9 @@
                 android:layout_margin="8dp"
                 android:background="@drawable/bg_optimizer_size_pill"
                 android:contentDescription="@null"
+                android:ellipsize="end"
                 android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:maxLines="1"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="4dp"
                 android:textColor="#CC0A050F" />

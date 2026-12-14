@@ -132,13 +132,6 @@ class TrashCleanupActivity :
         binding.btnCleanUp.text =
             getString(R.string.trash_clean_up_button, Formatter.formatFileSize(this, bytes))
         binding.btnCleanUp.isEnabled = bytes > 0L && !cleaning
-        binding.btnCleanUp.setBackgroundResource(
-            if (binding.btnCleanUp.isEnabled) R.drawable.bg_button_primary
-            else R.drawable.bg_button_scanning
-        )
-        binding.btnCleanUp.setTextColor(
-            if (binding.btnCleanUp.isEnabled) Color.WHITE else Color.rgb(217, 147, 103)
-        )
     }
 
     private fun clean() {
@@ -146,8 +139,6 @@ class TrashCleanupActivity :
         if (selected.isEmpty() || cleaning) return
         cleaning = true
         binding.btnCleanUp.isEnabled = false
-        binding.btnCleanUp.setBackgroundResource(R.drawable.bg_button_scanning)
-        binding.btnCleanUp.setTextColor(Color.rgb(217, 147, 103))
         lifecycleScope.launch {
             val freed = JunkScanner.clean(this@TrashCleanupActivity, value, selected.toSet())
             startActivity(

@@ -48,7 +48,7 @@
     <com.example.basekotlin.view.AlwaysMarqueeTextView android:paddingHorizontal="16dp" android:paddingVertical="14dp" style="@style/tittle_medium" android:id="@+id/btnDelete" android:layout_width="0dp" android:layout_height="wrap_content"
         android:layout_margin="16dp" android:background="@drawable/bg_button_primary"
         android:gravity="center" android:text="@string/delete"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/selector_button_primary_text"
         app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" android:contentDescription="@string/delete" />
 </androidx.constraintlayout.widget.ConstraintLayout>

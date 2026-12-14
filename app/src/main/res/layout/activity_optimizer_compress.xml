@@ -384,7 +384,7 @@
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="14dp"
                 android:text="@string/ui_compress"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/selector_button_primary_text" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

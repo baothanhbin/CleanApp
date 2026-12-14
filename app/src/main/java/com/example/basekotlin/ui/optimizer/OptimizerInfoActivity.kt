@@ -10,6 +10,8 @@ import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.data.optimizer.OptimizerKind
 import com.example.basekotlin.databinding.ActivityOptimizerInfoBinding
+import com.example.basekotlin.ui.optimizer.OptimizerScanResults
+import com.example.basekotlin.ui.optimizer.OptimizerViewerActivity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

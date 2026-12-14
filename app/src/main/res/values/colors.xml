@@ -4,6 +4,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <color name="orange_normal">#F46B15</color>
+    <color name="button_inactive">#5CFFFFFF</color>
 
     <color name="color_progress_splash">#160B0B</color>
 

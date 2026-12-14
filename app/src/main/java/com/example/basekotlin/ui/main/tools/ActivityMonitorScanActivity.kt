@@ -12,7 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.ui.scan.updateScanMotion
 import com.example.basekotlin.ui.scan.installScanBack
-import com.example.basekotlin.databinding.ActivityFeatureScanBinding
+import com.example.basekotlin.databinding.ActivityScanBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -33,7 +33,7 @@ internal data class MonitoredApp(
     val foregroundMs: Long,
 )
 
-class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatureScanBinding::inflate) {
+class ActivityMonitorScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
     private val b get() = binding
     private var animator: ValueAnimator? = null
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,7 +45,6 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
         installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
         b.btnViewFiles.isEnabled = false
-        b.btnViewFiles.alpha = .5f
         b.btnViewFiles.tap {
             startActivity(Intent(this, ActivityMonitorAppsActivity::class.java))
             finish()
@@ -111,7 +110,6 @@ class ActivityMonitorScanActivity : BaseActivity<ActivityFeatureScanBinding>(Act
             b.ringDone.sweep = 360f
             b.tvFound.text = getString(com.example.basekotlin.R.string.apps_found, ActivityMonitorResults.apps.size)
             b.btnViewFiles.isEnabled = ActivityMonitorResults.apps.isNotEmpty()
-            b.btnViewFiles.alpha = if (b.btnViewFiles.isEnabled) 1f else .5f
         }
     }
     override fun onDestroy() { animator?.cancel(); super.onDestroy() }

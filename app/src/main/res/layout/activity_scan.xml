@@ -80,13 +80,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
 
-                    <ImageView
+                    <com.airbnb.lottie.LottieAnimationView
                         android:id="@+id/ivArt"
                         android:layout_width="132dp"
                         android:layout_height="132dp"
                         android:layout_gravity="center"
                         android:contentDescription="@null"
-                        android:scaleType="fitCenter" />
+                        android:scaleType="fitCenter"
+                        app:lottie_loop="true"
+                        app:lottie_renderMode="hardware" />
                 </FrameLayout>
 
                 <com.example.basekotlin.view.AlwaysMarqueeTextView
@@ -112,12 +114,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
-                <ImageView
-                    android:layout_width="132dp"
-                    android:layout_height="87dp"
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/ivCheck"
+                    android:layout_width="240dp"
+                    android:layout_height="240dp"
                     android:layout_gravity="center"
                     android:contentDescription="@null"
-                    android:src="@drawable/check_mark" />
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/iv_check"
+                    app:lottie_renderMode="hardware" />
             </FrameLayout>
         </LinearLayout>
     </com.example.basekotlin.widget.GlassCard>
@@ -135,17 +141,19 @@
         app:layout_constraintTop_toBottomOf="@id/cardStatus">
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
-            style="@style/tittle_large"
+            style="@style/tittle_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="@string/ui_scan_complete"
+            android:textSize="16sp"
+            android:contentDescription="@string/ui_scan_success"
             android:fontFamily="@font/clash_display_semibold"
-            android:text="@string/ui_scan_complete"
+            android:text="@string/ui_scan_success"
             android:textColor="#0A050F" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvFound"
             style="@style/body_large"
+            android:textSize="14sp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -174,6 +182,6 @@
             android:paddingHorizontal="16dp"
             android:paddingVertical="14dp"
             android:text="@string/ui_view_files"
-            android:textColor="#FFFFFF" />
+            android:textColor="@color/selector_button_primary_text" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -8,8 +8,6 @@ import com.example.basekotlin.databinding.DialogDeleteBinding
 
 class DeleteDialog(
     context: Context,
-    private val title: String? = null,
-    private val message: String? = null,
     private val onDelete: () -> Unit,
 ) : BaseDialog<DialogDeleteBinding>(context, true) {
 
@@ -25,8 +23,6 @@ class DeleteDialog(
     override fun bindView() {
         binding.tvDeleteMessage.setSingleLine(false)
         binding.tvDeleteMessage.ellipsize = null
-        binding.tvDeleteTitle.text = title
-        binding.tvDeleteMessage.text = message
         binding.btnCancel.tap { dismiss() }
         binding.btnDelete.tap {
             dismiss()

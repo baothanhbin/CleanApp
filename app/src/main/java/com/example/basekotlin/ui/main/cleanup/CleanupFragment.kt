@@ -7,15 +7,14 @@ import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.databinding.FragmentCleanupBinding
 import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.ui.files.FileScanActivity
-import com.example.basekotlin.ui.main.home.OptimizerActivity
-import com.example.basekotlin.ui.main.home.OptimizerScanActivity
+import com.example.basekotlin.ui.optimizer.OptimizerActivity
+import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
 import com.example.basekotlin.ui.main.home.RarelyUsedScanActivity
 import com.example.basekotlin.ui.main.home.SystemShortcut
 import com.example.basekotlin.ui.main.home.openSystemShortcut

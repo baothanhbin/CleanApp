@@ -28,6 +28,7 @@ import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerCompressBinding
 import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
+import com.example.basekotlin.ui.deleted_activity.DeletedActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -164,11 +165,7 @@ class OptimizerCompressActivity :
             finish()
         }
         b.btnDelete.tap {
-            DeleteDialog(
-                this,
-                getString(R.string.delete_confirmation),
-                getString(R.string.delete_confirmation_message)
-            ) { deleteSelected() }.show()
+            DeleteDialog(this) { deleteSelected() }.show()
         }
     }
 
@@ -218,7 +215,6 @@ class OptimizerCompressActivity :
         b.btnDelete.isEnabled = enabled
         b.btnCompress.isEnabled = enabled
         b.btnDelete.alpha = if (enabled) 1f else .5f
-        b.btnCompress.alpha = if (enabled) 1f else .5f
     }
 
     private fun deleteSelected() {
@@ -249,7 +245,7 @@ class OptimizerCompressActivity :
             pathsSnapshot.any { !File(it).exists() }
         }
         if (!anyDeleted) return
-        startActivity(Intent(this, FeatureDeletedActivity::class.java))
+        startActivity(Intent(this, DeletedActivity::class.java))
         finish()
     }
 

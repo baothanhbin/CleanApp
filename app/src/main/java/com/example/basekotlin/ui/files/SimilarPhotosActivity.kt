@@ -20,6 +20,7 @@ import com.example.basekotlin.databinding.ActivitySimilarPhotosBinding
 import com.example.basekotlin.databinding.ItemSimilarGroupBinding
 import com.example.basekotlin.databinding.ItemSimilarPhotoBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
+import com.example.basekotlin.ui.deleted_activity.DeletedActivity
 import com.example.basekotlin.ui.files.FileScanActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -122,18 +123,13 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
             else R.drawable.ic_opt_checkbox_blank
         )
         b.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
-        b.btnDelete.alpha = if (b.btnDelete.isEnabled) 1f else .5f
         b.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
         else getString(R.string.delete_count, selected.size)
     }
 
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(
-            this,
-            getString(R.string.delete_confirmation),
-            getString(R.string.delete_confirmation_message)
-        ) { deleteSelected() }.show()
+        DeleteDialog(this) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
@@ -169,7 +165,7 @@ class SimilarPhotosActivity : BaseActivity<ActivitySimilarPhotosBinding>(Activit
                 ImageScanResults.similarGroups = emptyList()
             }
             startActivity(
-                Intent(this@SimilarPhotosActivity, FeatureDeletedActivity::class.java)
+                Intent(this@SimilarPhotosActivity, DeletedActivity::class.java)
                     .putExtra(
                         FeatureResultActivity.EXTRA_SOURCE,
                         if (screenshotMode) FileScanActivity.SCREENSHOT else FileScanActivity.SIMILAR

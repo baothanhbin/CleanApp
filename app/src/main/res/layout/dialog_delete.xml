@@ -18,30 +18,35 @@
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/tvDeleteTitle"
+            style="@style/header_small"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:includeFontPadding="false"
-            android:text="@string/delete"
-            android:textColor="#0A050F"
+            android:contentDescription="@string/delete"
             android:fontFamily="@font/clash_display_semibold"
+            android:includeFontPadding="false"
+            android:text="@string/delete_confirmation"
+            android:textColor="#0A050F"
             android:textSize="24sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" style="@style/header_small" android:contentDescription="@string/delete" />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <com.example.basekotlin.view.AlwaysMarqueeTextView
+        <TextView
             android:id="@+id/tvDeleteMessage"
+            style="@style/body_large"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:contentDescription="@string/delete_confirmation_message"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:lineSpacingExtra="8dp"
-            android:text="@string/delete_confirm_channel_message"
-            android:textColor="#39323D"
+            android:text="@string/delete_confirmation_message"
+            android:textColor="#CC0A050F"
+            android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDeleteTitle" style="@style/body_large" android:contentDescription="@string/delete_confirm_channel_message" />
+            app:layout_constraintTop_toBottomOf="@id/tvDeleteTitle" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/buttonCenterGuide"
@@ -52,40 +57,44 @@
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnCancel"
+            style="@style/tittle_medium"
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_marginTop="25dp"
             android:layout_marginEnd="12dp"
             android:background="@drawable/bg_white_corner_cancel"
+            android:contentDescription="@string/cancel"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:includeFontPadding="false"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:text="@string/cancel"
             android:textColor="#0A050F"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/buttonCenterGuide"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDeleteMessage" style="@style/tittle_medium" android:contentDescription="@string/cancel" />
+            app:layout_constraintTop_toBottomOf="@id/tvDeleteMessage" />
 
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             android:id="@+id/btnDelete"
+            style="@style/tittle_medium"
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_marginStart="12dp"
             android:background="@drawable/bg_delete_confirm"
+            android:contentDescription="@string/delete"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:gravity="center"
             android:includeFontPadding="false"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:text="@string/delete"
             android:textColor="@color/white"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
             app:layout_constraintBottom_toBottomOf="@+id/btnCancel"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/buttonCenterGuide"
-            app:layout_constraintTop_toTopOf="@+id/btnCancel" style="@style/tittle_medium" android:contentDescription="@string/delete" />
+            app:layout_constraintTop_toTopOf="@+id/btnCancel" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

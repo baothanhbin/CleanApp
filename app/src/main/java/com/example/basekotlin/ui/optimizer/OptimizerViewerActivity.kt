@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.optimizer
 
 import android.os.Bundle
 import android.os.Handler
@@ -11,6 +11,7 @@ import com.example.basekotlin.R
 import com.example.basekotlin.data.optimizer.OptimizerKind
 import com.example.basekotlin.databinding.ActivityOptimizerViewerBinding
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.main.home.OptimizerInfoActivity
 
 class OptimizerViewerActivity : BaseActivity<ActivityOptimizerViewerBinding>(ActivityOptimizerViewerBinding::inflate) {
 

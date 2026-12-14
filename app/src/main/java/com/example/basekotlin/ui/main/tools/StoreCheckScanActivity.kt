@@ -10,7 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
-import com.example.basekotlin.databinding.ActivityFeatureScanBinding
+import com.example.basekotlin.databinding.ActivityScanBinding
 import com.example.basekotlin.ui.scan.installScanBack
 import com.example.basekotlin.ui.scan.updateScanMotion
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +32,7 @@ internal object StoreCheckResults {
     var apps: List<Pair<String, String>> = emptyList()
 }
 
-class StoreCheckScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatureScanBinding::inflate) {
+class StoreCheckScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
     private val b get() = binding
     private var animator: ValueAnimator? = null
     private val activeConnections = Collections.synchronizedSet(HashSet<HttpURLConnection>())
@@ -46,7 +46,6 @@ class StoreCheckScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
         installScanBack(b.ivBack) { b.layoutScanning.visibility == View.VISIBLE }
         b.btnViewFiles.text = getString(com.example.basekotlin.R.string.code_view_apps)
         b.btnViewFiles.isEnabled = false
-        b.btnViewFiles.alpha = .5f
         b.btnViewFiles.tap {
             startActivity(Intent(this, StoreCheckAppsActivity::class.java))
             finish()
@@ -108,7 +107,6 @@ class StoreCheckScanActivity : BaseActivity<ActivityFeatureScanBinding>(Activity
             b.ringDone.sweep = 360f
             b.tvFound.text = getString(com.example.basekotlin.R.string.apps_found, StoreCheckResults.apps.size)
             b.btnViewFiles.isEnabled = StoreCheckResults.apps.isNotEmpty()
-            b.btnViewFiles.alpha = if (b.btnViewFiles.isEnabled) 1f else .5f
         }
     }
 

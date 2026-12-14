@@ -24,6 +24,7 @@ import com.example.basekotlin.data.similar.ImageScanResults
 import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemFileEntryBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
+import com.example.basekotlin.ui.deleted_activity.DeletedActivity
 import com.example.basekotlin.ui.files.FileScanActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -141,7 +142,6 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             else R.drawable.ic_opt_checkbox_blank
         )
         binding.btnDelete.isEnabled = selected.isNotEmpty() && !deleting
-        binding.btnDelete.alpha = if (binding.btnDelete.isEnabled) 1f else .5f
         binding.btnDelete.text = if (selected.isEmpty()) getString(R.string.delete)
             else getString(R.string.delete_count, selected.size)
     }
@@ -196,8 +196,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
 
     private fun confirmDelete() {
         if (selected.isEmpty() || deleting) return
-        DeleteDialog(this, getString(R.string.delete_confirmation),
-            getString(R.string.delete_confirmation_message)) { deleteSelected() }.show()
+        DeleteDialog(this) { deleteSelected() }.show()
     }
 
     private fun deleteSelected() {
@@ -231,7 +230,7 @@ class FeatureFilesActivity : BaseActivity<ActivityFileListBinding>(ActivityFileL
             if (deleted.isNotEmpty()) {
                 if (mode == FileScanActivity.DUPLICATE) FileScanResults.duplicates = emptyList()
                 else FileScanResults.largeFiles = emptyList()
-                startActivity(Intent(this@FeatureFilesActivity, FeatureDeletedActivity::class.java)
+                startActivity(Intent(this@FeatureFilesActivity, DeletedActivity::class.java)
                     .putExtra(FeatureResultActivity.EXTRA_SOURCE, mode)
                     .putExtra(FeatureResultActivity.EXTRA_FREED_BYTES, deleted.sumOf { it.second }))
                 finish()

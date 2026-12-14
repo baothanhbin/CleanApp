@@ -135,6 +135,20 @@ class AroundScanView @JvmOverloads constructor(
         invalidate()
     }
 
+    fun setSweepImmediately(value: Float) {
+        val target = value.coerceIn(0f, 360f)
+        sweepAnimator?.cancel()
+        sweepAnimator = null
+        scanAnimator?.cancel()
+        scanAnimator = null
+        scanning = false
+        finishRequested = false
+        onScanFinished = null
+        requestedSweep = target
+        displaySweep = target
+        invalidate()
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val size = minOf(width, height).toFloat()

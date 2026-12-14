@@ -32,6 +32,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.ui.files.FileScanActivity
+import com.example.basekotlin.ui.optimizer.OptimizerActivity
+import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
 import com.example.basekotlin.ui.trash_cleanup.TrashCleanupActivity
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
@@ -207,10 +209,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             isEnabled = !scanning
             setText(if (scanning) R.string.home_button_scanning else R.string.clean_now)
             contentDescription = text
-            setBackgroundResource(
-                if (scanning) R.drawable.bg_button_scanning else R.drawable.bg_button_primary
-            )
-            setTextColor(if (scanning) Color.rgb(223, 149, 105) else Color.WHITE)
         }
     }
 

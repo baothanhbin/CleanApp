@@ -10,6 +10,8 @@ import com.example.basekotlin.databinding.ActivityFeatureResultBinding
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.ui.files.FileScanActivity
+import com.example.basekotlin.ui.optimizer.OptimizerActivity
+import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
 
 class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(ActivityFeatureResultBinding::inflate) {
 

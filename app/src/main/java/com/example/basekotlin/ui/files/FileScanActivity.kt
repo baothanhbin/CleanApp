@@ -11,16 +11,16 @@ import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.data.files.StorageFiles
 import com.example.basekotlin.data.similar.ImageCleanupScanner
-import com.example.basekotlin.databinding.ActivityFeatureScanBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.databinding.ActivityScanBinding
 import com.example.basekotlin.ui.main.home.FeatureFilesActivity
 import com.example.basekotlin.ui.main.home.SimilarPhotosActivity
 import com.example.basekotlin.ui.scan.installScanBack
 import com.example.basekotlin.ui.scan.updateScanMotion
 
-class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatureScanBinding::inflate) {
+class FileScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
 
     private var animator: ValueAnimator? = null
     private var mode = LARGE
@@ -42,7 +42,6 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
         }).into(binding.ivArt)
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.isEnabled = false
-        binding.btnViewFiles.alpha = .5f
         binding.btnViewFiles.tap {
             startActivity(Intent(this, if (mode == SIMILAR || mode == SCREENSHOT) SimilarPhotosActivity::class.java else FeatureFilesActivity::class.java)
                 .putExtra(EXTRA_MODE, mode))
@@ -76,7 +75,6 @@ class FileScanActivity : BaseActivity<ActivityFeatureScanBinding>(ActivityFeatur
             binding.ringDone.sweep = 360f
             binding.tvFound.text = getString(R.string.found_files, count)
             binding.btnViewFiles.isEnabled = count > 0
-            binding.btnViewFiles.alpha = if (count > 0) 1f else .5f
         }
     }
 

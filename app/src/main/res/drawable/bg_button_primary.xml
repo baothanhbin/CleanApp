@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="16dp" />
-    <solid android:color="@color/orange_normal" />
-</shape>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_button_inactive" android:state_enabled="false" />
+    <item>
+        <shape>
+            <corners android:radius="16dp" />
+            <solid android:color="@color/orange_normal" />
+        </shape>
+    </item>
+</selector>

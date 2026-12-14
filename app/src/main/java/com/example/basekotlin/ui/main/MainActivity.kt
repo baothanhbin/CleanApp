@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.widget.LinearLayout
+import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -30,7 +31,7 @@ import com.example.basekotlin.base.tap
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
     private val navDrawable by lazy {
-        NavBarDrawable(0xfff7f6f8.toInt(), 0xffffd3ba.toInt())
+        NavBarDrawable(0xfff7f6f8.toInt(), ContextCompat.getColor(this, R.color.orange_normal))
     }
     private var notchAnimator: ValueAnimator? = null
     private var selectedTab = 0

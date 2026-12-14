@@ -108,7 +108,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.OptimizerActivity"
+            android:name=".ui.optimizer.OptimizerActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -120,7 +120,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.FeatureDeletedActivity"
+            android:name=".ui.deleted_activity.DeletedActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -128,7 +128,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.OptimizerScanActivity"
+            android:name=".ui.optimizer.OptimizerScanActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -136,7 +136,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.OptimizerViewerActivity"
+            android:name=".ui.optimizer.OptimizerViewerActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

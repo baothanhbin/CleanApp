@@ -1,23 +1,20 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.deleted_activity
 
 import android.content.Intent
 import android.os.Bundle
 import com.example.basekotlin.base.BaseActivity
 import com.bumptech.glide.Glide
-import com.example.basekotlin.databinding.ActivityFeatureDeletedBinding
+import com.example.basekotlin.databinding.ActivityDeletedBinding
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.main.home.FeatureResultActivity
 
-class FeatureDeletedActivity : BaseActivity<ActivityFeatureDeletedBinding>(ActivityFeatureDeletedBinding::inflate) {
+class DeletedActivity : BaseActivity<ActivityDeletedBinding>(ActivityDeletedBinding::inflate) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        Glide.with(this).load("file:///android_asset/ui/cleanup/img_trash_orange.png").into(binding.ivTrash)
         binding.ringTrash.sweep = 360f
-        binding.ivTrash.animate().translationY(-18f).rotation(5f).setDuration(700).withEndAction {
-            binding.ivTrash.animate().translationY(0f).rotation(0f).setDuration(700).start()
-        }.start()
         binding.ivBack.tap { backToMain() }
         binding.btnDone.tap {
             if (intent.hasExtra(FeatureResultActivity.EXTRA_SOURCE)) {
@@ -31,7 +28,7 @@ class FeatureDeletedActivity : BaseActivity<ActivityFeatureDeletedBinding>(Activ
     }
 
     override fun onDestroy() {
-        binding.ivTrash.animate().cancel()
+        binding.ivTrash.cancelAnimation()
         super.onDestroy()
     }
 
