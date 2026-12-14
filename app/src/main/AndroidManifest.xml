@@ -116,7 +116,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.cleanup.CleanupFinishedActivity"
+            android:name=".ui.main.cleanup.TrashCleanupFinishedActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

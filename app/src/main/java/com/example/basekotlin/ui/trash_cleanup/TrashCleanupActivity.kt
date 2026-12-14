@@ -26,7 +26,7 @@ import com.example.basekotlin.data.junk.JunkResult
 import com.example.basekotlin.data.junk.JunkScanner
 import com.example.basekotlin.data.junk.JunkType
 import com.example.basekotlin.databinding.ActivityTrashCleanupBinding
-import com.example.basekotlin.ui.main.cleanup.CleanupFinishedActivity
+import com.example.basekotlin.ui.main.cleanup.TrashCleanupFinishedActivity
 import kotlinx.coroutines.launch
 
 class TrashCleanupActivity :
@@ -151,8 +151,8 @@ class TrashCleanupActivity :
         lifecycleScope.launch {
             val freed = JunkScanner.clean(this@TrashCleanupActivity, value, selected.toSet())
             startActivity(
-                Intent(this@TrashCleanupActivity, CleanupFinishedActivity::class.java).putExtra(
-                    CleanupFinishedActivity.EXTRA_FREED_BYTES,
+                Intent(this@TrashCleanupActivity, TrashCleanupFinishedActivity::class.java).putExtra(
+                    TrashCleanupFinishedActivity.EXTRA_FREED_BYTES,
                     freed
                 )
             )

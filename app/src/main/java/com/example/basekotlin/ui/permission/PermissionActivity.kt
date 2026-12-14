@@ -24,8 +24,13 @@ class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermi
     override fun initView() {
         binding.tvDesc.setSingleLine(false)
         binding.tvDesc.ellipsize = null
-        AdCommon.loadAndShowAdNativeAdvance(lifecycle, RemoteKey.AD_NATIVE_PERMISSION, binding.frAds)
-        renderPermissions()
+        binding.frAds.post {
+            if (!isFinishing && !isDestroyed && !openingHome) {
+                AdCommon.loadAndShowAdNativeAdvance(
+                    lifecycle, RemoteKey.AD_NATIVE_PERMISSION, binding.frAds
+                )
+            }
+        }
     }
 
     override fun bindView() {
@@ -41,6 +46,16 @@ class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermi
     override fun onResume() {
         super.onResume()
         renderPermissions()
+        binding.ivFolder.post {
+            if (!openingHome && !isFinishing && !isDestroyed && !binding.ivFolder.isAnimating) {
+                binding.ivFolder.playAnimation()
+            }
+        }
+    }
+
+    override fun onPause() {
+        binding.ivFolder.pauseAnimation()
+        super.onPause()
     }
 
     private fun requestStorage() {
@@ -74,8 +89,12 @@ class PermissionActivity : BaseActivity<ActivityPermissionBinding>(ActivityPermi
         if (openingHome) return
         openingHome = true
         binding.tvContinue.isEnabled = false
-        startNextActivity(MainActivity::class.java, null)
-        finishAffinity()
+        binding.ivFolder.cancelAnimation()
+        val intent = MainActivity.newIntent(this).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        }
+        startActivity(intent)
+        overridePendingTransition(R.anim.in_right, R.anim.out_left)
     }
 
     override fun onBack() {

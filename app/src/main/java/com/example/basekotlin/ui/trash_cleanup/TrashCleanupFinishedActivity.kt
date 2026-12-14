@@ -2,15 +2,15 @@ package com.example.basekotlin.ui.main.cleanup
 
 import android.content.Intent
 import android.os.Bundle
-import com.example.basekotlin.base.BaseActivity
 import com.bumptech.glide.Glide
-import com.example.basekotlin.databinding.ActivityCleanupFinishedBinding
-import com.example.basekotlin.dialog.permission.FeaturePermissionGate
+import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.databinding.ActivityTrashCleanupFinishedBinding
+import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.ui.files.FileScanActivity
 
-class CleanupFinishedActivity :
-    BaseActivity<ActivityCleanupFinishedBinding>(ActivityCleanupFinishedBinding::inflate) {
+class TrashCleanupFinishedActivity :
+    BaseActivity<ActivityTrashCleanupFinishedBinding>(ActivityTrashCleanupFinishedBinding::inflate) {
 
     private val permissionGate = FeaturePermissionGate(this)
 

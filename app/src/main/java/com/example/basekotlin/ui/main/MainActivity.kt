@@ -57,19 +57,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
 
     override fun initView() {
         Glide.with(this).load("file:///android_asset/ui/common/bg_main.webp").into(binding.ivBg)
-        val nativeModel = RemoteConfigOrigin.getConfigObject(
-            this, RemoteKey.AD_NATIVE_COLLAP, RemoteConfigAdNativeCollap::class.java
-        )
-        AdCommon.loadAndShowNativeCollapse(
-            lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeModel
-        )
-        AdCommon.loadAndShowAdBanner(
-            lifecycle,
-            RemoteKey.AD_NATIVE_COLLAP,
-            binding.frBanner,
-            BannerGravity.BOTTOM,
-            nativeModel?.banner
-        )
         binding.navBar.background = navDrawable
         tabs.forEach { (_, content, res) ->
             content.ivIcon.setImageResource(res.first)
@@ -77,6 +64,22 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         }
         showFragment(0)
         selectTab(0)
+        binding.root.post {
+            if (isFinishing || isDestroyed) return@post
+            val nativeModel = RemoteConfigOrigin.getConfigObject(
+                this, RemoteKey.AD_NATIVE_COLLAP, RemoteConfigAdNativeCollap::class.java
+            )
+            AdCommon.loadAndShowNativeCollapse(
+                lifecycle, RemoteKey.AD_NATIVE_COLLAP, binding.frAds, nativeModel
+            )
+            AdCommon.loadAndShowAdBanner(
+                lifecycle,
+                RemoteKey.AD_NATIVE_COLLAP,
+                binding.frBanner,
+                BannerGravity.BOTTOM,
+                nativeModel?.banner
+            )
+        }
     }
 
     override fun bindView() {

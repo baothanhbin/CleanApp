@@ -35,9 +35,10 @@
                 android:layout_height="270dp"
                 android:contentDescription="@string/permission_illustration"
                 android:scaleType="fitCenter"
-                app:lottie_autoPlay="true"
+                app:lottie_autoPlay="false"
                 app:lottie_loop="true"
-                app:lottie_rawRes="@raw/iv_permission" />
+                app:lottie_rawRes="@raw/iv_permission"
+                app:lottie_renderMode="hardware" />
 
             <com.example.basekotlin.view.AlwaysMarqueeTextView
                 android:id="@+id/tvDesc"
