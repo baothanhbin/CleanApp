@@ -1,2 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="6dp"><FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_similar_photo"><ImageView android:id="@+id/ivPhoto" android:layout_width="match_parent" android:layout_height="120dp" android:scaleType="centerCrop"/><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|start" android:layout_margin="6dp" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:background="@drawable/bg_badge_best" android:fontFamily="@font/plus_jakarta_sans_semibold" android:textColor="#FFFFFF" android:text="@string/ui_best" android:contentDescription="@string/ui_best" /><ImageView android:id="@+id/ivCheck" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="bottom|end" android:layout_margin="8dp" android:src="@drawable/ic_opt_checkbox_blank"/></FrameLayout></FrameLayout>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="6dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/mediaCard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cardBackgroundColor="#E6E8F0"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="#330D0D0D"
+        app:strokeWidth="1dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/ivPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/tvBadge"
+                style="@style/label_medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="8dp"
+                android:background="@drawable/bg_badge_best"
+                android:contentDescription="@string/ui_best"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:text="@string/ui_best"
+                android:textColor="#FFFFFF" />
+
+            <ImageView
+                android:id="@+id/ivCheck"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="8dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_opt_checkbox_blank" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

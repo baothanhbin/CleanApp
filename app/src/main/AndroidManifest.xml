@@ -96,7 +96,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.SimilarPhotosActivity"
+            android:name=".ui.similar.SimilarPhotosActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

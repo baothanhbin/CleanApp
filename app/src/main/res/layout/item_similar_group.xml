@@ -1,2 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="14dp"><LinearLayout android:id="@+id/btnSelectGroup" android:layout_width="wrap_content" android:layout_height="38dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="8dp"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvGroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_select_all" android:textColor="#CC0A050F" android:contentDescription="@string/ui_select_all" /><ImageView android:id="@+id/ivSelectGroup" android:layout_width="26dp" android:layout_height="26dp" android:layout_marginStart="10dp" android:src="@drawable/ic_opt_checkbox_blank"/></LinearLayout></LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/groupHeader"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="6dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:id="@+id/btnSelectGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="4dp">
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            android:id="@+id/tvGroup"
+            style="@style/body_medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/select_all"
+            android:text="@string/select_all"
+            android:textColor="#CC0A050F" />
+
+        <ImageView
+            android:id="@+id/ivSelectGroup"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/select_all"
+            android:src="@drawable/ic_opt_checkbox_blank" />
+    </LinearLayout>
+</LinearLayout>

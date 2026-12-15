@@ -1,10 +1,15 @@
 package com.example.basekotlin.ui.main.home
 
-import android.animation.ValueAnimator
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
-import android.os.SystemClock
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.View
+import androidx.core.content.ContextCompat
 import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
@@ -13,21 +18,18 @@ import com.example.basekotlin.data.apps.RarelyUsedApp
 import com.example.basekotlin.data.apps.RarelyUsedAppScanner
 import com.example.basekotlin.databinding.ActivityScanBinding
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.ui.scan.installScanBack
-import com.example.basekotlin.ui.scan.updateScanMotion
 
 object RarelyUsedResults { var apps: List<RarelyUsedApp> = emptyList() }
 
 class RarelyUsedScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
 
-    private var animator: ValueAnimator? = null
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.tvTitle.setText(R.string.home_rarely_used)
-        binding.ivArt.setImageResource(R.drawable.scan_phone_orange)
+        binding.ivArt.setAnimation(R.raw.iv_monitor_scan)
+        binding.ivArt.playAnimation()
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.setText(R.string.view_apps)
         binding.btnViewFiles.isEnabled = false
@@ -36,30 +38,44 @@ class RarelyUsedScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBin
             finish()
         }
         binding.AroundScan.startScan()
-        animator = ValueAnimator.ofFloat(0f, 360f).apply {
-            duration = 1800
-            repeatCount = ValueAnimator.INFINITE
-            addUpdateListener {
-                val angle = it.animatedValue as Float
-                binding.ivArt.updateScanMotion(angle)
-            }
-            start()
-        }
         lifecycleScope.launch {
-            val startedAt = SystemClock.elapsedRealtime()
             RarelyUsedResults.apps = RarelyUsedAppScanner.scan(this@RarelyUsedScanActivity)
-            delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
-            animator?.cancel()
-            binding.AroundScan.finishScan()
-            binding.AroundScan.sweep = 360f
-            binding.layoutScanning.visibility = View.GONE
-            binding.layoutComplete.visibility = View.VISIBLE
-            binding.layoutFound.visibility = View.VISIBLE
-            binding.ringDone.sweep = 360f
-            binding.tvFound.text = getString(R.string.found_apps, RarelyUsedResults.apps.size)
-            binding.btnViewFiles.isEnabled = RarelyUsedResults.apps.isNotEmpty()
+            binding.AroundScan.finishScan {
+                if (isFinishing || isDestroyed) return@finishScan
+                binding.ivArt.cancelAnimation()
+                binding.layoutScanning.visibility = View.GONE
+                binding.ringDone.setSweepImmediately(360f)
+                binding.layoutComplete.visibility = View.VISIBLE
+                binding.ivCheck.playAnimation()
+                binding.layoutFound.visibility = View.VISIBLE
+                val count = RarelyUsedResults.apps.size
+                val countText = count.toString()
+                val foundText = getString(R.string.found_apps, count)
+                binding.tvFound.text = SpannableString(foundText).apply {
+                    val start = foundText.indexOf(countText)
+                    if (start >= 0) {
+                        val end = start + countText.length
+                        setSpan(
+                            ForegroundColorSpan(
+                                ContextCompat.getColor(this@RarelyUsedScanActivity, R.color.orange_normal)
+                            ),
+                            start,
+                            end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                        setSpan(StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                        setSpan(AbsoluteSizeSpan(15, true), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    }
+                }
+                binding.tvFound.contentDescription = foundText
+                binding.btnViewFiles.isEnabled = RarelyUsedResults.apps.isNotEmpty()
+            }
         }
     }
 
-    override fun onDestroy() { animator?.cancel(); super.onDestroy() }
+    override fun onDestroy() {
+        binding.ivArt.cancelAnimation()
+        binding.ivCheck.cancelAnimation()
+        super.onDestroy()
+    }
 }

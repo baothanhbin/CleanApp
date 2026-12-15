@@ -1,83 +1,121 @@
 package com.example.basekotlin.ui.files
 
-import android.animation.ValueAnimator
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
-import android.os.SystemClock
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.View
-import com.example.basekotlin.base.BaseActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
 import com.example.basekotlin.R
+import com.example.basekotlin.base.BaseActivity
+import com.example.basekotlin.base.tap
 import com.example.basekotlin.data.files.StorageFiles
 import com.example.basekotlin.data.similar.ImageCleanupScanner
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityScanBinding
 import com.example.basekotlin.ui.main.home.FeatureFilesActivity
-import com.example.basekotlin.ui.main.home.SimilarPhotosActivity
 import com.example.basekotlin.ui.scan.installScanBack
-import com.example.basekotlin.ui.scan.updateScanMotion
+import com.example.basekotlin.ui.similar.SimilarPhotosActivity
+import kotlinx.coroutines.launch
 
 class FileScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
 
-    private var animator: ValueAnimator? = null
     private var mode = LARGE
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         mode = intent.getStringExtra(EXTRA_MODE) ?: LARGE
-        binding.tvTitle.setText(when (mode) {
-            DUPLICATE -> R.string.duplicate_files
-            SIMILAR -> R.string.similar_photos
-            SCREENSHOT -> R.string.screenshots
-            else -> R.string.large_files
-        })
-        binding.ivArt.setImageResource(when (mode) {
-            DUPLICATE -> R.drawable.scan_files_orange
-            LARGE -> R.drawable.scan_folder_orange
-            else -> R.drawable.sample_photo_mid
-        })
+        binding.tvTitle.setText(
+            when (mode) {
+                DUPLICATE -> R.string.duplicate_files
+                SIMILAR -> R.string.similar_photos
+                SCREENSHOT -> R.string.screenshots
+                else -> R.string.large_files
+            }
+        )
+        binding.ivArt.setAnimation(
+            when (mode) {
+                DUPLICATE -> R.raw.iv_duplicate_file
+                LARGE -> R.raw.iv_result_folder
+                else -> R.raw.iv_cleanup_finished
+            }
+        )
+        binding.ivArt.playAnimation()
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.isEnabled = false
         binding.btnViewFiles.tap {
-            startActivity(Intent(this, if (mode == SIMILAR || mode == SCREENSHOT) SimilarPhotosActivity::class.java else FeatureFilesActivity::class.java)
-                .putExtra(EXTRA_MODE, mode))
+            startActivity(
+                Intent(
+                    this,
+                    if (mode == SIMILAR || mode == SCREENSHOT) SimilarPhotosActivity::class.java
+                    else FeatureFilesActivity::class.java
+                ).putExtra(EXTRA_MODE, mode)
+            )
             finish()
         }
         binding.AroundScan.startScan()
-        animator = ValueAnimator.ofFloat(0f, 360f).apply {
-            duration = 1800
-            repeatCount = ValueAnimator.INFINITE
-            addUpdateListener {
-                val angle = it.animatedValue as Float
-                binding.ivArt.updateScanMotion(angle)
-            }
-            start()
-        }
         lifecycleScope.launch {
-            val startedAt = SystemClock.elapsedRealtime()
             val count = when (mode) {
                 DUPLICATE -> StorageFiles.duplicateGroups().sumOf { it.size }
                 SIMILAR -> ImageCleanupScanner.similar(this@FileScanActivity).size
                 SCREENSHOT -> ImageCleanupScanner.screenshots(this@FileScanActivity).size
                 else -> StorageFiles.largeFiles().size
             }
-            delay((1000L - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0L))
-            animator?.cancel()
-            binding.AroundScan.finishScan()
-            binding.AroundScan.sweep = 360f
-            binding.layoutScanning.visibility = View.GONE
-            binding.layoutComplete.visibility = View.VISIBLE
-            binding.layoutFound.visibility = View.VISIBLE
-            binding.ringDone.sweep = 360f
-            binding.tvFound.text = getString(R.string.found_files, count)
-            binding.btnViewFiles.isEnabled = count > 0
+            binding.AroundScan.finishScan {
+                if (isFinishing || isDestroyed) return@finishScan
+                binding.ivArt.cancelAnimation()
+                binding.layoutScanning.visibility = View.GONE
+                binding.ringDone.setSweepImmediately(360f)
+                binding.layoutComplete.visibility = View.VISIBLE
+                binding.ivCheck.playAnimation()
+                binding.layoutFound.visibility = View.VISIBLE
+                val countText = count.toString()
+                val foundText = getString(
+                    if (mode == SIMILAR || mode == SCREENSHOT) R.string.found_photo_files
+                    else R.string.found_files,
+                    count
+                )
+                binding.tvFound.text = SpannableString(foundText).apply {
+                    val start = foundText.indexOf(countText)
+                    if (start >= 0) {
+                        val end = start + countText.length
+                        setSpan(
+                            ForegroundColorSpan(
+                                ContextCompat.getColor(this@FileScanActivity, R.color.orange_normal)
+                            ),
+                            start,
+                            end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                        setSpan(
+                            StyleSpan(Typeface.BOLD),
+                            start,
+                            end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                        setSpan(
+                            AbsoluteSizeSpan(15, true),
+                            start,
+                            end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                    }
+                }
+                binding.tvFound.contentDescription = foundText
+                binding.btnViewFiles.isEnabled = count > 0
+            }
         }
     }
 
-    override fun onDestroy() { animator?.cancel(); super.onDestroy() }
+    override fun onDestroy() {
+        binding.ivArt.cancelAnimation()
+        binding.ivCheck.cancelAnimation()
+        super.onDestroy()
+    }
 
     companion object {
         const val EXTRA_MODE = "feature_mode"
