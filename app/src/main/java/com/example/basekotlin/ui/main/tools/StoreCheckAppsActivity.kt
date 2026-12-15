@@ -4,34 +4,41 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
+import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityFileListBinding
-import com.example.basekotlin.databinding.ItemStoreAppRowBinding
-import com.example.basekotlin.util.AppIconLoader
+import com.example.basekotlin.ui.main.tools.adapter.StoreCheckAppsAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFileListBinding::inflate) {
-    private lateinit var adapter: Adapter
+    private lateinit var adapter: StoreCheckAppsAdapter
     private var renderJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding.tvTitle.text = getString(com.example.basekotlin.R.string.code_store_check)
+        binding.tvTitle.text = getString(R.string.code_store_check)
         binding.btnDelete.visibility = View.GONE
         binding.btnSelectAll.visibility = View.GONE
         binding.ivBack.tap { finish() }
-        adapter = Adapter()
+        adapter = StoreCheckAppsAdapter(
+            scope = lifecycleScope,
+            onDetailsClick = { pkg ->
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg")))
+            },
+            onIgnoreClick = { pkg ->
+                val prefs = getSharedPreferences("store_check", MODE_PRIVATE)
+                val old = prefs.getStringSet("ignored", emptySet()).orEmpty()
+                prefs.edit().putStringSet("ignored", old + pkg).apply()
+                render()
+            }
+        )
         binding.fileList.layoutManager = LinearLayoutManager(this)
         binding.fileList.adapter = adapter
     }
@@ -52,33 +59,8 @@ class StoreCheckAppsActivity : BaseActivity<ActivityFileListBinding>(ActivityFil
                 }
             }
             StoreCheckResults.apps = filtered
-            binding.tvCount.text = getString(com.example.basekotlin.R.string.apps_count, filtered.size)
-            adapter.notifyDataSetChanged()
+            binding.tvCount.text = getString(R.string.apps_count, filtered.size)
+            adapter.submitApps(filtered)
         }
     }
-
-    private inner class Adapter : RecyclerView.Adapter<Holder>() {
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder = Holder(
-            ItemStoreAppRowBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        )
-
-        override fun getItemCount() = StoreCheckResults.apps.size
-
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            val (label, pkg) = StoreCheckResults.apps[position]
-            holder.b.tvName.text = label
-            AppIconLoader.load(lifecycleScope, holder.b.ivIcon, pkg)
-            holder.b.btnDetails.tap {
-                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg")))
-            }
-            holder.b.btnIgnore.tap {
-                val prefs = getSharedPreferences("store_check", MODE_PRIVATE)
-                val old = prefs.getStringSet("ignored", emptySet()).orEmpty()
-                prefs.edit().putStringSet("ignored", old + pkg).apply()
-                render()
-            }
-        }
-    }
-
-    private class Holder(val b: ItemStoreAppRowBinding) : RecyclerView.ViewHolder(b.root)
 }

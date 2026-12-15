@@ -1,4 +1,4 @@
-package com.example.basekotlin.data.apps
+package com.example.basekotlin.ui.rarelyused
 
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -8,6 +8,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 data class RarelyUsedApp(val packageName: String, val label: String, val unusedDays: Int)
+
+object RarelyUsedResults {
+    @Volatile var apps: List<RarelyUsedApp> = emptyList()
+}
 
 object RarelyUsedAppScanner {
     private const val DAY_MS = 86_400_000L
@@ -33,5 +37,6 @@ object RarelyUsedAppScanner {
                     else RarelyUsedApp(name, app.loadLabel(pm).toString(), days)
                 }.getOrNull()
             }.sortedByDescending { it.unusedDays }
+            .also { RarelyUsedResults.apps = it }
     }
 }

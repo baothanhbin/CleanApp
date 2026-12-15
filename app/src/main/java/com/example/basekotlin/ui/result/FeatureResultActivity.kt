@@ -1,27 +1,27 @@
-package com.example.basekotlin.ui.files
+package com.example.basekotlin.ui.result
 
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.Formatter
 import androidx.core.view.isVisible
 import com.example.basekotlin.base.BaseActivity
+import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityFeatureResultBinding
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
-import com.example.basekotlin.base.tap
+import com.example.basekotlin.ui.duplicate.DuplicateFileScanActivity
+import com.example.basekotlin.ui.largefile.LargeFileScanActivity
 import com.example.basekotlin.ui.optimizer.OptimizerActivity
 import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
+import com.example.basekotlin.ui.screenshot.ScreenshotCleanerScanActivity
+import com.example.basekotlin.ui.similar.SimilarPhotoScanActivity
 
-class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(ActivityFeatureResultBinding::inflate) {
+class FeatureResultActivity :
+    BaseActivity<ActivityFeatureResultBinding>(ActivityFeatureResultBinding::inflate) {
 
     private val permissionGate = FeaturePermissionGate(this)
 
     private enum class Suggestion {
-        LARGE,
-        SIMILAR,
-        DUPLICATE,
-        SCREENSHOTS,
-        PHOTO,
-        VIDEO
+        LARGE, SIMILAR, DUPLICATE, SCREENSHOTS, PHOTO, VIDEO
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,12 +45,18 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
 
         val source = intent.getStringExtra(EXTRA_SOURCE).orEmpty()
         val (hero, rows) = when (source) {
-            FileScanActivity.SIMILAR -> Suggestion.LARGE to setOf(Suggestion.SCREENSHOTS, Suggestion.DUPLICATE)
-            FileScanActivity.DUPLICATE -> Suggestion.SIMILAR to setOf(Suggestion.LARGE, Suggestion.SCREENSHOTS)
-            FileScanActivity.SCREENSHOT -> Suggestion.DUPLICATE to setOf(Suggestion.PHOTO, Suggestion.LARGE)
-            "photo" -> Suggestion.LARGE to setOf(Suggestion.VIDEO, Suggestion.DUPLICATE)
-            "video" -> Suggestion.LARGE to setOf(Suggestion.PHOTO, Suggestion.DUPLICATE)
-            else -> Suggestion.SIMILAR to setOf(Suggestion.DUPLICATE, Suggestion.SCREENSHOTS)
+            SOURCE_SIMILAR -> Suggestion.LARGE to listOf(
+                Suggestion.SCREENSHOTS, Suggestion.DUPLICATE
+            )
+
+            SOURCE_DUPLICATE -> Suggestion.SIMILAR to listOf(
+                Suggestion.DUPLICATE, Suggestion.SCREENSHOTS
+            )
+
+            SOURCE_SCREENSHOT -> Suggestion.DUPLICATE to listOf(Suggestion.PHOTO, Suggestion.LARGE)
+            "photo" -> Suggestion.LARGE to listOf(Suggestion.VIDEO, Suggestion.DUPLICATE)
+            "video" -> Suggestion.LARGE to listOf(Suggestion.PHOTO, Suggestion.DUPLICATE)
+            else -> Suggestion.SIMILAR to listOf(Suggestion.DUPLICATE, Suggestion.SCREENSHOTS)
         }
 
         binding.heroCardSimilar.isVisible = hero == Suggestion.SIMILAR
@@ -62,6 +68,17 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
         binding.rowLarge.isVisible = Suggestion.LARGE in rows
         binding.rowDuplicate.isVisible = Suggestion.DUPLICATE in rows
         binding.rowScreenshots.isVisible = Suggestion.SCREENSHOTS in rows
+
+        rows.forEach { suggestion ->
+            when (suggestion) {
+                Suggestion.PHOTO -> binding.rowPhoto
+                Suggestion.VIDEO -> binding.rowVideo
+                Suggestion.LARGE -> binding.rowLarge
+                Suggestion.DUPLICATE -> binding.rowDuplicate
+                Suggestion.SCREENSHOTS -> binding.rowScreenshots
+                Suggestion.SIMILAR -> null
+            }?.bringToFront()
+        }
 
         binding.heroCardSimilar.tap { open(Suggestion.SIMILAR) }
         binding.btnClearNowSimilar.tap { open(Suggestion.SIMILAR) }
@@ -85,28 +102,46 @@ class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(Activit
 
     private fun openGranted(suggestion: Suggestion) {
         when (suggestion) {
-            Suggestion.PHOTO, Suggestion.VIDEO -> startActivity(Intent(this, OptimizerScanActivity::class.java)
-                .putExtra(OptimizerActivity.EXTRA_VIDEO, suggestion == Suggestion.VIDEO))
-            else -> startActivity(Intent(this, FileScanActivity::class.java).putExtra(
-                FileScanActivity.EXTRA_MODE,
-                when (suggestion) {
-                    Suggestion.SIMILAR -> FileScanActivity.SIMILAR
-                    Suggestion.DUPLICATE -> FileScanActivity.DUPLICATE
-                    Suggestion.SCREENSHOTS -> FileScanActivity.SCREENSHOT
-                    else -> FileScanActivity.LARGE
-                }))
+            Suggestion.PHOTO, Suggestion.VIDEO -> startActivity(
+                Intent(
+                    this,
+                    OptimizerScanActivity::class.java
+                ).putExtra(OptimizerActivity.EXTRA_VIDEO, suggestion == Suggestion.VIDEO)
+            )
+
+            Suggestion.SIMILAR -> startActivity(Intent(this, SimilarPhotoScanActivity::class.java))
+            Suggestion.DUPLICATE -> startActivity(
+                Intent(
+                    this, DuplicateFileScanActivity::class.java
+                )
+            )
+
+            Suggestion.SCREENSHOTS -> startActivity(
+                Intent(
+                    this, ScreenshotCleanerScanActivity::class.java
+                )
+            )
+
+            Suggestion.LARGE -> startActivity(Intent(this, LargeFileScanActivity::class.java))
         }
         finish()
     }
+
     override fun onResume() {
         super.onResume()
         permissionGate.refresh()
     }
+
     companion object {
         const val EXTRA_SOURCE = "EXTRA_SOURCE"
         const val EXTRA_FREED_BYTES = "EXTRA_FREED_BYTES"
         const val EXTRA_COMPRESS = "EXTRA_COMPRESS"
         const val EXTRA_ORIGINAL_BYTES = "EXTRA_ORIGINAL_BYTES"
         const val EXTRA_COMPRESSED_BYTES = "EXTRA_COMPRESSED_BYTES"
+
+        const val SOURCE_LARGE = "large"
+        const val SOURCE_DUPLICATE = "duplicate"
+        const val SOURCE_SIMILAR = "similar"
+        const val SOURCE_SCREENSHOT = "screenshot"
     }
 }

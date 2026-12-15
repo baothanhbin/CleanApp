@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:padding="10dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="130dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#F9FBF9"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="10dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:id="@+id/filterContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp">
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvOption0"
+                style="@style/tittle_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingVertical="10dp"
+                android:text="@string/ui_all_types"
+                android:textColor="@color/orange_normal" />
+
+            <View
+                android:id="@+id/divider1"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0DCE2" />
+
+            <TextView
+                android:id="@+id/tvOption1"
+                style="@style/tittle_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingVertical="10dp"
+                android:text="@string/filter_photo"
+                android:textColor="#2C2830" />
+
+            <View
+                android:id="@+id/divider2"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0DCE2" />
+
+            <TextView
+                android:id="@+id/tvOption2"
+                style="@style/tittle_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingVertical="10dp"
+                android:text="@string/filter_video"
+                android:textColor="#2C2830" />
+
+            <View
+                android:id="@+id/divider3"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0DCE2" />
+
+            <TextView
+                android:id="@+id/tvOption3"
+                style="@style/tittle_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingVertical="10dp"
+                android:text="@string/filter_audio"
+                android:textColor="#2C2830" />
+
+            <View
+                android:id="@+id/divider4"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0DCE2" />
+
+            <TextView
+                android:id="@+id/tvOption4"
+                style="@style/tittle_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingVertical="10dp"
+                android:text="@string/filter_app"
+                android:textColor="#2C2830" />
+
+            <View
+                android:id="@+id/divider5"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0DCE2" />
+
+            <TextView
+                android:id="@+id/tvOption5"
+                style="@style/tittle_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingVertical="10dp"
+                android:text="@string/filter_other"
+                android:textColor="#2C2830" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

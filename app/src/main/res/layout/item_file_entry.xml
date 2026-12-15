@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
@@ -7,21 +8,25 @@
     <LinearLayout
         android:id="@+id/groupHeader"
         android:layout_width="wrap_content"
-        android:layout_height="40dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:visibility="gone">
+
         <com.example.basekotlin.view.AlwaysMarqueeTextView
             style="@style/body_medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:contentDescription="@string/select_all"
             android:text="@string/select_all"
-            android:textColor="#0A050F" android:contentDescription="@string/select_all" />
+            android:textColor="#CC0A050F" />
+
         <ImageView
             android:id="@+id/ivGroupCheck"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
-            android:layout_marginStart="8dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="11dp"
             android:contentDescription="@string/select_all"
             android:src="@drawable/ic_opt_checkbox_blank" />
     </LinearLayout>
@@ -32,59 +37,72 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
         android:clickable="true"
-        android:focusable="true" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
+        android:focusable="true"
+        app:cornerRadius="24dp"
+        app:glassPreset="light_frost">
 
-    <FrameLayout
-        android:layout_width="52dp"
-        android:layout_height="52dp">
-        <ImageView
-            android:id="@+id/ivIcon"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@null"
-            android:padding="8dp" />
-        <ImageView
-            android:id="@+id/ivThumb"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_file_thumb"
-            android:contentDescription="@null"
-            android:scaleType="centerCrop"
-            android:visibility="gone" />
-    </FrameLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView
-            android:id="@+id/tvName"
-            style="@style/body_large"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#0A050F" android:contentDescription="@null" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView
-            android:id="@+id/tvSize"
-            style="@style/body_medium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="#990A050F" android:contentDescription="@null" />
-    </LinearLayout>
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp">
 
-    <ImageView
-        android:id="@+id/ivCheck"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:contentDescription="@string/select_file"
-        android:src="@drawable/ic_opt_checkbox_blank" />
-    </LinearLayout>
-</com.example.basekotlin.widget.GlassCard>
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="56dp">
+
+                <ImageView
+                    android:id="@+id/ivIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_file_other"
+                    android:contentDescription="@null"
+                    android:padding="10dp" />
+
+                <ImageView
+                    android:id="@+id/ivThumb"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_file_thumb"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingVertical="4dp">
+
+                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                    android:id="@+id/tvName"
+                    style="@style/tittle_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    android:textColor="#0A050F" />
+
+                <com.example.basekotlin.view.AlwaysMarqueeTextView
+                    android:id="@+id/tvSize"
+                    style="@style/label_medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:contentDescription="@null"
+                    android:textColor="#990A050F" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivCheck"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="@string/select_file"
+                android:src="@drawable/ic_opt_checkbox_blank" />
+        </LinearLayout>
+    </com.example.basekotlin.widget.GlassCard>
 </LinearLayout>

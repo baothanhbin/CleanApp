@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.rarelyused
 
 import android.content.Intent
 import android.graphics.Typeface
@@ -10,20 +10,16 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.example.basekotlin.base.BaseActivity
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
 import com.example.basekotlin.R
-import com.example.basekotlin.data.apps.RarelyUsedApp
-import com.example.basekotlin.data.apps.RarelyUsedAppScanner
-import com.example.basekotlin.databinding.ActivityScanBinding
-import kotlinx.coroutines.launch
+import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
+import com.example.basekotlin.databinding.ActivityScanBinding
 import com.example.basekotlin.ui.scan.installScanBack
+import kotlinx.coroutines.launch
 
-object RarelyUsedResults { var apps: List<RarelyUsedApp> = emptyList() }
-
-class RarelyUsedScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
+class RarelyUsedScanActivity :
+    BaseActivity<ActivityScanBinding>(ActivityScanBinding::inflate) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,21 +46,34 @@ class RarelyUsedScanActivity : BaseActivity<ActivityScanBinding>(ActivityScanBin
                 binding.layoutFound.visibility = View.VISIBLE
                 val count = RarelyUsedResults.apps.size
                 val countText = count.toString()
-                val foundText = getString(R.string.found_apps, count)
+                val foundText = getString(R.string.found_rarely_used_apps, count)
                 binding.tvFound.text = SpannableString(foundText).apply {
                     val start = foundText.indexOf(countText)
                     if (start >= 0) {
                         val end = start + countText.length
                         setSpan(
                             ForegroundColorSpan(
-                                ContextCompat.getColor(this@RarelyUsedScanActivity, R.color.orange_normal)
+                                ContextCompat.getColor(
+                                    this@RarelyUsedScanActivity,
+                                    R.color.orange_normal
+                                )
                             ),
                             start,
                             end,
                             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                         )
-                        setSpan(StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                        setSpan(AbsoluteSizeSpan(15, true), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                        setSpan(
+                            StyleSpan(Typeface.BOLD),
+                            start,
+                            end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
+                        setSpan(
+                            AbsoluteSizeSpan(15, true),
+                            start,
+                            end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        )
                     }
                 }
                 binding.tvFound.contentDescription = foundText

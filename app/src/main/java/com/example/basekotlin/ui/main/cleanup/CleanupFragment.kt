@@ -12,10 +12,13 @@ import com.example.basekotlin.base.BaseFragment
 import com.example.basekotlin.databinding.FragmentCleanupBinding
 import com.example.basekotlin.permission.StorageAccess
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
-import com.example.basekotlin.ui.files.FileScanActivity
+import com.example.basekotlin.ui.duplicate.DuplicateFileScanActivity
+import com.example.basekotlin.ui.largefile.LargeFileScanActivity
 import com.example.basekotlin.ui.optimizer.OptimizerActivity
 import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
-import com.example.basekotlin.ui.main.home.RarelyUsedScanActivity
+import com.example.basekotlin.ui.rarelyused.RarelyUsedScanActivity
+import com.example.basekotlin.ui.screenshot.ScreenshotCleanerScanActivity
+import com.example.basekotlin.ui.similar.SimilarPhotoScanActivity
 import com.example.basekotlin.ui.main.home.SystemShortcut
 import com.example.basekotlin.ui.main.home.openSystemShortcut
 import kotlinx.coroutines.Dispatchers
@@ -35,10 +38,26 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
     override fun bindView() {
         binding.tilePhotos.tap { withStorageAccess { openOptimizer(false) } }
         binding.tileVideos.tap { withStorageAccess { openOptimizer(true) } }
-        binding.pillSimilar.tap { withStorageAccess { openScan(FileScanActivity.SIMILAR) } }
-        binding.pillDuplicate.tap { withStorageAccess { openScan(FileScanActivity.DUPLICATE) } }
-        binding.pillLarge.tap { withStorageAccess { openScan(FileScanActivity.LARGE) } }
-        binding.pillScreenshot.tap { withStorageAccess { openScan(FileScanActivity.SCREENSHOT) } }
+        binding.pillSimilar.tap {
+            withStorageAccess {
+                startActivity(Intent(requireContext(), SimilarPhotoScanActivity::class.java))
+            }
+        }
+        binding.pillDuplicate.tap {
+            withStorageAccess {
+                startActivity(Intent(requireContext(), DuplicateFileScanActivity::class.java))
+            }
+        }
+        binding.pillLarge.tap {
+            withStorageAccess {
+                startActivity(Intent(requireContext(), LargeFileScanActivity::class.java))
+            }
+        }
+        binding.pillScreenshot.tap {
+            withStorageAccess {
+                startActivity(Intent(requireContext(), ScreenshotCleanerScanActivity::class.java))
+            }
+        }
         binding.rowRarelyUsed.tap {
             withUsageAccess {
                 startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
@@ -97,14 +116,6 @@ class CleanupFragment : BaseFragment<FragmentCleanupBinding>() {
         requireContext().contentResolver.query(
             uri, arrayOf(MediaStore.MediaColumns._ID), null, null, null
         )?.use { it.count } ?: 0
-    }
-
-    private fun openScan(mode: String) {
-        startActivity(
-            Intent(requireContext(), FileScanActivity::class.java).putExtra(
-                FileScanActivity.EXTRA_MODE, mode
-            )
-        )
     }
 
     private fun openOptimizer(video: Boolean) {

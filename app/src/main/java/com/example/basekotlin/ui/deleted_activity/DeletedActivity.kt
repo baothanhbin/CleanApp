@@ -6,7 +6,7 @@ import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.databinding.ActivityDeletedBinding
 import com.example.basekotlin.ui.main.MainActivity
 import com.example.basekotlin.base.tap
-import com.example.basekotlin.ui.files.FeatureResultActivity
+import com.example.basekotlin.ui.result.FeatureResultActivity
 
 class DeletedActivity : BaseActivity<ActivityDeletedBinding>(ActivityDeletedBinding::inflate) {
 

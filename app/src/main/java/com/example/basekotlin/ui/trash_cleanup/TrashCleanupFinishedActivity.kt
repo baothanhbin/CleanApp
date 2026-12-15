@@ -2,12 +2,13 @@ package com.example.basekotlin.ui.main.cleanup
 
 import android.content.Intent
 import android.os.Bundle
-import com.bumptech.glide.Glide
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityTrashCleanupFinishedBinding
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
-import com.example.basekotlin.ui.files.FileScanActivity
+import com.example.basekotlin.ui.largefile.LargeFileScanActivity
+import com.example.basekotlin.ui.screenshot.ScreenshotCleanerScanActivity
+import com.example.basekotlin.ui.similar.SimilarPhotoScanActivity
 
 class TrashCleanupFinishedActivity :
     BaseActivity<ActivityTrashCleanupFinishedBinding>(ActivityTrashCleanupFinishedBinding::inflate) {
@@ -16,21 +17,16 @@ class TrashCleanupFinishedActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val freed = intent.getLongExtra(EXTRA_FREED_BYTES, 0L)
         binding.ringDone.sweep = 360f
         binding.ivBack.tap { finish() }
-        binding.btnSimilarClean.tap { open(FileScanActivity.SIMILAR) }
-        binding.rowScreenshots.tap { open(FileScanActivity.SCREENSHOT) }
-        binding.rowLargeFiles.tap { open(FileScanActivity.LARGE) }
+        binding.btnSimilarClean.tap { open(SimilarPhotoScanActivity::class.java) }
+        binding.rowScreenshots.tap { open(ScreenshotCleanerScanActivity::class.java) }
+        binding.rowLargeFiles.tap { open(LargeFileScanActivity::class.java) }
     }
 
-    private fun open(mode: String) {
+    private fun open(target: Class<*>) {
         permissionGate.runWithAccess {
-            startActivity(
-                Intent(
-                    this, FileScanActivity::class.java
-                ).putExtra(FileScanActivity.EXTRA_MODE, mode)
-            )
+            startActivity(Intent(this, target))
         }
     }
 

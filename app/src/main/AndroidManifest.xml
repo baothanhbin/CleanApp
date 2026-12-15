@@ -88,11 +88,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.files.FileScanActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.main.home.FeatureFilesActivity"
+            android:name=".ui.similar.SimilarPhotoScanActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -100,11 +96,35 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.RarelyUsedScanActivity"
+            android:name=".ui.duplicate.DuplicateFileScanActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.RarelyUsedAppsActivity"
+            android:name=".ui.duplicate.DuplicateFilesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.largefile.LargeFileScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.largefile.LargeFilesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.screenshot.ScreenshotCleanerScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.screenshot.ScreenshotCleanerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.rarelyused.RarelyUsedScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.rarelyused.RarelyUsedAppsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -124,7 +144,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.files.FeatureResultActivity"
+            android:name=".ui.result.FeatureResultActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

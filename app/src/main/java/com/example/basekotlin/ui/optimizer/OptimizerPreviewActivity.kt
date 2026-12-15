@@ -6,9 +6,7 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.format.Formatter
 import android.text.style.ForegroundColorSpan
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.SeekBar
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
@@ -28,8 +26,8 @@ import com.example.basekotlin.data.optimizer.OptimizerQuality
 import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerPreviewBinding
-import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
-import com.example.basekotlin.ui.files.FeatureResultActivity
+import com.example.basekotlin.ui.result.FeatureResultActivity
+import com.example.basekotlin.ui.optimizer.adapter.OptimizerPreviewThumbAdapter
 import com.example.basekotlin.worker.BaseMediaCompressWorker
 import com.example.basekotlin.worker.ImageCompressWorker
 import com.example.basekotlin.worker.VideoCompressWorker
@@ -46,15 +44,7 @@ class OptimizerPreviewActivity :
     private var compressing = false
     private var activeWorkId: UUID? = null
     private var estimateJob: Job? = null
-
-    private val activeStrokeColor by lazy { ContextCompat.getColor(this, R.color.orange_normal) }
-    private val inactiveStrokeColor = 0x330D0D0D
-    private val activeStrokeWidthPx by lazy {
-        (1.5f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
-    }
-    private val inactiveStrokeWidthPx by lazy {
-        (1f * resources.displayMetrics.density).toInt().coerceAtLeast(1)
-    }
+    private var thumbAdapter: OptimizerPreviewThumbAdapter? = null
 
     private val uniqueWorkName: String
         get() = if (OptimizerSelection.kind == OptimizerKind.PHOTO) {
@@ -99,50 +89,19 @@ class OptimizerPreviewActivity :
             binding.rcvThumbs.layoutManager =
                 LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
             binding.rcvThumbs.itemAnimator = null
-            binding.rcvThumbs.adapter = object : RecyclerView.Adapter<ThumbHolder>() {
-                override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ThumbHolder(
-                    ItemOptimizerPreviewThumbBinding.inflate(
-                        LayoutInflater.from(parent.context), parent, false
-                    )
-                )
-
-                override fun getItemCount() = OptimizerSelection.items.size
-
-                override fun onBindViewHolder(
-                    holder: ThumbHolder, position: Int, payloads: MutableList<Any>
-                ) {
-                    if (payloads.isEmpty()) {
-                        onBindViewHolder(holder, position)
-                        return
-                    }
-                    bindThumbState(holder, position)
-                }
-
-                override fun onBindViewHolder(holder: ThumbHolder, position: Int) {
-                    val item = OptimizerSelection.items[position]
-                    Glide.with(holder.b.ivThumb).load(item.uri).centerCrop().into(holder.b.ivThumb)
-                    bindThumbState(holder, position)
-                    holder.b.cardThumb.tap {
-                        val pos = holder.bindingAdapterPosition
-                        if (!compressing && pos != RecyclerView.NO_POSITION && index != pos) {
-                            val old = index
-                            index = pos
-                            notifyItemChanged(old, PAYLOAD_SELECTED)
-                            notifyItemChanged(index, PAYLOAD_SELECTED)
-                            scrollThumbToCenter(pos)
-                            render()
-                        }
+            thumbAdapter = OptimizerPreviewThumbAdapter(
+                context = this,
+                items = OptimizerSelection.items,
+                onThumbClick = { pos ->
+                    if (!compressing && index != pos) {
+                        index = pos
+                        thumbAdapter?.setActiveIndex(pos)
+                        scrollThumbToCenter(pos)
+                        render()
                     }
                 }
-
-                private fun bindThumbState(holder: ThumbHolder, position: Int) {
-                    val isSelected = position == index
-                    holder.b.cardThumb.strokeColor =
-                        if (isSelected) activeStrokeColor else inactiveStrokeColor
-                    holder.b.cardThumb.strokeWidth =
-                        if (isSelected) activeStrokeWidthPx else inactiveStrokeWidthPx
-                }
-            }
+            )
+            binding.rcvThumbs.adapter = thumbAdapter
         }
 
         binding.ivBack.tap { if (!compressing) finish() }
@@ -355,13 +314,6 @@ class OptimizerPreviewActivity :
         estimateJob?.cancel()
         MediaCompressor.clearEstimateCache()
         super.onDestroy()
-    }
-
-    private class ThumbHolder(val b: ItemOptimizerPreviewThumbBinding) :
-        RecyclerView.ViewHolder(b.root)
-
-    companion object {
-        private const val PAYLOAD_SELECTED = "selected"
     }
 }
 

@@ -1,6 +1,7 @@
-package com.example.basekotlin.data.files
+package com.example.basekotlin.ui.duplicate
 
 import android.os.Environment
+import com.example.basekotlin.data.files.StorageFile
 import com.example.basekotlin.util.DevicePerformance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -14,30 +15,16 @@ import java.io.RandomAccessFile
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicInteger
 
-data class StorageFile(val path: String, val sizeBytes: Long, val modified: Long) {
-    val file: File get() = File(path)
-    val name: String get() = file.name
-}
-
-object FileScanResults {
-    @Volatile var largeFiles: List<StorageFile> = emptyList()
+object DuplicateFileResults {
     @Volatile var duplicates: List<List<StorageFile>> = emptyList()
 }
 
-object StorageFiles {
-    const val LARGE_FILE_MIN_BYTES = 10_000_000L
+object DuplicateFileScanner {
     private const val MAX_DEPTH = 12
     private const val PARTIAL_CHUNK_BYTES = 4096
     private const val FULL_HASH_BUFFER_BYTES = 65_536
 
-    suspend fun largeFiles(): List<StorageFile> = withContext(Dispatchers.IO) {
-        walk()
-            .filter { it.sizeBytes >= LARGE_FILE_MIN_BYTES }
-            .sortedByDescending { it.sizeBytes }
-            .also { FileScanResults.largeFiles = it }
-    }
-
-    suspend fun duplicateGroups(): List<List<StorageFile>> = withContext(Dispatchers.IO) {
+    suspend fun scan(): List<List<StorageFile>> = withContext(Dispatchers.IO) {
         val sameSizeGroups = walk()
             .filter { it.sizeBytes > 0L }
             .groupBy { it.sizeBytes }
@@ -45,7 +32,7 @@ object StorageFiles {
             .filter { it.size > 1 }
 
         if (sameSizeGroups.isEmpty()) {
-            FileScanResults.duplicates = emptyList()
+            DuplicateFileResults.duplicates = emptyList()
             return@withContext emptyList()
         }
 
@@ -60,19 +47,16 @@ object StorageFiles {
                         val idx = nextIndex.getAndIncrement()
                         if (idx >= sameSizeGroups.size) break
                         val sameSize = sameSizeGroups[idx]
-                        // Stage 1: fast partial hash (head 4KB + tail 4KB) to eliminate non-duplicates immediately
                         val byPartial = sameSize
                             .groupBy { partialHash(it.file, it.sizeBytes) }
                             .filterKeys { it != null }
                             .values
                             .filter { it.size > 1 }
 
-                        // Stage 2: full SHA-256 only for files matching both size and partial hash
                         for (candidates in byPartial) {
                             currentCoroutineContext().ensureActive()
                             val firstSize = candidates.first().sizeBytes
                             if (firstSize <= PARTIAL_CHUNK_BYTES * 2L) {
-                                // Partial hash already covered 100% of file bytes
                                 matched.add(candidates)
                             } else {
                                 candidates
@@ -90,7 +74,7 @@ object StorageFiles {
         }
 
         result.sortedByDescending { group -> group.sumOf { it.sizeBytes } }
-            .also { FileScanResults.duplicates = it }
+            .also { DuplicateFileResults.duplicates = it }
     }
 
     private suspend fun walk(): List<StorageFile> {

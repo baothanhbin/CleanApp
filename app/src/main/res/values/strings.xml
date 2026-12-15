@@ -125,6 +125,14 @@
     <string name="view_files">View Files</string>
     <string name="duplicate_files">Duplicate Files</string>
     <string name="found_files">Found %1$d files</string>
+    <string name="found_similar_photo_files">We have found %1$d similar photo files</string>
+    <string name="found_duplicate_files">We have found %1$d duplicate files</string>
+    <string name="found_large_files">We have found %1$d large files</string>
+    <string name="found_screenshots">We have found %1$d screenshots</string>
+    <string name="found_rarely_used_apps">We have found %1$d rarely used apps</string>
+    <string name="large_files_title">Large Files</string>
+    <string name="ui_released_space">Released Space</string>
+    <string name="unused_days_last">Not used in the last %1$d days</string>
     <string name="found_photos">Found %1$d photos</string>
     <string name="found_photo_files">We have found %1$d photo files</string>
     <string name="found_video_files">We have found %1$d video files</string>
@@ -303,7 +311,8 @@
     <string name="ui_scan_again">Scan again</string>
     <string name="ui_scan_success">Scan Success</string>
     <string name="ui_scanning">Scanning…</string>
-    <string name="ui_screenshots_cleaner">Screenshots cleaner</string>
+    <string name="ui_screenshots_cleaner">Screenshots Cleaner</string>
+    <string name="ui_remove_old_screenshots">Remove old screenshots you no longer need</string>
     <string name="ui_select_all">Select all</string>
     <string name="ui_small_size">Small size</string>
     <string name="ui_symbol">‹</string>

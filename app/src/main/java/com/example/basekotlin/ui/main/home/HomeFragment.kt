@@ -31,9 +31,11 @@ import com.example.basekotlin.databinding.ItemHomeFeatureBinding
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import com.example.basekotlin.base.tap
-import com.example.basekotlin.ui.files.FileScanActivity
+import com.example.basekotlin.ui.duplicate.DuplicateFileScanActivity
+import com.example.basekotlin.ui.largefile.LargeFileScanActivity
 import com.example.basekotlin.ui.optimizer.OptimizerActivity
 import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
+import com.example.basekotlin.ui.rarelyused.RarelyUsedScanActivity
 import com.example.basekotlin.ui.trash_cleanup.TrashCleanupActivity
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
@@ -66,13 +68,21 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 )
             }
         }
-        binding.cardLargeFiles.root.tap { withStorageAccess { openFileScan(FileScanActivity.LARGE) } }
+        binding.cardLargeFiles.root.tap {
+            withStorageAccess {
+                startActivity(Intent(requireContext(), LargeFileScanActivity::class.java))
+            }
+        }
         binding.cardRarelyUsed.root.tap {
             withUsageAccess {
                 startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
             }
         }
-        binding.cardDuplicate.tap { withStorageAccess { openFileScan(FileScanActivity.DUPLICATE) } }
+        binding.cardDuplicate.tap {
+            withStorageAccess {
+                startActivity(Intent(requireContext(), DuplicateFileScanActivity::class.java))
+            }
+        }
         binding.tilePhotos.tap { withStorageAccess { openOptimizer(false) } }
         binding.tileVideos.tap { withStorageAccess { openOptimizer(true) } }
         binding.scWifi.tap { requireActivity().openSystemShortcut(SystemShortcut.WIFI) }
@@ -234,14 +244,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             ForegroundColorSpan(color), 0, firstCharacterEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         textView.text = styledText
-    }
-
-    private fun openFileScan(mode: String) {
-        startActivity(
-            Intent(
-                requireContext(), FileScanActivity::class.java
-            ).putExtra(FileScanActivity.EXTRA_MODE, mode)
-        )
     }
 
     private fun openOptimizer(video: Boolean) {
