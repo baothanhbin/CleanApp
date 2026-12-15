@@ -242,10 +242,19 @@ class OptimizerPreviewActivity :
                 binding.seekQuality.isEnabled = false
                 val current = info.progress.getInt(BaseMediaCompressWorker.KEY_CURRENT, 0)
                 val total = info.progress.getInt(BaseMediaCompressWorker.KEY_TOTAL, totalFallback)
-                if (current > 0 && total > 0) {
-                    binding.btnCompress.text = getString(R.string.compressing_count, current, total)
-                } else if (total > 0) {
-                    binding.btnCompress.text = getString(R.string.compressing_count, 1, total)
+                val rawItemProgress = info.progress.getInt(
+                    BaseMediaCompressWorker.KEY_ITEM_PROGRESS,
+                    BaseMediaCompressWorker.ITEM_PROGRESS_UNAVAILABLE
+                )
+                val displayProgress = when {
+                    rawItemProgress in 0..100 -> rawItemProgress
+                    OptimizerSelection.kind == OptimizerKind.VIDEO -> 0
+                    else -> BaseMediaCompressWorker.ITEM_PROGRESS_UNAVAILABLE
+                }
+                if (total > 0) {
+                    val displayCurrent = if (current > 0) current else 1
+                    binding.btnCompress.text =
+                        formatCompressingText(displayCurrent, total, displayProgress)
                 }
             }
 
@@ -301,7 +310,12 @@ class OptimizerPreviewActivity :
         compressing = true
         binding.btnCompress.isEnabled = false
         binding.seekQuality.isEnabled = false
-        binding.btnCompress.text = getString(R.string.compressing_count, 1, items.size)
+        val initialProgress = if (OptimizerSelection.kind == OptimizerKind.VIDEO) {
+            0
+        } else {
+            BaseMediaCompressWorker.ITEM_PROGRESS_UNAVAILABLE
+        }
+        binding.btnCompress.text = formatCompressingText(1, items.size, initialProgress)
 
         lifecycleScope.launch {
             val request = withContext(Dispatchers.IO) {
@@ -326,6 +340,14 @@ class OptimizerPreviewActivity :
                 }
             }
             activeWorkId = request.id
+        }
+    }
+
+    private fun formatCompressingText(current: Int, total: Int, itemProgress: Int): String {
+        return if (itemProgress in 0..100) {
+            getString(R.string.compressing_count_percent, current, total, itemProgress)
+        } else {
+            getString(R.string.compressing_count, current, total)
         }
     }
 

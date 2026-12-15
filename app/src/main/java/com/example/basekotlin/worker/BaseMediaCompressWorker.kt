@@ -41,6 +41,7 @@ abstract class BaseMediaCompressWorker(
 
     protected abstract val sourceType: String
     protected open val maxConcurrency: Int = 1
+    protected open val reportsItemProgress: Boolean = false
 
     private val stateMutex = Mutex()
 
@@ -49,7 +50,8 @@ abstract class BaseMediaCompressWorker(
         resolution: OptimizerResolution,
         quality: OptimizerQuality,
         saveMode: OptimizerSaveMode,
-        qualityPercent: Int
+        qualityPercent: Int,
+        onProgress: (Int) -> Unit = {}
     ): File?
 
     override suspend fun doWork(): Result {
@@ -122,13 +124,40 @@ abstract class BaseMediaCompressWorker(
                     if (isStopped) break
 
                     val displayIndex = (processedPaths.size + 1).coerceAtMost(total)
+                    val initialItemProgress = if (reportsItemProgress) 0 else ITEM_PROGRESS_UNAVAILABLE
                     updateProgress(
                         current = displayIndex,
                         total = total,
-                        completed = completedCount
+                        completed = completedCount,
+                        itemProgress = initialItemProgress
                     )
 
-                    val output = compressSafely(item, resolution, quality, saveMode, qualityPercent)
+                    var lastProgressPercent = initialItemProgress
+                    var lastProgressTimeMs = SystemClock.elapsedRealtime()
+                    val output = compressSafely(
+                        item = item,
+                        resolution = resolution,
+                        quality = quality,
+                        saveMode = saveMode,
+                        qualityPercent = qualityPercent,
+                        onProgress = { pct ->
+                            if (!reportsItemProgress || isStopped) return@compressSafely
+                            val clamped = pct.coerceIn(0, 100)
+                            val now = SystemClock.elapsedRealtime()
+                            val shouldEmit = clamped != lastProgressPercent &&
+                                (clamped == 100 || now - lastProgressTimeMs >= PROGRESS_DISPATCH_MIN_INTERVAL_MS)
+                            if (shouldEmit) {
+                                lastProgressPercent = clamped
+                                lastProgressTimeMs = now
+                                updateProgressAsync(
+                                    current = displayIndex,
+                                    total = total,
+                                    completed = completedCount,
+                                    itemProgress = clamped
+                                )
+                            }
+                        }
+                    )
                     stateMutex.withLock {
                         processedPaths.add(item.path)
                         if (output != null) {
@@ -223,9 +252,10 @@ abstract class BaseMediaCompressWorker(
         resolution: OptimizerResolution,
         quality: OptimizerQuality,
         saveMode: OptimizerSaveMode,
-        qualityPercent: Int
+        qualityPercent: Int,
+        onProgress: (Int) -> Unit = {}
     ): File? = try {
-        compressItem(item, resolution, quality, saveMode, qualityPercent)
+        compressItem(item, resolution, quality, saveMode, qualityPercent, onProgress)
     } catch (ce: CancellationException) {
         throw ce
     } catch (t: Throwable) {
@@ -255,14 +285,34 @@ abstract class BaseMediaCompressWorker(
     private suspend fun updateProgress(
         current: Int,
         total: Int,
-        completed: Int
+        completed: Int,
+        itemProgress: Int = ITEM_PROGRESS_UNAVAILABLE
     ) {
         runCatching {
             setProgress(
                 workDataOf(
                     KEY_CURRENT to current,
                     KEY_TOTAL to total,
-                    KEY_COMPLETED to completed
+                    KEY_COMPLETED to completed,
+                    KEY_ITEM_PROGRESS to itemProgress
+                )
+            )
+        }
+    }
+
+    private fun updateProgressAsync(
+        current: Int,
+        total: Int,
+        completed: Int,
+        itemProgress: Int
+    ) {
+        runCatching {
+            setProgressAsync(
+                workDataOf(
+                    KEY_CURRENT to current,
+                    KEY_TOTAL to total,
+                    KEY_COMPLETED to completed,
+                    KEY_ITEM_PROGRESS to itemProgress
                 )
             )
         }
@@ -323,6 +373,9 @@ abstract class BaseMediaCompressWorker(
         const val KEY_CURRENT = "current"
         const val KEY_TOTAL = "total"
         const val KEY_COMPLETED = "completed"
+        const val KEY_ITEM_PROGRESS = "item_progress"
+        const val ITEM_PROGRESS_UNAVAILABLE = -1
+        private const val PROGRESS_DISPATCH_MIN_INTERVAL_MS = 250L
         const val KEY_ORIGINAL_BYTES = "original_bytes"
         const val KEY_COMPRESSED_BYTES = "compressed_bytes"
         const val KEY_SOURCE = "source"

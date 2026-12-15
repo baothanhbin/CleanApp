@@ -33,7 +33,7 @@ import com.example.basekotlin.base.tap
 import com.example.basekotlin.data.optimizer.OptimizerItem
 import com.example.basekotlin.data.optimizer.OptimizerKind
 import com.example.basekotlin.data.optimizer.OptimizerScanner
-import com.example.basekotlin.databinding.ActivityOptimizerSelectBinding
+import com.example.basekotlin.databinding.ActivityOptimizerBinding
 import com.example.basekotlin.databinding.ItemOptimizerGroupHeaderBinding
 import com.example.basekotlin.databinding.ItemOptimizerThumbBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
@@ -48,7 +48,7 @@ import java.util.Date
 import java.util.Locale
 
 class OptimizerActivity :
-    BaseActivity<ActivityOptimizerSelectBinding>(ActivityOptimizerSelectBinding::inflate) {
+    BaseActivity<ActivityOptimizerBinding>(ActivityOptimizerBinding::inflate) {
 
     private sealed class GridRow {
         data class Header(val date: String, val paths: Set<String>) : GridRow()

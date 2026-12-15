@@ -202,16 +202,17 @@
                         <SeekBar
                             android:id="@+id/seekQuality"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="32dp"
                             android:layout_marginTop="8dp"
                             android:max="89"
-                            android:minHeight="24dp"
-                            android:paddingStart="6dp"
-                            android:paddingEnd="6dp"
+                            android:maxHeight="6dp"
+                            android:minHeight="6dp"
+                            android:paddingStart="0dp"
+                            android:paddingEnd="0dp"
                             android:progressDrawable="@drawable/bg_optimizer_seekbar_progress"
                             android:splitTrack="false"
                             android:thumb="@drawable/bg_optimizer_seekbar_thumb"
-                            android:thumbOffset="5dp" />
+                            android:thumbOffset="0dp" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>

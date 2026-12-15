@@ -23,20 +23,23 @@ class VideoCompressWorker @AssistedInject constructor(
 ) : BaseMediaCompressWorker(appContext, workerParams, gson) {
 
     override val sourceType: String = SOURCE_VIDEO
+    override val reportsItemProgress: Boolean = true
 
     override suspend fun compressItem(
         item: OptimizerItem,
         resolution: OptimizerResolution,
         quality: OptimizerQuality,
         saveMode: OptimizerSaveMode,
-        qualityPercent: Int
+        qualityPercent: Int,
+        onProgress: (Int) -> Unit
     ): File? = mediaCompressor.compressVideo(
         context = applicationContext,
         item = item,
         resolution = resolution,
         quality = quality,
         mode = saveMode,
-        qualityPercent = qualityPercent
+        qualityPercent = qualityPercent,
+        onProgress = onProgress
     )
 
     companion object {

@@ -198,6 +198,7 @@
     <string name="quality_percent">Quality: %1$d%%</string>
     <string name="estimated_size">Estimate: %1$s</string>
     <string name="compressing_count">Compressing %1$d / %2$d</string>
+    <string name="compressing_count_percent">Compressing %1$d / %2$d (%3$d%%)</string>
     <string name="app_unused_days">%1$s\n%2$s</string>
     <string name="select_all_count">Select all (%1$d)</string>
     <string name="app_package">%1$s\n%2$s</string>

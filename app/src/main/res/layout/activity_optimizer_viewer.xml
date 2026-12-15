@@ -70,11 +70,17 @@
         <SeekBar
             android:id="@+id/seekVideo"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="32dp"
             android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:max="1000"
-            android:progressTint="@color/orange_normal"
-            android:thumbTint="#FDFBFF" />
+            android:maxHeight="6dp"
+            android:minHeight="6dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:progressDrawable="@drawable/bg_seek_video_progress"
+            android:splitTrack="false"
+            android:thumb="@drawable/ic_seek_video_thumb"
+            android:thumbOffset="0dp" />
     </LinearLayout>
 </LinearLayout>

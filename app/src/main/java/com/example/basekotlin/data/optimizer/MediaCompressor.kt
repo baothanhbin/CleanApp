@@ -28,11 +28,17 @@ import androidx.media3.transformer.EncoderSelector
 import androidx.media3.transformer.EncoderUtil
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import com.google.common.collect.ImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -62,6 +68,7 @@ object MediaCompressor {
     private const val SOFTWARE_FALLBACK_OVERSHOOT_PCT = 35.0
     private const val STAGNANT_PASS_TOLERANCE = 0.03
     private const val MAX_VIDEO_PASSES = 3
+    private const val PROGRESS_POLL_INTERVAL_MS = 250L
     private const val ESTIMATE_MAX_SHORT_SIDE = 720
     private val audioBytesCache = LruCache<String, Long>(64)
     private val estimateCacheLock = Any()
@@ -318,7 +325,8 @@ object MediaCompressor {
         resolution: OptimizerResolution,
         quality: OptimizerQuality,
         mode: OptimizerSaveMode,
-        qualityPercent: Int = quality.percent
+        qualityPercent: Int = quality.percent,
+        onProgress: ((Int) -> Unit)? = null
     ): File? {
         val clampedQuality = qualityPercent.coerceIn(10, 99)
         val output = destination(item.path, "mp4", mode)
@@ -382,7 +390,20 @@ object MediaCompressor {
             var useSoftwareDecoder = false
             var prevPassBytes = -1L
             var prevPassConfig = ""
+            var maxReportedPercent = 0
+            fun reportProgress(percent: Int) {
+                val clamped = percent.coerceIn(0, 100)
+                if (clamped > maxReportedPercent) {
+                    maxReportedPercent = clamped
+                    onProgress?.invoke(clamped)
+                }
+            }
             for (pass in 1..MAX_VIDEO_PASSES) {
+                val (passStartPct, passEndPct) = when (pass) {
+                    1 -> 0 to 90
+                    2 -> 90 to 96
+                    else -> 96 to 99
+                }
                 val passTemp = if (pass == 1) {
                     tempFile
                 } else {
@@ -406,7 +427,14 @@ object MediaCompressor {
                     outputVideoMimeType = outputVideoMimeType,
                     preferSoftwareEncoder = useSoftwareEncoder,
                     preferSoftwareDecoder = useSoftwareDecoder,
-                    outputFile = passTemp
+                    outputFile = passTemp,
+                    onProgress = if (onProgress != null) {
+                        { rawPct ->
+                            val mapped = passStartPct +
+                                ((passEndPct - passStartPct) * rawPct.coerceIn(0, 100)) / 100
+                            reportProgress(mapped)
+                        }
+                    } else null
                 )
                 if (attempt.usedSoftwareDecoder) {
                     useSoftwareDecoder = true
@@ -638,6 +666,7 @@ object MediaCompressor {
                     return@withContext null
                 }
                 saved = true
+                reportProgress(100)
                 MediaScannerConnection.scanFile(context, arrayOf(output.path, item.path), null, null)
                 val totalElapsed = SystemClock.elapsedRealtime() - startMs
                 val ratioPct = finalBytes * 100.0 / item.sizeBytes.coerceAtLeast(1L)
@@ -824,7 +853,8 @@ object MediaCompressor {
         outputVideoMimeType: String?,
         preferSoftwareEncoder: Boolean,
         preferSoftwareDecoder: Boolean,
-        outputFile: File
+        outputFile: File,
+        onProgress: ((Int) -> Unit)? = null
     ): VideoTransformAttempt {
         val encoderSettingsBuilder = VideoEncoderSettings.Builder()
             .setBitrate(targetBitrate)
@@ -843,7 +873,8 @@ object MediaCompressor {
             outputVideoMimeType = outputVideoMimeType,
             preferSoftwareEncoder = preferSoftwareEncoder,
             preferSoftwareDecoder = preferSoftwareDecoder,
-            outputFile = outputFile
+            outputFile = outputFile,
+            onProgress = onProgress
         )
         if (firstAttempt.isSuccess) return firstAttempt
 
@@ -863,7 +894,8 @@ object MediaCompressor {
                 outputVideoMimeType = outputVideoMimeType,
                 preferSoftwareEncoder = preferSoftwareEncoder,
                 preferSoftwareDecoder = true,
-                outputFile = outputFile
+                outputFile = outputFile,
+                onProgress = onProgress
             )
             if (swDecodeAttempt.isSuccess ||
                 swDecodeAttempt.errorCode != ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED ||
@@ -884,7 +916,8 @@ object MediaCompressor {
                 outputVideoMimeType = outputVideoMimeType,
                 preferSoftwareEncoder = preferSoftwareEncoder,
                 preferSoftwareDecoder = true,
-                outputFile = outputFile
+                outputFile = outputFile,
+                onProgress = onProgress
             )
         }
 
@@ -904,7 +937,8 @@ object MediaCompressor {
                 outputVideoMimeType = outputVideoMimeType,
                 preferSoftwareEncoder = false,
                 preferSoftwareDecoder = preferSoftwareDecoder,
-                outputFile = outputFile
+                outputFile = outputFile,
+                onProgress = onProgress
             )
         }
         return firstAttempt
@@ -921,7 +955,8 @@ object MediaCompressor {
         outputVideoMimeType: String?,
         preferSoftwareEncoder: Boolean,
         preferSoftwareDecoder: Boolean,
-        outputFile: File
+        outputFile: File,
+        onProgress: ((Int) -> Unit)? = null
     ): VideoTransformAttempt {
         val encoderBuilder = DefaultEncoderFactory.Builder(context.applicationContext)
             .setEnableFallback(true)
@@ -947,70 +982,101 @@ object MediaCompressor {
         )
 
         return withContext(Dispatchers.Main) {
-            suspendCancellableCoroutine { continuation ->
-                val transformerBuilder = Transformer.Builder(context.applicationContext)
-                    .setAssetLoaderFactory(assetLoaderFactory)
-                    .setEncoderFactory(encoder)
-                    .addListener(object : Transformer.Listener {
-                        override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                            if (continuation.isActive) {
-                                continuation.resume(
-                                    VideoTransformAttempt(
-                                        exportResult = exportResult,
-                                        usedSoftwareDecoder = preferSoftwareDecoder
-                                    )
-                                )
-                            }
-                        }
+            coroutineScope {
+                var progressJob: Job? = null
+                try {
+                    suspendCancellableCoroutine { continuation ->
+                        val transformerBuilder = Transformer.Builder(context.applicationContext)
+                            .setAssetLoaderFactory(assetLoaderFactory)
+                            .setEncoderFactory(encoder)
+                            .addListener(object : Transformer.Listener {
+                                override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+                                    progressJob?.cancel()
+                                    if (continuation.isActive) {
+                                        continuation.resume(
+                                            VideoTransformAttempt(
+                                                exportResult = exportResult,
+                                                usedSoftwareDecoder = preferSoftwareDecoder
+                                            )
+                                        )
+                                    }
+                                }
 
-                        override fun onError(
-                            composition: Composition,
-                            exportResult: ExportResult,
-                            exportException: ExportException
-                        ) {
-                            Log.e(
-                                TAG,
-                                "[Video] Transformer error for ${item.name}: code=${exportException.errorCodeName}",
-                                exportException
-                            )
-                            if (continuation.isActive) {
-                                continuation.resume(
-                                    VideoTransformAttempt(
-                                        errorCode = exportException.errorCode,
-                                        usedSoftwareDecoder = preferSoftwareDecoder
+                                override fun onError(
+                                    composition: Composition,
+                                    exportResult: ExportResult,
+                                    exportException: ExportException
+                                ) {
+                                    progressJob?.cancel()
+                                    Log.e(
+                                        TAG,
+                                        "[Video] Transformer error for ${item.name}: code=${exportException.errorCodeName}",
+                                        exportException
                                     )
-                                )
-                            }
+                                    if (continuation.isActive) {
+                                        continuation.resume(
+                                            VideoTransformAttempt(
+                                                errorCode = exportException.errorCode,
+                                                usedSoftwareDecoder = preferSoftwareDecoder
+                                            )
+                                        )
+                                    }
+                                }
+                            })
+                        val resolvedMimeType = outputVideoMimeType ?: if (preferSoftwareEncoder) MimeTypes.VIDEO_H264 else null
+                        if (resolvedMimeType != null) {
+                            transformerBuilder.setVideoMimeType(resolvedMimeType)
                         }
-                    })
-                val resolvedMimeType = outputVideoMimeType ?: if (preferSoftwareEncoder) MimeTypes.VIDEO_H264 else null
-                if (resolvedMimeType != null) {
-                    transformerBuilder.setVideoMimeType(resolvedMimeType)
-                }
-                val transformer = transformerBuilder.build()
+                        val transformer = transformerBuilder.build()
 
-                val builder = EditedMediaItem.Builder(MediaItem.fromUri(item.uri))
-                if (shortSide > resolution.shortSide && targetHeight > 0) {
-                    builder.setEffects(
-                        Effects(
-                            emptyList(),
-                            listOf(Presentation.createForHeight(targetHeight))
-                        )
-                    )
-                }
-                runCatching { transformer.start(builder.build(), outputFile.path) }
-                    .onFailure {
-                        Log.e(TAG, "[Video] Failed to start Transformer for ${item.name}", it)
-                        if (continuation.isActive) {
-                            continuation.resume(
-                                VideoTransformAttempt(
-                                    errorCode = ExportException.ERROR_CODE_UNSPECIFIED,
-                                    usedSoftwareDecoder = preferSoftwareDecoder
+                        val builder = EditedMediaItem.Builder(MediaItem.fromUri(item.uri))
+                        if (shortSide > resolution.shortSide && targetHeight > 0) {
+                            builder.setEffects(
+                                Effects(
+                                    emptyList(),
+                                    listOf(Presentation.createForHeight(targetHeight))
                                 )
                             )
+                        }
+                        runCatching { transformer.start(builder.build(), outputFile.path) }
+                            .onSuccess {
+                                if (onProgress != null) {
+                                    val progressHolder = ProgressHolder()
+                                    progressJob = launch {
+                                        var lastReported = -1
+                                        while (isActive) {
+                                            if (transformer.getProgress(progressHolder) == Transformer.PROGRESS_STATE_AVAILABLE) {
+                                                val pct = progressHolder.progress.coerceIn(0, 100)
+                                                if (pct != lastReported) {
+                                                    lastReported = pct
+                                                    onProgress(pct)
+                                                }
+                                            }
+                                            delay(PROGRESS_POLL_INTERVAL_MS)
+                                        }
+                                    }
+                                }
+                            }
+                            .onFailure {
+                                progressJob?.cancel()
+                                Log.e(TAG, "[Video] Failed to start Transformer for ${item.name}", it)
+                                if (continuation.isActive) {
+                                    continuation.resume(
+                                        VideoTransformAttempt(
+                                            errorCode = ExportException.ERROR_CODE_UNSPECIFIED,
+                                            usedSoftwareDecoder = preferSoftwareDecoder
+                                        )
+                                    )
+                                }
+                            }
+                        continuation.invokeOnCancellation {
+                            progressJob?.cancel()
+                            transformer.cancel()
                         }
                     }
-                continuation.invokeOnCancellation { transformer.cancel() }
+                } finally {
+                    progressJob?.cancel()
+                }
             }
         }
     }

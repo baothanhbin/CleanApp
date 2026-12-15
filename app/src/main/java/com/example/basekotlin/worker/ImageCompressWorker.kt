@@ -32,7 +32,8 @@ class ImageCompressWorker @AssistedInject constructor(
         resolution: OptimizerResolution,
         quality: OptimizerQuality,
         saveMode: OptimizerSaveMode,
-        qualityPercent: Int
+        qualityPercent: Int,
+        onProgress: (Int) -> Unit
     ): File? = mediaCompressor.compressPhoto(
         context = applicationContext,
         item = item,

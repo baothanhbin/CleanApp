@@ -2,19 +2,21 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@android:id/background"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:height="6dp">
         <shape android:shape="rectangle">
-            <size android:height="6dp" />
             <solid android:color="@color/background_grey_1" />
             <corners android:radius="16dp" />
         </shape>
     </item>
     <item
         android:id="@android:id/progress"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:height="4dp"
+        android:left="1dp"
+        android:right="1dp">
         <clip>
             <shape android:shape="rectangle">
-                <size android:height="6dp" />
                 <solid android:color="@color/orange_normal" />
                 <corners android:radius="16dp" />
             </shape>
