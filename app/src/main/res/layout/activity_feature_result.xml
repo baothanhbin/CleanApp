@@ -1,19 +1,680 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_main">
-    <LinearLayout android:id="@+id/header" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:paddingVertical="8dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><ImageView android:id="@+id/iv_back" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="@string/ui_back"  android:src="@drawable/iv_back" android:scaleType="centerInside" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/header_small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/ui_result" android:textColor="#0A050F" android:textSize="22sp" android:contentDescription="@string/ui_result" /></LinearLayout>
-    <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp" android:scrollbars="none" app:layout_constraintTop_toBottomOf="@id/header" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="16dp">
-        <com.example.basekotlin.widget.GlassCard android:layout_width="210dp" android:layout_height="210dp" android:padding="15dp" app:glassPreset="light_frost" app:cornerRadius="24dp"><com.example.basekotlin.ui.scan.AroundScanView
-            android:id="@+id/ringDone" android:layout_width="match_parent" android:layout_height="match_parent"/><ImageView android:layout_width="82dp" android:layout_height="82dp" android:layout_gravity="center" android:src="@drawable/ic_check_circle"/></com.example.basekotlin.widget.GlassCard>
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/header_small" android:id="@+id/tvHeading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ui_released_space" android:textColor="#0A050F" android:contentDescription="@string/ui_released_space" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_large" android:id="@+id/tvReleased" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:textColor="@color/orange_normal" android:contentDescription="@null" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:fontFamily="@font/plus_jakarta_sans_bold" android:text="@string/ui_you_may_need" android:textColor="#0A050F" android:contentDescription="@string/ui_you_may_need" />
-        <com.example.basekotlin.widget.GlassCard android:id="@+id/heroCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="8dp"><ImageView android:id="@+id/ivHero" android:layout_width="120dp" android:layout_height="120dp"/><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_large" android:id="@+id/tvHeroTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_bold" android:textColor="@color/orange_normal" android:contentDescription="@null" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/body_medium" android:id="@+id/tvHeroDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#CC0A050F" android:contentDescription="@null" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_large" android:id="@+id/btnClearNow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="24dp" android:paddingVertical="12dp" android:background="@drawable/bg_button_primary" android:text="@string/ui_clean_now" android:textColor="#FFFFFF" android:contentDescription="@string/ui_clean_now" /></LinearLayout></LinearLayout>
-</com.example.basekotlin.widget.GlassCard>
-        <com.example.basekotlin.widget.GlassCard android:id="@+id/rowFirst" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="12dp"><ImageView android:id="@+id/ivFirst" android:layout_width="24dp" android:layout_height="24dp"/><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:id="@+id/tvFirst" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_bold" android:textColor="#0A050F" android:contentDescription="@null" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvFirstDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#990A050F" android:contentDescription="@null" /></LinearLayout><ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_clean_next" android:contentDescription="@null" /></LinearLayout>
-</com.example.basekotlin.widget.GlassCard>
-        <com.example.basekotlin.widget.GlassCard android:id="@+id/rowSecond" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="12dp"><ImageView android:id="@+id/ivSecond" android:layout_width="24dp" android:layout_height="24dp"/><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical"><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/tittle_medium" android:id="@+id/tvSecond" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_bold" android:textColor="#0A050F" android:contentDescription="@null" /><com.example.basekotlin.view.AlwaysMarqueeTextView style="@style/label_small" android:id="@+id/tvSecondDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#990A050F" android:contentDescription="@null" /></LinearLayout><ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_clean_next" android:contentDescription="@null" /></LinearLayout>
-</com.example.basekotlin.widget.GlassCard>
-    </LinearLayout></androidx.core.widget.NestedScrollView>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main">
+
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ui_back"
+            android:scaleType="centerInside"
+            android:src="@drawable/iv_back" />
+
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            style="@style/header_small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:contentDescription="@string/ui_result"
+            android:text="@string/ui_result"
+            android:textColor="#0A050F"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.example.basekotlin.widget.GlassCard
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="12dp"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <FrameLayout
+                    android:layout_width="240dp"
+                    android:layout_height="240dp">
+
+                    <com.example.basekotlin.ui.scan.AroundScanView
+                        android:id="@+id/ringDone"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:id="@+id/ivCheck"
+                        android:layout_width="240dp"
+                        android:layout_height="240dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_rawRes="@raw/iv_check" />
+                </FrameLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvHeadingReleased"
+                style="@style/header_small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:contentDescription="@string/ui_compress_successfully"
+                android:text="@string/ui_compress_successfully"
+                android:textColor="#0A050F"
+                android:textSize="20sp" />
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvHeadingCompress"
+                style="@style/header_small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:contentDescription="@string/compression_complete"
+                android:text="@string/compression_complete"
+                android:textColor="#0A050F"
+                android:textSize="20sp"
+                android:visibility="gone" />
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvReleased"
+                style="@style/body_medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:contentDescription="@null"
+                android:textColor="@color/orange_normal" />
+
+            <LinearLayout
+                android:id="@+id/layoutCompressSize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvOriginalSize"
+                    style="@style/body_medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#990A050F" />
+
+                <TextView
+                    style="@style/body_medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ui_arrow_right_spaced"
+                    android:textColor="#990A050F" />
+
+                <TextView
+                    android:id="@+id/tvCompressedSize"
+                    style="@style/body_medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/orange_normal" />
+            </LinearLayout>
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                style="@style/tittle_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:contentDescription="@string/ui_you_may_need"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/ui_you_may_need"
+                android:textColor="#0A050F"
+                android:textSize="16sp" />
+
+            <FrameLayout
+                android:id="@+id/heroCardSimilar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <com.example.basekotlin.widget.GlassCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cornerRadius="24dp"
+                    app:glassPreset="light_frost">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <View
+                            android:layout_width="132dp"
+                            android:layout_height="132dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                style="@style/tittle_large"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/ui_clear_large_files"
+                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:text="@string/ui_clear_large_files"
+                                android:textColor="@color/orange_normal" />
+
+                            <TextView
+                                style="@style/body_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:contentDescription="@string/ui_find_and_remove_repeated_photos"
+                                android:text="@string/home_find_large"
+                                android:textColor="#CC0A050F" />
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                android:id="@+id/btnClearNowSimilar"
+                                style="@style/label_large"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:background="@drawable/bg_button_primary"
+                                android:contentDescription="@string/ui_clean_now"
+                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:paddingHorizontal="24dp"
+                                android:paddingVertical="12dp"
+                                android:text="@string/ui_clean_now"
+                                android:textColor="#FFFFFF" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.example.basekotlin.widget.GlassCard>
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="-28dp"
+                    android:layout_marginTop="-36dp"
+                    android:layout_marginBottom="-36dp"
+                    android:contentDescription="@null"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/iv_result_folder" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/heroCardLarge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:visibility="gone">
+
+                <com.example.basekotlin.widget.GlassCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cornerRadius="24dp"
+                    app:glassPreset="light_frost">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <View
+                            android:layout_width="132dp"
+                            android:layout_height="132dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                style="@style/tittle_large"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/ui_clear_large_files"
+                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:text="@string/ui_clear_large_files"
+                                android:textColor="@color/orange_normal" />
+
+                            <TextView
+                                style="@style/body_medium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:contentDescription="@string/ui_find_files_that_take_a_lot_of_space"
+                                android:text="@string/ui_find_files_that_take_a_lot_of_space"
+                                android:textColor="#CC0A050F" />
+
+                            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                                android:id="@+id/btnClearNowLarge"
+                                style="@style/label_large"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:background="@drawable/bg_button_primary"
+                                android:contentDescription="@string/ui_clean_now"
+                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:paddingHorizontal="24dp"
+                                android:paddingVertical="12dp"
+                                android:text="@string/ui_clean_now"
+                                android:textColor="#FFFFFF" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.example.basekotlin.widget.GlassCard>
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/ivHeroLarge"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="-28dp"
+                    android:layout_marginTop="-36dp"
+                    android:layout_marginBottom="-36dp"
+                    android:contentDescription="@null"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"
+                    app:lottie_rawRes="@raw/iv_result_folder" />
+            </FrameLayout>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/heroCardDuplicate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="132dp"
+                        android:layout_height="132dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cleanup_duplicate" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_large"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/suggestion_duplicate"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="@string/suggestion_duplicate"
+                            android:textColor="@color/orange_normal" />
+
+                        <TextView
+                            style="@style/body_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:contentDescription="@string/suggestion_remove_duplicates"
+                            android:text="@string/suggestion_remove_duplicates"
+                            android:textColor="#CC0A050F" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            android:id="@+id/btnClearNowDuplicate"
+                            style="@style/label_large"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_button_primary"
+                            android:contentDescription="@string/ui_clean_now"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:paddingHorizontal="24dp"
+                            android:paddingVertical="12dp"
+                            android:text="@string/ui_clean_now"
+                            android:textColor="#FFFFFF" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/rowPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cleanup_photos" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/optimizer_photos"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="@string/optimizer_photos"
+                            android:textColor="#0A050F" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/label_small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:contentDescription="@string/suggestion_compress_photos"
+                            android:text="@string/suggestion_compress_photos"
+                            android:textColor="#990A050F" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clean_next"
+                        app:tint="@color/orange_normal" />
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/rowVideo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cleanup_videos" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/optimizer_videos"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="@string/optimizer_videos"
+                            android:textColor="#0A050F" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/label_small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:contentDescription="@string/suggestion_compress_videos"
+                            android:text="@string/suggestion_compress_videos"
+                            android:textColor="#990A050F" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clean_next"
+                        app:tint="@color/orange_normal" />
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/rowLarge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_home_large_files" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/ui_large_files"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="@string/ui_large_files"
+                            android:textColor="#0A050F" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/label_small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:contentDescription="@string/ui_find_files_taking_up_space"
+                            android:text="@string/ui_find_files_taking_up_space"
+                            android:textColor="#990A050F" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clean_next"
+                        app:tint="@color/orange_normal" />
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/rowDuplicate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_cleanup_duplicate" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/suggestion_duplicate"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="@string/suggestion_duplicate"
+                            android:textColor="#0A050F" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/label_small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:contentDescription="@string/suggestion_remove_duplicates"
+                            android:text="@string/suggestion_remove_duplicates"
+                            android:textColor="#990A050F" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clean_next"
+                        app:tint="@color/orange_normal" />
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+
+            <com.example.basekotlin.widget.GlassCard
+                android:id="@+id/rowScreenshots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cornerRadius="24dp"
+                app:glassPreset="light_frost">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_home_screenshot" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/tittle_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/filter_screenshots"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="@string/filter_screenshots"
+                            android:textColor="#0A050F" />
+
+                        <com.example.basekotlin.view.AlwaysMarqueeTextView
+                            style="@style/label_small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:contentDescription="@string/ui_find_old_screenshots"
+                            android:text="@string/ui_find_old_screenshots"
+                            android:textColor="#990A050F" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clean_next"
+                        app:tint="@color/orange_normal" />
+                </LinearLayout>
+            </com.example.basekotlin.widget.GlassCard>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

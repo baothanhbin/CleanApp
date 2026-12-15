@@ -124,7 +124,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.home.FeatureResultActivity"
+            android:name=".ui.files.FeatureResultActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

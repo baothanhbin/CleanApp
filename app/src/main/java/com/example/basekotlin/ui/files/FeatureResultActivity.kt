@@ -1,59 +1,81 @@
-package com.example.basekotlin.ui.main.home
+package com.example.basekotlin.ui.files
 
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.Formatter
+import androidx.core.view.isVisible
 import com.example.basekotlin.base.BaseActivity
-import com.bumptech.glide.Glide
-import com.example.basekotlin.R
 import com.example.basekotlin.databinding.ActivityFeatureResultBinding
 import com.example.basekotlin.dialog.permission.FeaturePermissionGate
 import com.example.basekotlin.base.tap
-import com.example.basekotlin.ui.files.FileScanActivity
 import com.example.basekotlin.ui.optimizer.OptimizerActivity
 import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
 
 class FeatureResultActivity : BaseActivity<ActivityFeatureResultBinding>(ActivityFeatureResultBinding::inflate) {
 
     private val permissionGate = FeaturePermissionGate(this)
-    private enum class Suggestion(val titleRes: Int, val descRes: Int, val icon: Int) {
-        LARGE(R.string.ui_large_files, R.string.ui_find_files_taking_up_space, R.drawable.ic_home_large_files),
-        SIMILAR(R.string.ui_similar_photos, R.string.ui_find_and_remove_repeated_photos, R.drawable.ic_cleanup_similar),
-        DUPLICATE(R.string.suggestion_duplicate, R.string.suggestion_remove_duplicates, R.drawable.ic_cleanup_duplicate),
-        SCREENSHOTS(R.string.filter_screenshots, R.string.ui_find_old_screenshots, R.drawable.ic_home_screenshot),
-        PHOTO(R.string.optimizer_photos, R.string.suggestion_compress_photos, R.drawable.ic_cleanup_photos),
-        VIDEO(R.string.optimizer_videos, R.string.suggestion_compress_videos, R.drawable.ic_cleanup_videos)
+
+    private enum class Suggestion {
+        LARGE,
+        SIMILAR,
+        DUPLICATE,
+        SCREENSHOTS,
+        PHOTO,
+        VIDEO
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.ringDone.sweep = 360f
         val compress = intent.getBooleanExtra(EXTRA_COMPRESS, false)
         val freed = intent.getLongExtra(EXTRA_FREED_BYTES, 0)
-        binding.tvHeading.setText(if (compress) R.string.compression_complete else R.string.ui_released_space)
-        binding.tvReleased.text = Formatter.formatFileSize(this, freed)
-        val source = intent.getStringExtra(EXTRA_SOURCE).orEmpty()
-        val suggestions = when (source) {
-            FileScanActivity.SIMILAR -> listOf(Suggestion.LARGE, Suggestion.SCREENSHOTS, Suggestion.DUPLICATE)
-            FileScanActivity.DUPLICATE -> listOf(Suggestion.SIMILAR, Suggestion.LARGE, Suggestion.SCREENSHOTS)
-            FileScanActivity.SCREENSHOT -> listOf(Suggestion.DUPLICATE, Suggestion.PHOTO, Suggestion.LARGE)
-            "photo" -> listOf(Suggestion.LARGE, Suggestion.VIDEO, Suggestion.DUPLICATE)
-            "video" -> listOf(Suggestion.LARGE, Suggestion.PHOTO, Suggestion.DUPLICATE)
-            else -> listOf(Suggestion.SIMILAR, Suggestion.DUPLICATE, Suggestion.SCREENSHOTS)
+        val originalBytes = intent.getLongExtra(EXTRA_ORIGINAL_BYTES, 0)
+        val compressedBytes = intent.getLongExtra(EXTRA_COMPRESSED_BYTES, 0)
+        binding.tvHeadingCompress.isVisible = compress
+        binding.tvHeadingReleased.isVisible = !compress
+        val showCompressSizes = compress && originalBytes > 0 && compressedBytes > 0
+        binding.layoutCompressSize.isVisible = showCompressSizes
+        binding.tvReleased.isVisible = !showCompressSizes
+        if (showCompressSizes) {
+            binding.tvOriginalSize.text = Formatter.formatFileSize(this, originalBytes)
+            binding.tvCompressedSize.text = Formatter.formatFileSize(this, compressedBytes)
+        } else {
+            binding.tvReleased.text = Formatter.formatFileSize(this, freed)
         }
-        val hero = suggestions[0]
-        binding.ivHero.setImageResource(hero.icon)
-        binding.tvHeroTitle.setText(hero.titleRes)
-        binding.tvHeroDesc.setText(hero.descRes)
-        binding.btnClearNow.tap { open(hero) }
-        binding.heroCard.tap { open(hero) }
-        binding.ivFirst.setImageResource(suggestions[1].icon)
-        binding.tvFirst.setText(suggestions[1].titleRes)
-        binding.tvFirstDesc.setText(suggestions[1].descRes)
-        binding.rowFirst.tap { open(suggestions[1]) }
-        binding.ivSecond.setImageResource(suggestions[2].icon)
-        binding.tvSecond.setText(suggestions[2].titleRes)
-        binding.tvSecondDesc.setText(suggestions[2].descRes)
-        binding.rowSecond.tap { open(suggestions[2]) }
+
+        val source = intent.getStringExtra(EXTRA_SOURCE).orEmpty()
+        val (hero, rows) = when (source) {
+            FileScanActivity.SIMILAR -> Suggestion.LARGE to setOf(Suggestion.SCREENSHOTS, Suggestion.DUPLICATE)
+            FileScanActivity.DUPLICATE -> Suggestion.SIMILAR to setOf(Suggestion.LARGE, Suggestion.SCREENSHOTS)
+            FileScanActivity.SCREENSHOT -> Suggestion.DUPLICATE to setOf(Suggestion.PHOTO, Suggestion.LARGE)
+            "photo" -> Suggestion.LARGE to setOf(Suggestion.VIDEO, Suggestion.DUPLICATE)
+            "video" -> Suggestion.LARGE to setOf(Suggestion.PHOTO, Suggestion.DUPLICATE)
+            else -> Suggestion.SIMILAR to setOf(Suggestion.DUPLICATE, Suggestion.SCREENSHOTS)
+        }
+
+        binding.heroCardSimilar.isVisible = hero == Suggestion.SIMILAR
+        binding.heroCardLarge.isVisible = hero == Suggestion.LARGE
+        binding.heroCardDuplicate.isVisible = hero == Suggestion.DUPLICATE
+
+        binding.rowPhoto.isVisible = Suggestion.PHOTO in rows
+        binding.rowVideo.isVisible = Suggestion.VIDEO in rows
+        binding.rowLarge.isVisible = Suggestion.LARGE in rows
+        binding.rowDuplicate.isVisible = Suggestion.DUPLICATE in rows
+        binding.rowScreenshots.isVisible = Suggestion.SCREENSHOTS in rows
+
+        binding.heroCardSimilar.tap { open(Suggestion.SIMILAR) }
+        binding.btnClearNowSimilar.tap { open(Suggestion.SIMILAR) }
+        binding.heroCardLarge.tap { open(Suggestion.LARGE) }
+        binding.btnClearNowLarge.tap { open(Suggestion.LARGE) }
+        binding.heroCardDuplicate.tap { open(Suggestion.DUPLICATE) }
+        binding.btnClearNowDuplicate.tap { open(Suggestion.DUPLICATE) }
+
+        binding.rowPhoto.tap { open(Suggestion.PHOTO) }
+        binding.rowVideo.tap { open(Suggestion.VIDEO) }
+        binding.rowLarge.tap { open(Suggestion.LARGE) }
+        binding.rowDuplicate.tap { open(Suggestion.DUPLICATE) }
+        binding.rowScreenshots.tap { open(Suggestion.SCREENSHOTS) }
+
         binding.ivBack.tap { finish() }
     }
 

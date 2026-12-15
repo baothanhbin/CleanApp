@@ -26,6 +26,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.example.basekotlin.util.SharedPreUtils
 import com.example.basekotlin.util.SystemUtil
+import com.example.basekotlin.worker.BaseMediaCompressWorker
 import com.facebook.FacebookSdk
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -58,8 +59,10 @@ class MyApplication : B9AdApplication(), Configuration.Provider {
         B9SystemUtil.setLocale(this)
         SharedPreUtils.init(this)
         FacebookSdk.sdkInitialize(applicationContext)
+        BaseMediaCompressWorker.cancelStaleWorkOnAppStart(this)
 
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            BaseMediaCompressWorker.cleanupStaleFilesOnAppStart(this@MyApplication)
             runCatching { MobileAds.initialize(this@MyApplication) }
             runCatching {
                 AudienceNetworkAds.initialize(this@MyApplication)

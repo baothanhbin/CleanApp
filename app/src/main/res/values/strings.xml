@@ -220,11 +220,14 @@
     <string name="filter_last_3_months">Last 3 Months</string>
     <string name="filter_last_6_months">Last 6 Months</string>
     <string name="filter_last_1_year">Last 1 Year</string>
-    <string name="compression_complete">Compression complete</string>
-    <string name="suggestion_duplicate">Duplicate files</string>
-    <string name="suggestion_remove_duplicates">Remove duplicate files</string>
-    <string name="suggestion_compress_photos">Compress large photos</string>
-    <string name="suggestion_compress_videos">Compress large videos</string>
+    <string name="compression_complete">Compress Successfully</string>
+    <string name="suggestion_duplicate">Duplicate Files</string>
+    <string name="suggestion_remove_duplicates">Scan and remove duplicate files</string>
+    <string name="suggestion_compress_photos">Compress photos and clean unwanted ones</string>
+    <string name="suggestion_compress_videos">Compress videos and clean unwanted ones</string>
+    <string name="ui_clear_large_files">Clear Large Files</string>
+    <string name="ui_find_files_that_take_a_lot_of_space">Find files that take a lot of space</string>
+    <string name="ui_arrow_right_spaced">" → "</string>
     <string name="filter_screenshots">Screenshots</string>
     <string name="delete_count">Delete (%1$d)</string>
     <string name="delete_selected_photos">Delete selected photos?</string>
@@ -288,7 +291,7 @@
     <string name="ui_network_speed">Network Speed</string>
     <string name="ui_no_data">No data</string>
     <string name="ui_quality">Quality</string>
-    <string name="ui_released_space">Released space</string>
+    <string name="ui_compress_successfully">Compress Successfully</string>
     <string name="ui_replace">Replace</string>
     <string name="ui_replace_wifi">Replace WiFi</string>
     <string name="ui_resolution">Resolution</string>
@@ -301,7 +304,6 @@
     <string name="ui_scanning">Scanning…</string>
     <string name="ui_screenshots_cleaner">Screenshots cleaner</string>
     <string name="ui_select_all">Select all</string>
-    <string name="ui_similar_photos">Similar photos</string>
     <string name="ui_small_size">Small size</string>
     <string name="ui_symbol">‹</string>
     <string name="ui_utilize_your_files">Utilize Your Files</string>

@@ -29,7 +29,7 @@ import com.example.basekotlin.data.optimizer.OptimizerResolution
 import com.example.basekotlin.data.optimizer.OptimizerSaveMode
 import com.example.basekotlin.databinding.ActivityOptimizerPreviewBinding
 import com.example.basekotlin.databinding.ItemOptimizerPreviewThumbBinding
-import com.example.basekotlin.ui.main.home.FeatureResultActivity
+import com.example.basekotlin.ui.files.FeatureResultActivity
 import com.example.basekotlin.worker.BaseMediaCompressWorker
 import com.example.basekotlin.worker.ImageCompressWorker
 import com.example.basekotlin.worker.VideoCompressWorker
@@ -254,29 +254,30 @@ class OptimizerPreviewActivity :
                 activeWorkId = null
                 compressing = false
                 val completed = info.outputData.getInt(BaseMediaCompressWorker.KEY_COMPLETED, 0)
-                val original =
+                val fallbackTotal = OptimizerSelection.items.sumOf { it.sizeBytes }
+                val original = if (completed > 0) {
                     info.outputData.getLong(BaseMediaCompressWorker.KEY_ORIGINAL_BYTES, 0L)
-                val compressed =
+                } else {
+                    fallbackTotal
+                }
+                val compressed = if (completed > 0) {
                     info.outputData.getLong(BaseMediaCompressWorker.KEY_COMPRESSED_BYTES, 0L)
+                } else {
+                    fallbackTotal
+                }
                 val source = info.outputData.getString(BaseMediaCompressWorker.KEY_SOURCE)
                     ?: if (OptimizerSelection.kind == OptimizerKind.PHOTO) "photo" else "video"
-                if (completed > 0) {
-                    startActivity(
-                        Intent(this, FeatureResultActivity::class.java).putExtra(
-                                FeatureResultActivity.EXTRA_SOURCE,
-                                source
-                            ).putExtra(FeatureResultActivity.EXTRA_COMPRESS, true).putExtra(
-                                FeatureResultActivity.EXTRA_FREED_BYTES,
-                                (original - compressed).coerceAtLeast(0L)
-                            ).putExtra(FeatureResultActivity.EXTRA_ORIGINAL_BYTES, original)
-                            .putExtra(FeatureResultActivity.EXTRA_COMPRESSED_BYTES, compressed)
-                    )
-                    finish()
-                } else {
-                    binding.btnCompress.isEnabled = true
-                    binding.seekQuality.isEnabled = true
-                    binding.btnCompress.text = getString(R.string.code_nothing_saved_retry)
-                }
+                startActivity(
+                    Intent(this, FeatureResultActivity::class.java).putExtra(
+                        FeatureResultActivity.EXTRA_SOURCE,
+                        source
+                    ).putExtra(FeatureResultActivity.EXTRA_COMPRESS, true).putExtra(
+                        FeatureResultActivity.EXTRA_FREED_BYTES,
+                        (original - compressed).coerceAtLeast(0L)
+                    ).putExtra(FeatureResultActivity.EXTRA_ORIGINAL_BYTES, original)
+                        .putExtra(FeatureResultActivity.EXTRA_COMPRESSED_BYTES, compressed)
+                )
+                finish()
             }
 
             WorkInfo.State.FAILED, WorkInfo.State.CANCELLED -> {
@@ -285,7 +286,7 @@ class OptimizerPreviewActivity :
                 compressing = false
                 binding.btnCompress.isEnabled = true
                 binding.seekQuality.isEnabled = true
-                binding.btnCompress.text = getString(R.string.code_nothing_saved_retry)
+                binding.btnCompress.setText(R.string.ui_compress)
             }
 
             else -> Unit

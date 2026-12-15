@@ -140,8 +140,8 @@
                             style="@style/tittle_large"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:contentDescription="@string/ui_similar_photos"
-                            android:text="@string/ui_similar_photos"
+                            android:contentDescription="@string/ui_clear_large_files"
+                            android:text="@string/ui_clear_large_files"
                             android:textColor="@color/orange_normal" />
 
                         <TextView

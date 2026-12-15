@@ -25,6 +25,7 @@ import com.example.basekotlin.databinding.ActivityFileListBinding
 import com.example.basekotlin.databinding.ItemFileEntryBinding
 import com.example.basekotlin.dialog.delete.DeleteDialog
 import com.example.basekotlin.ui.deleted_activity.DeletedActivity
+import com.example.basekotlin.ui.files.FeatureResultActivity
 import com.example.basekotlin.ui.files.FileScanActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

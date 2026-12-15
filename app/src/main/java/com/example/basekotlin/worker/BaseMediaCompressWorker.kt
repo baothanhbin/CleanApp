@@ -12,6 +12,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.example.basekotlin.data.optimizer.MediaCompressor
 import com.example.basekotlin.data.optimizer.OptimizerItem
 import com.example.basekotlin.data.optimizer.OptimizerQuality
 import com.example.basekotlin.data.optimizer.OptimizerResolution
@@ -54,6 +55,18 @@ abstract class BaseMediaCompressWorker(
     override suspend fun doWork(): Result {
         val requestPath = inputData.getString(KEY_REQUEST_FILE) ?: return Result.failure()
         val requestFile = File(requestPath)
+        val workSessionId = inputData.getString(KEY_SESSION_ID)
+        if (workSessionId != CURRENT_PROCESS_SESSION_ID) {
+            Log.w(
+                TAG,
+                "[Worker:${javaClass.simpleName}] Aborting stale job from previous app session"
+            )
+            withContext(Dispatchers.IO) {
+                runCatching { requestFile.delete() }
+                MediaCompressor.cleanupOrphanTempFiles(applicationContext)
+            }
+            return Result.failure()
+        }
         val payload = withContext(Dispatchers.IO) {
             runCatching {
                 gson.fromJson(requestFile.readText(), CompressRequestPayload::class.java)
@@ -175,9 +188,9 @@ abstract class BaseMediaCompressWorker(
                 Log.w(
                     TAG,
                     "[Worker:${javaClass.simpleName}] Stopped early (reason=$stopReason) at " +
-                        "${processedPaths.size}/$total -> scheduling retry"
+                        "${processedPaths.size}/$total -> cancelling without retry"
                 )
-                return Result.retry()
+                return Result.failure()
             }
 
             finishedAll = true
@@ -199,11 +212,8 @@ abstract class BaseMediaCompressWorker(
                 )
             )
         } finally {
-            val cancelledByApp = stopReason == WorkInfo.STOP_REASON_CANCELLED_BY_APP
-            if (finishedAll || cancelledByApp) {
-                withContext(Dispatchers.IO) {
-                    runCatching { requestFile.delete() }
-                }
+            withContext(Dispatchers.IO) {
+                runCatching { requestFile.delete() }
             }
         }
     }
@@ -307,6 +317,8 @@ abstract class BaseMediaCompressWorker(
 
     companion object {
         private const val TAG = "MediaCompress"
+        private val CURRENT_PROCESS_SESSION_ID: String = UUID.randomUUID().toString()
+        const val KEY_SESSION_ID = "session_id"
         const val KEY_REQUEST_FILE = "request_file"
         const val KEY_CURRENT = "current"
         const val KEY_TOTAL = "total"
@@ -314,6 +326,24 @@ abstract class BaseMediaCompressWorker(
         const val KEY_ORIGINAL_BYTES = "original_bytes"
         const val KEY_COMPRESSED_BYTES = "compressed_bytes"
         const val KEY_SOURCE = "source"
+
+        fun cancelStaleWorkOnAppStart(context: Context) {
+            val appContext = context.applicationContext
+            runCatching {
+                val wm = WorkManager.getInstance(appContext)
+                wm.cancelAllWorkByTag(ImageCompressWorker.WORK_TAG)
+                wm.cancelAllWorkByTag(VideoCompressWorker.WORK_TAG)
+                wm.pruneWork()
+            }
+        }
+
+        fun cleanupStaleFilesOnAppStart(context: Context) {
+            val appContext = context.applicationContext
+            runCatching {
+                File(appContext.filesDir, "compress_jobs").listFiles()?.forEach { it.delete() }
+            }
+            MediaCompressor.cleanupOrphanTempFiles(appContext)
+        }
 
         internal fun <W : ListenableWorker> enqueueWork(
             context: Context,
@@ -341,6 +371,7 @@ abstract class BaseMediaCompressWorker(
             val request = OneTimeWorkRequest.Builder(workerClass)
                 .setInputData(
                     workDataOf(
+                        KEY_SESSION_ID to CURRENT_PROCESS_SESSION_ID,
                         KEY_REQUEST_FILE to requestFile.absolutePath,
                         KEY_TOTAL to items.size,
                         KEY_SOURCE to sourceType

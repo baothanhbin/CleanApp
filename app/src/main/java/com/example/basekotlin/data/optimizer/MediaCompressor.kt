@@ -48,11 +48,15 @@ import kotlin.math.roundToInt
 
 object MediaCompressor {
     private const val TAG = "MediaCompress"
+    private const val TEMP_PREFS_NAME = "media_compress_temp_tracker"
+    private const val KEY_ACTIVE_TEMP_PATHS = "active_temp_paths"
+    private val tempTrackerLock = Any()
     private const val MAX_AUDIO_SCAN_FILE_BYTES = 50_000_000L
     private const val MIN_VIDEO_BITRATE = 96_000L
     private const val MAX_VIDEO_BITRATE = 100_000_000L
     private const val MP4_OVERHEAD_FACTOR = 1.03
-    private const val TARGET_SIZE_TOLERANCE = 0.05
+    private const val TARGET_UNDERSHOOT_TOLERANCE_PCT = 15.0
+    private const val TARGET_OVERSHOOT_TOLERANCE_PCT = 10.0
     private const val MIN_BITRATE_ADJUST_RATIO = 0.03
     private const val CBR_FALLBACK_OVERSHOOT_PCT = 25.0
     private const val SOFTWARE_FALLBACK_OVERSHOOT_PCT = 35.0
@@ -255,15 +259,24 @@ object MediaCompressor {
             }
         val output = destination(item.path, "jpg", mode)
         val tempFile = createSiblingTempFile(output.parentFile, "jpg", context.cacheDir)
+        trackActiveTempFile(context, tempFile)
         var saved = false
         try {
-            FileOutputStream(tempFile).use { stream ->
-                bitmap.compress(Bitmap.CompressFormat.JPEG, qualityPercent.coerceIn(10, 99), stream)
-                stream.flush()
+            var usedQuality = qualityPercent.coerceIn(10, 99)
+            var compressedLen = 0L
+            while (true) {
+                FileOutputStream(tempFile).use { stream ->
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, usedQuality, stream)
+                    stream.flush()
+                }
+                compressedLen = tempFile.length()
+                if (compressedLen in 1L until item.sizeBytes || usedQuality <= 10) {
+                    break
+                }
+                usedQuality = (usedQuality - 15).coerceAtLeast(10)
             }
-            val compressedLen = tempFile.length()
             if (compressedLen <= 0L || compressedLen >= item.sizeBytes) {
-                Log.w(TAG, "[Photo] Skipped ${item.name}: orig=${item.sizeBytes}B, out=${compressedLen}B")
+                Log.w(TAG, "[Photo] Skipped ${item.name}: orig=${item.sizeBytes}B, out=${compressedLen}B, q=$usedQuality%")
                 return@withContext null
             }
             if (!moveTempToDestination(tempFile, output)) {
@@ -294,6 +307,7 @@ object MediaCompressor {
             if (!saved) {
                 tempFile.delete()
             }
+            untrackActiveTempFile(context, tempFile)
         }
     }
 
@@ -309,10 +323,14 @@ object MediaCompressor {
         val clampedQuality = qualityPercent.coerceIn(10, 99)
         val output = destination(item.path, "mp4", mode)
         val tempFile = withContext(Dispatchers.IO) {
-            createSiblingTempFile(output.parentFile, "mp4", context.cacheDir).also { it.delete() }
+            createSiblingTempFile(output.parentFile, "mp4", context.cacheDir).also {
+                it.delete()
+                trackActiveTempFile(context, it)
+            }
         }
 
         val estimatedAudio = withContext(Dispatchers.IO) { estimateAudioBytes(item) }
+        val sourceVideoMime = withContext(Dispatchers.IO) { readVideoMimeType(item) }
         val shortSide = min(item.width, item.height)
         val ratio = if (shortSide > resolution.shortSide && shortSide > 0) {
             resolution.shortSide.toFloat() / shortSide
@@ -351,6 +369,15 @@ object MediaCompressor {
         try {
             var currentBitrate = targetBitrate
             var useCbrMode = false
+            var outputVideoMimeType: String? = null
+            if (isCbrSupported(sourceVideoMime, targetWidth, targetHeight)) {
+                useCbrMode = true
+            } else if (sourceVideoMime != MimeTypes.VIDEO_H265 &&
+                hasHardwareHevcCbrEncoder(targetWidth, targetHeight)
+            ) {
+                outputVideoMimeType = MimeTypes.VIDEO_H265
+                useCbrMode = true
+            }
             var useSoftwareEncoder = false
             var useSoftwareDecoder = false
             var prevPassBytes = -1L
@@ -360,7 +387,10 @@ object MediaCompressor {
                     tempFile
                 } else {
                     withContext(Dispatchers.IO) {
-                        createSiblingTempFile(output.parentFile, "mp4", context.cacheDir).also { it.delete() }
+                        createSiblingTempFile(output.parentFile, "mp4", context.cacheDir).also {
+                            it.delete()
+                            trackActiveTempFile(context, it)
+                        }
                     }.also { tempFiles.add(it) }
                 }
 
@@ -373,6 +403,7 @@ object MediaCompressor {
                     resolution = resolution,
                     targetBitrate = currentBitrate,
                     useCbrMode = useCbrMode,
+                    outputVideoMimeType = outputVideoMimeType,
                     preferSoftwareEncoder = useSoftwareEncoder,
                     preferSoftwareDecoder = useSoftwareDecoder,
                     outputFile = passTemp
@@ -384,7 +415,51 @@ object MediaCompressor {
                 val passElapsed = SystemClock.elapsedRealtime() - passStart
 
                 if (!attempt.isSuccess || passBytes <= 0L) {
-                    Log.w(TAG, "[Video] Pass $pass failed for ${item.name} (${passElapsed}ms)")
+                    Log.w(
+                        TAG,
+                        "[Video] Pass $pass failed for ${item.name} (${passElapsed}ms, err=${attempt.errorCode})"
+                    )
+                    if (attempt.errorCode == ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED &&
+                        pass < MAX_VIDEO_PASSES
+                    ) {
+                        if (useCbrMode && outputVideoMimeType != MimeTypes.VIDEO_H265 &&
+                            !useSoftwareEncoder && hasHardwareHevcCbrEncoder(targetWidth, targetHeight)
+                        ) {
+                            outputVideoMimeType = MimeTypes.VIDEO_H265
+                            currentBitrate = targetBitrate
+                            Log.w(
+                                TAG,
+                                "[Video] Retrying ${item.name} (Pass ${pass + 1}) with HEVC CBR after format unsupported"
+                            )
+                            continue
+                        }
+                        if (!useSoftwareEncoder && hasSoftwareAvcEncoder(targetWidth, targetHeight)) {
+                            useSoftwareEncoder = true
+                            outputVideoMimeType = MimeTypes.VIDEO_H264
+                            useCbrMode = isCbrSupported(
+                                MimeTypes.VIDEO_H264,
+                                targetWidth,
+                                targetHeight,
+                                softwareOnly = true
+                            )
+                            currentBitrate = targetBitrate
+                            Log.w(
+                                TAG,
+                                "[Video] Retrying ${item.name} (Pass ${pass + 1}) with software AVC after format unsupported (cbr=$useCbrMode)"
+                            )
+                            continue
+                        }
+                        if (useCbrMode) {
+                            useCbrMode = false
+                            outputVideoMimeType = null
+                            currentBitrate = targetBitrate
+                            Log.w(
+                                TAG,
+                                "[Video] Retrying ${item.name} (Pass ${pass + 1}) with VBR after CBR format unsupported"
+                            )
+                            continue
+                        }
+                    }
                     break
                 }
 
@@ -402,19 +477,28 @@ object MediaCompressor {
                         "proc=${formatConversionProcess(exportResult?.videoConversionProcess)}, ${passElapsed}ms"
                 )
 
-                val isValidSize = passBytes < item.sizeBytes
+                val isTransmuxed =
+                    exportResult?.videoConversionProcess == ExportResult.CONVERSION_PROCESS_TRANSMUXED
+                val isValidSize = passBytes < item.sizeBytes && !isTransmuxed
                 if (isValidSize && (chosenTemp == null || diffBytes < bestDiff)) {
                     chosenTemp = passTemp
                     bestDiff = diffBytes
                 }
 
-                if (item.durationMs <= 0L || abs(diffPct) <= TARGET_SIZE_TOLERANCE * 100.0) {
+                if (isTransmuxed) {
+                    Log.w(TAG, "[Video] Stopping ${item.name} after Pass $pass: output was transmuxed without re-encoding")
+                    break
+                }
+
+                if (item.durationMs <= 0L ||
+                    (diffPct >= -TARGET_UNDERSHOOT_TOLERANCE_PCT && diffPct <= TARGET_OVERSHOOT_TOLERANCE_PCT)
+                ) {
                     break
                 }
                 if (pass >= MAX_VIDEO_PASSES) break
 
                 val usedSoftwareNow = useSoftwareEncoder || isSoftwareEncoderName(exportResult?.videoEncoderName)
-                val currentConfig = "$usedSoftwareNow|$useCbrMode"
+                val currentConfig = "$usedSoftwareNow|${outputVideoMimeType ?: "default"}|$useCbrMode"
 
                 if (useSoftwareEncoder && prevPassBytes > 0L && passBytes >= prevPassBytes) {
                     Log.d(
@@ -426,29 +510,75 @@ object MediaCompressor {
                 }
 
                 if (!useCbrMode && diffPct > CBR_FALLBACK_OVERSHOOT_PCT) {
-                    useCbrMode = true
-                    currentBitrate = targetBitrate
-                    prevPassBytes = passBytes
-                    prevPassConfig = currentConfig
-                    Log.d(
-                        TAG,
-                        "[Video] Switch to CBR ${item.name} (Pass ${pass + 1}): " +
-                            "enc=${exportResult?.videoEncoderName ?: "unknown"}, err=${"%+.1f".format(diffPct)}%, " +
-                            "bitrate=${currentBitrate / 1000}kbps"
-                    )
-                    continue
+                    val activeMime = outputVideoMimeType ?: inferVideoMimeType(exportResult?.videoEncoderName)
+                    if (isCbrSupported(activeMime, targetWidth, targetHeight, softwareOnly = useSoftwareEncoder)) {
+                        useCbrMode = true
+                        currentBitrate = targetBitrate
+                        prevPassBytes = passBytes
+                        prevPassConfig = currentConfig
+                        Log.d(
+                            TAG,
+                            "[Video] Switch to CBR ${item.name} (Pass ${pass + 1}): " +
+                                "enc=${exportResult?.videoEncoderName ?: "unknown"}, err=${"%+.1f".format(diffPct)}%, " +
+                                "bitrate=${currentBitrate / 1000}kbps"
+                        )
+                        continue
+                    }
+                    if (!useSoftwareEncoder && activeMime != MimeTypes.VIDEO_H265 &&
+                        hasHardwareHevcCbrEncoder(targetWidth, targetHeight)
+                    ) {
+                        outputVideoMimeType = MimeTypes.VIDEO_H265
+                        useCbrMode = true
+                        currentBitrate = targetBitrate
+                        prevPassBytes = passBytes
+                        prevPassConfig = currentConfig
+                        Log.d(
+                            TAG,
+                            "[Video] Switch to HEVC CBR ${item.name} (Pass ${pass + 1}): " +
+                                "avcEnc=${exportResult?.videoEncoderName ?: "unknown"} (no CBR), err=${"%+.1f".format(diffPct)}%, " +
+                                "bitrate=${currentBitrate / 1000}kbps"
+                        )
+                        continue
+                    }
+                    if (!usedSoftwareNow && hasSoftwareAvcEncoder(targetWidth, targetHeight)) {
+                        useSoftwareEncoder = true
+                        outputVideoMimeType = MimeTypes.VIDEO_H264
+                        useCbrMode = isCbrSupported(
+                            MimeTypes.VIDEO_H264,
+                            targetWidth,
+                            targetHeight,
+                            softwareOnly = true
+                        )
+                        currentBitrate = targetBitrate
+                        prevPassBytes = passBytes
+                        prevPassConfig = currentConfig
+                        Log.d(
+                            TAG,
+                            "[Video] Fallback to software AVC ${item.name} (Pass ${pass + 1}): " +
+                                "hwEnc=${exportResult?.videoEncoderName ?: "unknown"} (no CBR), cbr=$useCbrMode, " +
+                                "err=${"%+.1f".format(diffPct)}%, bitrate=${currentBitrate / 1000}kbps"
+                        )
+                        continue
+                    }
                 }
 
                 if (!usedSoftwareNow && useCbrMode && diffPct > SOFTWARE_FALLBACK_OVERSHOOT_PCT &&
                     hasSoftwareAvcEncoder(targetWidth, targetHeight)
                 ) {
                     useSoftwareEncoder = true
+                    outputVideoMimeType = MimeTypes.VIDEO_H264
+                    useCbrMode = isCbrSupported(
+                        MimeTypes.VIDEO_H264,
+                        targetWidth,
+                        targetHeight,
+                        softwareOnly = true
+                    )
                     currentBitrate = targetBitrate
                     prevPassBytes = passBytes
                     prevPassConfig = currentConfig
                     Log.d(
                         TAG,
-                        "[Video] Fallback to software CBR ${item.name} (Pass ${pass + 1}): " +
+                        "[Video] Fallback to software ${if (useCbrMode) "CBR" else "VBR"} ${item.name} (Pass ${pass + 1}): " +
                             "hwEnc=${exportResult?.videoEncoderName ?: "unknown"}, err=${"%+.1f".format(diffPct)}%, " +
                             "bitrate=${currentBitrate / 1000}kbps"
                     )
@@ -528,6 +658,7 @@ object MediaCompressor {
                     if (!saved || chosenTemp !== temp) {
                         runCatching { temp.delete() }
                     }
+                    untrackActiveTempFile(context, temp)
                 }
             }
         }
@@ -576,12 +707,87 @@ object MediaCompressor {
     }
 
     @androidx.annotation.OptIn(UnstableApi::class)
+    private fun isSizeSupportedOrUnknown(
+        info: MediaCodecInfo,
+        mimeType: String,
+        width: Int,
+        height: Int
+    ): Boolean {
+        if (width <= 0 || height <= 0) return true
+        return EncoderUtil.isSizeSupported(info, mimeType, width, height) ||
+            EncoderUtil.isSizeSupported(info, mimeType, height, width)
+    }
+
+    private fun isBitrateModeSupported(
+        info: MediaCodecInfo,
+        mimeType: String,
+        bitrateMode: Int
+    ): Boolean {
+        return runCatching {
+            info.getCapabilitiesForType(mimeType)
+                .encoderCapabilities
+                ?.isBitrateModeSupported(bitrateMode) == true
+        }.getOrDefault(false)
+    }
+
+    @androidx.annotation.OptIn(UnstableApi::class)
+    private fun isCbrSupported(
+        mimeType: String,
+        width: Int,
+        height: Int,
+        softwareOnly: Boolean = false
+    ): Boolean {
+        return EncoderUtil.getSupportedEncoders(mimeType).any { info ->
+            val isHw = EncoderUtil.isHardwareAccelerated(info, mimeType)
+            (!softwareOnly || !isHw) &&
+                isSizeSupportedOrUnknown(info, mimeType, width, height) &&
+                isBitrateModeSupported(info, mimeType, MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR)
+        }
+    }
+
+    @androidx.annotation.OptIn(UnstableApi::class)
+    private fun hasHardwareHevcCbrEncoder(width: Int, height: Int): Boolean {
+        return EncoderUtil.getSupportedEncoders(MimeTypes.VIDEO_H265).any { info ->
+            EncoderUtil.isHardwareAccelerated(info, MimeTypes.VIDEO_H265) &&
+                isSizeSupportedOrUnknown(info, MimeTypes.VIDEO_H265, width, height) &&
+                isBitrateModeSupported(
+                    info,
+                    MimeTypes.VIDEO_H265,
+                    MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR
+                )
+        }
+    }
+
+    @androidx.annotation.OptIn(UnstableApi::class)
     private fun hasSoftwareAvcEncoder(width: Int, height: Int): Boolean {
         if (width <= 0 || height <= 0) return false
         return EncoderUtil.getSupportedEncoders(MimeTypes.VIDEO_H264).any { info ->
             !EncoderUtil.isHardwareAccelerated(info, MimeTypes.VIDEO_H264) &&
-                (EncoderUtil.isSizeSupported(info, MimeTypes.VIDEO_H264, width, height) ||
-                    EncoderUtil.isSizeSupported(info, MimeTypes.VIDEO_H264, height, width))
+                isSizeSupportedOrUnknown(info, MimeTypes.VIDEO_H264, width, height)
+        }
+    }
+
+    private fun readVideoMimeType(item: OptimizerItem): String {
+        val extractor = MediaExtractor()
+        return try {
+            extractor.setDataSource(item.path)
+            (0 until extractor.trackCount)
+                .mapNotNull { index -> extractor.getTrackFormat(index).getString(MediaFormat.KEY_MIME) }
+                .firstOrNull { it.startsWith("video/") }
+                ?: MimeTypes.VIDEO_H264
+        } catch (_: Exception) {
+            MimeTypes.VIDEO_H264
+        } finally {
+            extractor.release()
+        }
+    }
+
+    private fun inferVideoMimeType(encoderName: String?): String {
+        val lower = encoderName?.lowercase().orEmpty()
+        return if (lower.contains("hevc") || lower.contains("h265") || lower.contains("265")) {
+            MimeTypes.VIDEO_H265
+        } else {
+            MimeTypes.VIDEO_H264
         }
     }
 
@@ -615,6 +821,7 @@ object MediaCompressor {
         resolution: OptimizerResolution,
         targetBitrate: Int,
         useCbrMode: Boolean,
+        outputVideoMimeType: String?,
         preferSoftwareEncoder: Boolean,
         preferSoftwareDecoder: Boolean,
         outputFile: File
@@ -625,6 +832,7 @@ object MediaCompressor {
             encoderSettingsBuilder.setBitrateMode(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR)
         }
         val encoderSettings = encoderSettingsBuilder.build()
+        val isDownscaling = shortSide > resolution.shortSide && targetHeight > 0
         val firstAttempt = executeVideoTransform(
             context = context,
             item = item,
@@ -632,6 +840,7 @@ object MediaCompressor {
             targetHeight = targetHeight,
             resolution = resolution,
             encoderSettings = encoderSettings,
+            outputVideoMimeType = outputVideoMimeType,
             preferSoftwareEncoder = preferSoftwareEncoder,
             preferSoftwareDecoder = preferSoftwareDecoder,
             outputFile = outputFile
@@ -651,12 +860,15 @@ object MediaCompressor {
                 targetHeight = targetHeight,
                 resolution = resolution,
                 encoderSettings = encoderSettings,
+                outputVideoMimeType = outputVideoMimeType,
                 preferSoftwareEncoder = preferSoftwareEncoder,
                 preferSoftwareDecoder = true,
                 outputFile = outputFile
             )
             if (swDecodeAttempt.isSuccess ||
-                swDecodeAttempt.errorCode != ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED
+                swDecodeAttempt.errorCode != ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED ||
+                !isDownscaling ||
+                useCbrMode
             ) {
                 return swDecodeAttempt
             }
@@ -669,14 +881,18 @@ object MediaCompressor {
                 targetHeight = targetHeight,
                 resolution = resolution,
                 encoderSettings = null,
+                outputVideoMimeType = outputVideoMimeType,
                 preferSoftwareEncoder = preferSoftwareEncoder,
                 preferSoftwareDecoder = true,
                 outputFile = outputFile
             )
         }
 
-        if (firstAttempt.errorCode == ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED) {
-            Log.w(TAG, "[Video] Retrying ${item.name} with default encoder settings (hw fallback)")
+        if (firstAttempt.errorCode == ExportException.ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED &&
+            !useCbrMode &&
+            isDownscaling
+        ) {
+            Log.w(TAG, "[Video] Retrying ${item.name} with default encoder settings (hw downscale fallback)")
             withContext(Dispatchers.IO) { runCatching { outputFile.delete() } }
             return executeVideoTransform(
                 context = context,
@@ -685,6 +901,7 @@ object MediaCompressor {
                 targetHeight = targetHeight,
                 resolution = resolution,
                 encoderSettings = null,
+                outputVideoMimeType = outputVideoMimeType,
                 preferSoftwareEncoder = false,
                 preferSoftwareDecoder = preferSoftwareDecoder,
                 outputFile = outputFile
@@ -701,6 +918,7 @@ object MediaCompressor {
         targetHeight: Int,
         resolution: OptimizerResolution,
         encoderSettings: VideoEncoderSettings?,
+        outputVideoMimeType: String?,
         preferSoftwareEncoder: Boolean,
         preferSoftwareDecoder: Boolean,
         outputFile: File
@@ -765,8 +983,9 @@ object MediaCompressor {
                             }
                         }
                     })
-                if (preferSoftwareEncoder) {
-                    transformerBuilder.setVideoMimeType(MimeTypes.VIDEO_H264)
+                val resolvedMimeType = outputVideoMimeType ?: if (preferSoftwareEncoder) MimeTypes.VIDEO_H264 else null
+                if (resolvedMimeType != null) {
+                    transformerBuilder.setVideoMimeType(resolvedMimeType)
                 }
                 val transformer = transformerBuilder.build()
 
@@ -863,6 +1082,44 @@ object MediaCompressor {
             }
         }
         return matrix
+    }
+
+    fun cleanupOrphanTempFiles(context: Context) {
+        synchronized(tempTrackerLock) {
+            val prefs = context.applicationContext.getSharedPreferences(TEMP_PREFS_NAME, Context.MODE_PRIVATE)
+            val tracked = prefs.getStringSet(KEY_ACTIVE_TEMP_PATHS, emptySet()).orEmpty()
+            for (path in tracked) {
+                runCatching { File(path).delete() }
+            }
+            if (tracked.isNotEmpty()) {
+                prefs.edit().remove(KEY_ACTIVE_TEMP_PATHS).apply()
+            }
+        }
+        runCatching {
+            context.applicationContext.cacheDir
+                ?.listFiles { file -> file.name.startsWith(".optimizer_") && file.name.endsWith(".tmp") }
+                ?.forEach { it.delete() }
+        }
+    }
+
+    private fun trackActiveTempFile(context: Context, file: File) {
+        synchronized(tempTrackerLock) {
+            val prefs = context.applicationContext.getSharedPreferences(TEMP_PREFS_NAME, Context.MODE_PRIVATE)
+            val updated = prefs.getStringSet(KEY_ACTIVE_TEMP_PATHS, emptySet()).orEmpty().toMutableSet()
+            updated.add(file.absolutePath)
+            prefs.edit().putStringSet(KEY_ACTIVE_TEMP_PATHS, updated).apply()
+        }
+    }
+
+    private fun untrackActiveTempFile(context: Context, file: File) {
+        synchronized(tempTrackerLock) {
+            val prefs = context.applicationContext.getSharedPreferences(TEMP_PREFS_NAME, Context.MODE_PRIVATE)
+            val current = prefs.getStringSet(KEY_ACTIVE_TEMP_PATHS, emptySet()).orEmpty()
+            if (file.absolutePath in current) {
+                val updated = current.toMutableSet().apply { remove(file.absolutePath) }
+                prefs.edit().putStringSet(KEY_ACTIVE_TEMP_PATHS, updated).apply()
+            }
+        }
     }
 
     private fun createSiblingTempFile(parentDir: File?, extension: String, fallbackCacheDir: File): File {
