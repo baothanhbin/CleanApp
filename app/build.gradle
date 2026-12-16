@@ -49,7 +49,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         def formattedDate = new Date().format('MMM.dd.yyyy')
-        archivesBaseName = "ASD0xx_BaseProduct_v${versionName}(${versionCode})_${formattedDate}"
+        archivesBaseName = "ASD146-CleanMaster7_${versionName}(${versionCode})_${formattedDate}"
     }
 
     

@@ -1,37 +1,35 @@
 package com.example.basekotlin.ui.main.tools.adapter
-import android.content.Context
-import android.text.format.DateFormat
+
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.basekotlin.R
 import com.example.basekotlin.base.tap
-import com.example.basekotlin.databinding.ItemAppRowBinding
-import com.example.basekotlin.ui.main.tools.MonitoredApp
+import com.example.basekotlin.databinding.ItemMonitoredAppBinding
+import com.example.basekotlin.ui.monitor_scan.MonitoredApp
 import com.example.basekotlin.util.AppIconLoader
 import kotlinx.coroutines.CoroutineScope
+import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 internal class ActivityMonitorAppsAdapter(
-    context: Context,
     private val scope: CoroutineScope,
     private val onAppClick: (MonitoredApp) -> Unit
 ) : RecyclerView.Adapter<ActivityMonitorAppsAdapter.Holder>() {
 
     private var apps: List<MonitoredApp> = emptyList()
-    private val dateFormatter = DateFormat.getMediumDateFormat(context)
+    private val dateFormatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
 
     fun submitApps(newApps: List<MonitoredApp>) {
         apps = newApps
         notifyDataSetChanged()
     }
 
-    class Holder(val b: ItemAppRowBinding) : RecyclerView.ViewHolder(b.root)
+    class Holder(val b: ItemMonitoredAppBinding) : RecyclerView.ViewHolder(b.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-        ItemAppRowBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        ItemMonitoredAppBinding.inflate(LayoutInflater.from(parent.context), parent, false)
     )
 
     override fun getItemCount() = apps.size
@@ -58,7 +56,6 @@ internal class ActivityMonitorAppsAdapter(
             duration,
             app.launches
         )
-        holder.b.tvLastUsed.visibility = View.GONE
         AppIconLoader.load(scope, holder.b.ivIcon, app.packageName)
         holder.b.root.tap { onAppClick(app) }
     }

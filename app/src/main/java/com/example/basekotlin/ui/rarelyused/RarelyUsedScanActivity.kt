@@ -24,7 +24,7 @@ class RarelyUsedScanActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding.tvTitle.setText(R.string.home_rarely_used)
-        binding.ivArt.setAnimation(R.raw.iv_monitor_scan)
+        binding.ivArt.setAnimation(R.raw.iv_rarely_used_app)
         binding.ivArt.playAnimation()
         installScanBack(binding.ivBack) { binding.layoutScanning.visibility == View.VISIBLE }
         binding.btnViewFiles.setText(R.string.view_apps)

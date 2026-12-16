@@ -13,10 +13,10 @@
     android:endX="46.5923"
     android:endY="-80.9472">
     <item
-        android:color="#ffafff69"
+        android:color="#fffcd1b6"
         android:offset="0"/>
     <item
-        android:color="#ff096e00"
+        android:color="#ffdc6013"
         android:offset="1"/>
 </gradient></aapt:attr></path>
 </vector>

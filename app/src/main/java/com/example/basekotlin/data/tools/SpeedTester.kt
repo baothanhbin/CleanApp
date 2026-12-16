@@ -6,8 +6,10 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
@@ -28,7 +30,12 @@ object SpeedTester {
         useCaches = false
     }
 
-    suspend fun test(onStep: suspend (Int) -> Unit): SpeedResult {
+    suspend fun test(
+        onSpeed: (suspend (Double) -> Unit)? = null,
+        onPing: (suspend (Long?) -> Unit)? = null,
+        onDownloadFinished: (suspend (Double?) -> Unit)? = null,
+        onStep: suspend (Int) -> Unit
+    ): SpeedResult {
         onStep(0)
         val ping = withContext(Dispatchers.IO) {
             (0 until 3).mapNotNull {
@@ -46,8 +53,9 @@ object SpeedTester {
                 }.getOrNull()
             }.sorted().let { if (it.isEmpty()) null else it[it.size / 2] }
         }
+        onPing?.invoke(ping)
         onStep(1)
-        val download = measure { total, end ->
+        val download = measure(onSpeed) { total, end ->
             val connection = open("https://speed.cloudflare.com/__down?bytes=$DOWN_BYTES")
             try {
                 connection.inputStream.use { input ->
@@ -62,8 +70,9 @@ object SpeedTester {
                 connection.disconnect()
             }
         }
+        onDownloadFinished?.invoke(download)
         onStep(2)
-        val upload = measure { total, end ->
+        val upload = measure(onSpeed) { total, end ->
             val connection = open("https://speed.cloudflare.com/__up").apply {
                 requestMethod = "POST"
                 doOutput = true
@@ -90,11 +99,36 @@ object SpeedTester {
         return SpeedResult(ping, download, upload)
     }
 
-    private suspend fun measure(transfer: suspend (AtomicLong, Long) -> Unit): Double? = withContext(Dispatchers.IO) {
+    private suspend fun measure(
+        onSpeed: (suspend (Double) -> Unit)? = null,
+        transfer: suspend (AtomicLong, Long) -> Unit
+    ): Double? = withContext(Dispatchers.IO) {
         val total = AtomicLong()
         val start = SystemClock.elapsedRealtime()
         val end = start + DURATION_MS
         coroutineScope {
+            val sampler = if (onSpeed != null) {
+                launch {
+                    val window = ArrayDeque<Pair<Long, Long>>()
+                    window.addLast(start to 0L)
+                    while (isActive && SystemClock.elapsedRealtime() < end) {
+                        delay(SAMPLE_INTERVAL_MS)
+                        val now = SystemClock.elapsedRealtime()
+                        val bytes = total.get()
+                        window.addLast(now to bytes)
+                        while (window.size > 2 && now - window.first().first > WINDOW_MS) {
+                            window.removeFirst()
+                        }
+                        val oldest = window.first()
+                        val dtMs = (now - oldest.first).coerceAtLeast(1L)
+                        val dBytes = (bytes - oldest.second).coerceAtLeast(0L)
+                        val instantMbps = dBytes * 8.0 / (dtMs / 1000.0) / 1_000_000.0
+                        withContext(Dispatchers.Main) { onSpeed(instantMbps) }
+                    }
+                }
+            } else {
+                null
+            }
             (0 until STREAMS).map {
                 async {
                     while (isActive && SystemClock.elapsedRealtime() < end) {
@@ -104,8 +138,12 @@ object SpeedTester {
                     }
                 }
             }.awaitAll()
+            sampler?.cancel()
         }
         val elapsed = (SystemClock.elapsedRealtime() - start).coerceAtLeast(1L)
         total.get().takeIf { it > 0 }?.let { it * 8.0 / (elapsed / 1000.0) / 1_000_000.0 }
     }
+
+    private const val SAMPLE_INTERVAL_MS = 75L
+    private const val WINDOW_MS = 450L
 }

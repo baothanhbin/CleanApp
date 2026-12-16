@@ -98,21 +98,105 @@
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="8dp">
 
-                <include
+                <LinearLayout
                     android:id="@+id/rowInternet"
-                    layout="@layout/item_wifi_check_row" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
 
-                <include
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:text="@string/code_internet_access"
+                        android:textColor="#CC0A050F" />
+
+                    <ImageView
+                        android:id="@+id/ivInternetState"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@null" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/rowEncryption"
-                    layout="@layout/item_wifi_check_row" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
 
-                <include
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:text="@string/code_encryption_and_authentication"
+                        android:textColor="#CC0A050F" />
+
+                    <ImageView
+                        android:id="@+id/ivEncryptionState"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@null" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/rowSsl"
-                    layout="@layout/item_wifi_check_row" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
 
-                <include
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:text="@string/code_check_wifi_for_sslstrip_risk"
+                        android:textColor="#CC0A050F" />
+
+                    <ImageView
+                        android:id="@+id/ivSslState"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@null" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/rowDns"
-                    layout="@layout/item_wifi_check_row" />
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <com.example.basekotlin.view.AlwaysMarqueeTextView
+                        style="@style/body_large"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:text="@string/code_check_wifi_for_dns_risk"
+                        android:textColor="#CC0A050F" />
+
+                    <ImageView
+                        android:id="@+id/ivDnsState"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@null" />
+                </LinearLayout>
             </LinearLayout>
         </com.example.basekotlin.widget.GlassCard>
     </LinearLayout>

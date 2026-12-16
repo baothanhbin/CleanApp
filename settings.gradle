@@ -1,4 +1,4 @@
-rootProject.name = "BaseKotlin"
+rootProject.name = "ASD146-CleanMaster7"
 include ':app'
 
 include ':B9UI'

@@ -132,7 +132,7 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.tools.NetworkSpeedActivity"
+            android:name=".ui.network_speed.NetworkSpeedActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
@@ -168,23 +168,23 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.tools.WifiSecurityActivity"
+            android:name=".ui.wifi_sercurity.WifiSecurityActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.tools.ActivityMonitorScanActivity"
+            android:name=".ui.monitor_scan.ActivityMonitorScanActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.tools.ActivityMonitorAppsActivity"
+            android:name=".ui.monitor_scan.ActivityMonitorAppsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.tools.StoreCheckScanActivity"
+            android:name=".ui.store_check.StoreCheckScanActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.main.tools.StoreCheckAppsActivity"
+            android:name=".ui.store_check.StoreCheckAppsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity

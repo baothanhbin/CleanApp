@@ -94,6 +94,7 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="no_internet_connection">No Internet Connection</string>
+    <string name="no_internet_function_message">This function requires internet connection to work properly. Please check your connection</string>
     <string name="please_check_your_internet_connection_and_try_again">Please check your internet connection and try again</string>
     <string name="got_it">Got it</string>
     <string name="get_started">Get Started</string>
@@ -130,6 +131,8 @@
     <string name="found_large_files">We have found %1$d large files</string>
     <string name="found_screenshots">We have found %1$d screenshots</string>
     <string name="found_rarely_used_apps">We have found %1$d rarely used apps</string>
+    <string name="found_monitored_apps">We have found %1$d apps launched in the past 24 hours</string>
+    <string name="found_store_check_apps">We have found %1$d apps not listed on Google Play</string>
     <string name="large_files_title">Large Files</string>
     <string name="ui_released_space">Released Space</string>
     <string name="unused_days_last">Not used in the last %1$d days</string>
@@ -173,6 +176,8 @@
     <string name="no_internet">No internet connection</string>
     <string name="retry">Retry</string>
     <string name="speed_preparing">Preparing</string>
+    <string name="speed_step_testing_download">Testing download speed</string>
+    <string name="speed_step_get_result">Get network speed result</string>
     <string name="speed_downloading">Testing download</string>
     <string name="speed_uploading">Testing upload</string>
     <string name="speed_result">Result</string>
@@ -211,8 +216,8 @@
     <string name="select_all_count">Select all (%1$d)</string>
     <string name="app_package">%1$s\n%2$s</string>
     <string name="ignore">Ignore</string>
-    <string name="app_details">App details</string>
-    <string name="store_removed">Removed from store</string>
+    <string name="app_details">App Details</string>
+    <string name="store_removed">App removed from Google Play</string>
     <string name="filter_photo">Photo</string>
     <string name="filter_video">Video</string>
     <string name="filter_audio">Audio</string>
@@ -261,8 +266,8 @@
     <string name="code_preparing">Preparing</string>
     <string name="code_result">Result</string>
     <string name="code_scanning">Scanning…</string>
-    <string name="code_scanning_activity">Scanning activity…</string>
-    <string name="code_scanning_installed_apps">Scanning installed apps…</string>
+    <string name="code_scanning_activity">Scanning…</string>
+    <string name="code_scanning_installed_apps">Scanning…</string>
     <string name="code_store_check">Store Check</string>
     <string name="code_upload">Upload</string>
     <string name="code_view_apps">View apps</string>

@@ -15,7 +15,7 @@
         android:color="#00fafafa"
         android:offset="0.64"/>
     <item
-        android:color="#ff74c800"
+        android:color="#fff46b15"
         android:offset="1"/>
 </gradient></aapt:attr></path>
 </vector>
