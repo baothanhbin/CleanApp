@@ -1,52 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.example.basekotlin.widget.GlassCard xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+<com.example.basekotlin.widget.GlassCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="12dp"
     android:clickable="true"
-    android:focusable="true" app:glassPreset="light_frost" app:cornerRadius="24dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:padding="8dp">
-    <ImageView
-        android:id="@+id/ivIcon"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
-        android:background="@drawable/bg_app_icon_clip"
-        android:contentDescription="@null" />
+    android:focusable="true"
+    app:cornerRadius="24dp"
+    app:glassPreset="light_frost">
+
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="8dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
-        <com.example.basekotlin.view.AlwaysMarqueeTextView
-            android:id="@+id/tvName"
-            style="@style/tittle_medium"
-            android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_app_icon_clip"
+            android:contentDescription="@null" />
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:textColor="#0A050F" android:contentDescription="@null" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView
-            android:id="@+id/tvDetails"
-            style="@style/body_medium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="#990A050F" android:contentDescription="@null" />
-        <com.example.basekotlin.view.AlwaysMarqueeTextView
-            android:id="@+id/tvLastUsed"
-            style="@style/body_medium"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#990A050F"
-            android:visibility="gone" android:contentDescription="@null" />
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvName"
+                style="@style/tittle_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:textColor="#0A050F" />
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvDetails"
+                style="@style/body_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:contentDescription="@null"
+                android:textColor="#990A050F" />
+
+            <com.example.basekotlin.view.AlwaysMarqueeTextView
+                android:id="@+id/tvLastUsed"
+                style="@style/body_medium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:textColor="#990A050F"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_arrow_right_yellow" />
     </LinearLayout>
-    <ImageView
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:contentDescription="@null"
-        android:src="@drawable/ic_arrow_right_yellow" />
-</LinearLayout>
 </com.example.basekotlin.widget.GlassCard>

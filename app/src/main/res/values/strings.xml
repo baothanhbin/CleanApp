@@ -293,6 +293,7 @@
     <string name="ui_display_settings">Display Settings</string>
     <string name="ui_done">Done</string>
     <string name="ui_find_and_remove_repeated_photos">Find similar photos and clean them up</string>
+    <string name="ui_find_similar_files_and_clean_them_up">Find similar files and clean them up</string>
     <string name="ui_find_files_taking_up_space">Find files taking up space</string>
     <string name="ui_find_old_screenshots">Find old screenshots</string>
     <string name="ui_large_files">Large files</string>

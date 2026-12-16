@@ -68,12 +68,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 )
             }
         }
-        binding.cardLargeFiles.root.tap {
+        binding.cardLargeFiles.cardGlass.tap {
             withStorageAccess {
                 startActivity(Intent(requireContext(), LargeFileScanActivity::class.java))
             }
         }
-        binding.cardRarelyUsed.root.tap {
+        binding.cardRarelyUsed.cardGlass.tap {
             withUsageAccess {
                 startActivity(Intent(requireContext(), RarelyUsedScanActivity::class.java))
             }

@@ -28,8 +28,13 @@ class RarelyUsedAppsActivity :
         binding.tvTitle.setText(R.string.home_rarely_used)
         binding.ivBack.tap { finish() }
         binding.tvCount.visibility = View.GONE
-        binding.layoutBottom.visibility = View.GONE
         binding.btnDelete.visibility = View.GONE
+        binding.layoutBottom.apply {
+            visibility = View.VISIBLE
+            layoutParams = layoutParams.apply {
+                height = (80 * resources.displayMetrics.density).toInt()
+            }
+        }
         binding.btnSelectAll.visibility = View.GONE
         binding.layoutFilters.visibility = View.GONE
         adapter = RarelyUsedAppsAdapter(lifecycleScope) { app ->
