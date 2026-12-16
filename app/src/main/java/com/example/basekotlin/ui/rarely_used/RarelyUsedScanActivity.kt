@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.rarelyused
+package com.example.basekotlin.ui.rarely_used
 
 import android.content.Intent
 import android.graphics.Typeface

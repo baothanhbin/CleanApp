@@ -1,7 +1,6 @@
 package com.example.basekotlin.ui.main.home
 
 import android.content.Intent
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Environment
@@ -35,7 +34,7 @@ import com.example.basekotlin.ui.duplicate.DuplicateFileScanActivity
 import com.example.basekotlin.ui.largefile.LargeFileScanActivity
 import com.example.basekotlin.ui.optimizer.OptimizerActivity
 import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
-import com.example.basekotlin.ui.rarelyused.RarelyUsedScanActivity
+import com.example.basekotlin.ui.rarely_used.RarelyUsedScanActivity
 import com.example.basekotlin.ui.trash_cleanup.TrashCleanupActivity
 
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {

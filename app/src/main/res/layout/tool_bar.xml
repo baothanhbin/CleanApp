@@ -5,66 +5,36 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <!-- Header Section -->
-    <com.example.basekotlin.widget.GlassCard
+    <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        app:cornerRadius="@dimen/glass_radius_pill"
-        app:glassPreset="light_frost"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp">
-
-        <!-- Back Button -->
-        <com.example.basekotlin.widget.GlassBtn
+        <ImageView
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:contentDescription="@string/guide_app"
-            android:padding="0dp"
-            app:cornerRadius="@dimen/glass_radius_pill"
-            app:glassBtnIconSize="24dp"
-            app:glassBtnIconStart="@drawable/ic_back"
-            app:glassBtnIconTint="@color/black"
-            app:glassPreset="light_frost" />
+            android:contentDescription="@string/ui_back"
+            android:scaleType="centerInside"
+            android:src="@drawable/iv_back" />
 
-        <!-- Title Container -->
-        <LinearLayout
-            android:id="@+id/layoutTitle"
+        <com.example.basekotlin.view.AlwaysMarqueeTextView
+            style="@style/header_small"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tv_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:singleLine="true"
-                android:text="@string/privacy_policy"
-                android:textColor="#0A050F" style="@style/header_small" android:contentDescription="@string/privacy_policy" />
-
-        </LinearLayout>
-
-        <!-- Balance Spacer -->
-        <Space
-            android:layout_width="48dp"
-            android:layout_height="48dp" />
-
-        </LinearLayout>
-    </com.example.basekotlin.widget.GlassCard>
+            android:contentDescription="@string/about"
+            android:text="@string/privacy_policy"
+            android:textColor="#0A050F"
+            android:textSize="22sp" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

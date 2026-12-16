@@ -10,13 +10,10 @@ import com.example.basekotlin.base.gone
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.FragmentSettingsBinding
 import com.example.basekotlin.ui.about.AboutActivity
-import com.example.basekotlin.ui.main.MainActivity
-import com.example.basekotlin.ui.main.MainPagerAdapter
 import com.example.basekotlin.util.InsertListManager
 import com.example.basekotlin.util.SharedPreUtils
 import com.example.basekotlin.util.SystemUtil
 import com.example.basekotlin.util.rateApp
-import com.example.basekotlin.util.feedbackApp
 import com.example.basekotlin.util.shareApp
 
 class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
@@ -35,9 +32,8 @@ class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
 
     override fun bindView() {
         binding.btnLanguage.tap { startNextActivity(LanguageSettingActivity::class.java, null) }
+        binding.btnRateUs.tap { requireActivity().rateApp(binding.layoutRateUs) }
         binding.btnShare.tap { requireActivity().shareApp() }
-        binding.btnRateUs.tap { requireActivity().rateApp(binding.btnRateUs) }
-        binding.btnFeedback.tap { requireActivity().feedbackApp() }
         binding.btnAbout.tap { startNextActivity(AboutActivity::class.java, null) }
     }
 
@@ -49,8 +45,8 @@ class SettingFragment : BaseFragment<FragmentSettingsBinding>() {
     private fun refreshSettings() {
         val codeLang = SystemUtil.getPreLanguage(requireContext())
         binding.tvLang.text = InsertListManager.getLanguageName(requireContext(), codeLang)
-        binding.btnRateUs.visibility = View.VISIBLE
-        if (SharedPreUtils.getInstance().isRated(requireContext())) binding.btnRateUs.gone()
+        binding.layoutRateUs.visibility = View.VISIBLE
+        if (SharedPreUtils.getInstance().isRated(requireContext())) binding.layoutRateUs.gone()
     }
 
 }

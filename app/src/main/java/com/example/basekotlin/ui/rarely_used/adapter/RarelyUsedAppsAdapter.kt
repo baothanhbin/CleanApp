@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.rarelyused.adapter
+package com.example.basekotlin.ui.rarely_used.adapter
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.basekotlin.R
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ItemAppRowBinding
-import com.example.basekotlin.ui.rarelyused.RarelyUsedApp
+import com.example.basekotlin.ui.rarely_used.RarelyUsedApp
 import com.example.basekotlin.util.AppIconLoader
 import kotlinx.coroutines.CoroutineScope
 

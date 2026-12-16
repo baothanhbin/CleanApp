@@ -1,4 +1,4 @@
-package com.example.basekotlin.ui.rarelyused
+package com.example.basekotlin.ui.rarely_used
 
 import android.content.Intent
 import android.net.Uri
@@ -11,7 +11,7 @@ import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityFileListBinding
-import com.example.basekotlin.ui.rarelyused.adapter.RarelyUsedAppsAdapter
+import com.example.basekotlin.ui.rarely_used.adapter.RarelyUsedAppsAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch

@@ -16,7 +16,7 @@ import com.example.basekotlin.ui.duplicate.DuplicateFileScanActivity
 import com.example.basekotlin.ui.largefile.LargeFileScanActivity
 import com.example.basekotlin.ui.optimizer.OptimizerActivity
 import com.example.basekotlin.ui.optimizer.OptimizerScanActivity
-import com.example.basekotlin.ui.rarelyused.RarelyUsedScanActivity
+import com.example.basekotlin.ui.rarely_used.RarelyUsedScanActivity
 import com.example.basekotlin.ui.screenshot.ScreenshotCleanerScanActivity
 import com.example.basekotlin.ui.similar.SimilarPhotoScanActivity
 import com.example.basekotlin.ui.main.home.SystemShortcut

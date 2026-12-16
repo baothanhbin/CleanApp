@@ -44,8 +44,6 @@ class PolicyActivity : BaseActivity<ActivityPolicyBinding>(ActivityPolicyBinding
     }
 
     override fun bindView() {
-        binding.viewTop.btnBack.setOnSafeClickListener { onBack() }
+        binding.viewTop.btnBack.tap { onBack() }
     }
-
-
 }
